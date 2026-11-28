@@ -55085,8 +55085,10 @@ function toggleMark(w, ent){
 const getLearned = lang => JSON.parse(localStorage.getItem('wp-learned-' + lang) || '[]');
 const addLearned = (lang, w) => { const a = getLearned(lang); if (!a.includes(w)){ a.push(w); localStorage.setItem('wp-learned-' + lang, JSON.stringify(a)); } };
 function recText(){ // 物語の読み終わりでチャットに送る文
-  const d = W.data, ws = (d.words && d.words.length ? d.words : d.vocab || []).map(v => v.word);
-  const yet = ws.filter(isMarked), lr = getLearned(L());
+  // この話の「今回の単語」・単語集の語と、この話の本文でつけた印を全部入れる
+  const d = W.data, here = `${W.book.title} ${unitName(W)}`, marks = getMarks(L());
+  const ws = [...new Set([...(d.words || []), ...(d.vocab || [])].map(v => v.word))];
+  const yet = [...new Set([...ws.filter(isMarked), ...Object.keys(marks).filter(w => marks[w].work === here)])], lr = getLearned(L());
   return W.id + '（' + unitName(W) + '）\nまだ：' + (yet.length ? yet.join(', ') : 'なし') + (lr.length ? '\nテストで覚えた：' + lr.join(', ') : '');
 }
 const sentences = p => p.match(/[^。！？.!?]+[。！？.!?]*[”」"]?/g) || [p];
