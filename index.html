@@ -189,6 +189,43 @@ nav.pager button{background:#e9dab8;border-color:#8a6a45;border-radius:3px;color
 .study-wall{padding:16px 24px 0;background-color:#4b3a2a;
   background-image:var(--noise),repeating-linear-gradient(90deg,rgba(255,235,200,.05) 0 2px,transparent 2px 46px),linear-gradient(#3a2b1e,#55422f 40%,#4b3a2a);
   box-shadow:inset 0 -30px 40px -20px rgba(0,0,0,.6)}
+/* はじめての手紙 */
+#letter{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(20,12,6,.72);overflow:auto}
+.lt-env{position:relative;width:min(400px,86vw);aspect-ratio:8/5;border:0;padding:0;background:none;perspective:900px;animation:ltIn .9s cubic-bezier(.2,.9,.3,1.1) both;filter:drop-shadow(0 14px 24px rgba(0,0,0,.6))}
+.lt-env:focus-visible{outline:2px solid #e6cf98;outline-offset:10px}
+.lt-env>span{position:absolute;display:block}
+.lt-back{inset:0;z-index:0;background:#c9ac74;border-radius:4px}
+.lt-sheet{left:6%;z-index:1;right:6%;top:6%;height:86%;background:linear-gradient(#fbf3dc,#efe2c0);border-radius:2px;transition:transform .9s .55s ease-in-out}
+.lt-sheet::after{content:"";position:absolute;inset:14% 10% 40%;background:repeating-linear-gradient(transparent 0 11px,#cdb88a 11px 12px)}
+.lt-front{inset:0;z-index:2;border-radius:4px;background:linear-gradient(160deg,#e9d5a6,#d8bd84);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.lt-fold{inset:0;z-index:2;border-radius:4px;background:linear-gradient(#e3cc98,#d2b67c);clip-path:polygon(0 100%,50% 46%,100% 100%);opacity:.85}
+.lt-flap{inset:0 0 auto;height:64%;background:linear-gradient(#e2c98f,#caa868);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s .1s ease-in,z-index 0s .5s;z-index:3;backface-visibility:visible}
+.lt-seal{left:50%;top:62%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:47% 53% 50% 50%/52% 48% 53% 47%;background:radial-gradient(circle at 35% 30%,#cf4a3c,#8e1f18 70%);box-shadow:inset 0 0 0 7px rgba(90,10,8,.28),0 3px 6px rgba(0,0,0,.4);color:#f3cfa8;font-size:25px;line-height:64px;text-align:center;z-index:4;transition:transform .3s,opacity .3s}
+.lt-hint{left:0;right:0;top:calc(100% + 16px);text-align:center;color:#ecd9ac;font-size:15px}
+.lt-env.open .lt-seal{transform:scale(1.5);opacity:0}
+.lt-env.open .lt-flap{transform:rotateX(180deg);z-index:0}
+.lt-env.open .lt-sheet{transform:translateY(-58%)}
+.lt-env.open .lt-hint{opacity:0}
+.lt-env.gone{transition:opacity .3s,transform .3s;opacity:0;animation:none;transform:translateY(40px)}
+.lt-paper{margin:auto;width:min(480px,100%);background:var(--noise),linear-gradient(#f8efd6,#ecdcb5);border:1px solid #b7985f;border-radius:3px;box-shadow:0 16px 40px rgba(0,0,0,.6),inset 0 0 40px rgba(150,110,50,.2);padding:26px 24px 22px;animation:ltUp .5s ease-out both}
+.lt-paper:focus{outline:none}
+.lt-paper h2{margin:0 0 8px;font-size:21px;border:0;padding:0} .lt-paper h2::before{content:none}
+.lt-paper p{margin:0 0 10px} .lt-q{font-size:18px;margin-top:14px !important}
+.lt-langs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+.lt-l{display:flex;align-items:center;gap:10px;min-height:46px;padding:6px 12px;background:rgba(255,250,232,.6);border:1px solid #b7985f;border-radius:3px;color:var(--ink);text-align:left}
+.lt-l i{flex:none;width:24px;height:24px;border:1px solid #8a6a45;border-radius:50%;font:14px/22px Georgia,serif;text-align:center}
+.lt-l.on{background:#f3dfae;border-color:#7a2f22} .lt-l.on i{background:#8e1f18;border-color:#8e1f18;color:#fff}
+.lt-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.lt-btns .btn{padding:9px 16px} .lt-go{background:#7a2f22;border-color:#5a1f16;color:#f3e4c4} .lt-go:disabled{opacity:.4;cursor:default}
+@keyframes ltIn{from{opacity:0;transform:translateY(-60vh) rotate(-9deg)}to{opacity:1;transform:none}}
+@keyframes ltUp{from{opacity:0;transform:translateY(50px) scale(.9)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){ .lt-env,.lt-paper{animation:none} .lt-env *{transition:none !important} }
+.arr-open{display:block;margin:-4px auto 14px;background:rgba(20,10,2,.35);border:1px solid #a8843f;border-radius:3px;color:#e6cf98;padding:6px 16px;font-size:13px}
+.arr-open:hover{background:rgba(20,10,2,.6)}
+.arr-row{display:flex;align-items:center;gap:8px;padding:9px 4px;border-bottom:1px solid var(--line)}
+.arr-n{flex:1;font-size:18px}
+.arr-row.off .arr-n{opacity:.45}
+.arr-row .chip{min-width:44px;min-height:40px} .arr-row .arr-v{min-width:88px} .arr-row .chip:disabled{opacity:.35}
 .study-title{text-align:center;color:#d9bf86;letter-spacing:.6em;font-size:15px;margin:0 0 14px;text-shadow:0 1px 2px #000}
 .cases{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:0 34px}
 .cases .bookcase{max-width:none;width:auto;flex:0 1 auto;min-width:300px;margin:0;align-self:stretch;border-bottom-width:0;border-radius:4px 4px 0 0}
@@ -13111,6 +13148,9 @@ const WORKS = [{"id":"eikenq1_p2p_01","src":"en-q1","data":{
   "category": "科学",
   "grade": "中学生〜高校生",
   "levelFile": "e1j",
+  "column": "カレーのにおいがすると、よその家の晩ごはんなのに早く帰りたくなる。においの力は強い。空腹の力はもっと強い。",
+  "meanings": { "fleet": "つかの間の、一瞬の", "anecdote": "体験談、逸話", "longing": "なつかしく思う", "nostalgic": "昔をなつかしむ", "spontaneous": "自然に、ひとりでに", "relay": "中継", "accessible": "利用しやすい", "lasting": "長く続く", "durable": "長く残る", "cue": "手がかり、きっかけ", "thus": "したがって", "vivid": "鮮明な", "dip": "ひたす", "critics": "批判する人", "instantly": "すぐに、即座に" },
+  "forms": { "spontaneous": "spontaneously", "fleet": "fleeting", "lasting": "long-lasting" },
   "bodySize": 21,
   "bodyLine": 300,
   "ignore": ["proust", "sunscreen"],
@@ -13197,6 +13237,8 @@ const WORKS = [{"id":"eikenq1_p2p_01","src":"en-q1","data":{
     "category":  "社会・消費",
     "grade":  "中学生〜高校生",
     "levelFile":  "e1j",
+  "column": "流行の服を着る勇気が出たころには、たいてい流行が終わっている。あと20年待てば、また回ってくるらしい。",
+  "meanings": { "make it": "", "wardrobe": "手持ちの服", "hidden": "隠れた", "critics": "批判する人", "offset": "打ち消す", "durable": "丈夫で長持ちする", "quantity": "量", "trendy": "流行の", "meager": "わずかな", "mend": "直す、修繕する" },
     "bodySize":  21,
     "bodyLine":  300,
     "ignore":  [
@@ -13373,6 +13415,8 @@ const WORKS = [{"id":"eikenq1_p2p_01","src":"en-q1","data":{
   "category": "環境・科学",
   "grade": "中学生〜高校生",
   "levelFile": "e1j",
+  "column": "ビーバーは木を運んで、だれにも頼まれずにダムを作る。宿題は、頼まれてもなかなか始まらない。",
+  "meanings": { "sheer": "まったくの（強調）", "attentive": "用心深い、注意深い", "thrive": "よく育つ、栄える", "ecological": "生態系の", "harsh": "厳しい", "livelihood": "生計、生活の手段", "disagreement": "意見の対立", "vanish": "姿を消す" },
   "bodySize": 21,
   "bodyLine": 300,
   "ignore": ["yellowstone", "canada", "europe"],
@@ -13459,6 +13503,8 @@ const WORKS = [{"id":"eikenq1_p2p_01","src":"en-q1","data":{
   "category": "社会・消費",
   "grade": "中学生〜高校生",
   "levelFile": "e1j",
+  "column": "新しいTシャツを買うと、古いほうは「部屋着」に変わる。気がつくと、部屋着だけが一週間分ある。",
+  "meanings": { "transparent": "透明性のある", "vast": "ばく大な", "prove": "〜だとわかる", "break down": "分解される", "cycle": "循環、くり返し", "quantity": "量", "critics": "批判する人", "profitable": "利益の多い", "handful": "少数、ひとにぎり", "durable": "丈夫で長持ちする", "create": "生み出す", "mend": "直す、修繕する" },
   "bodySize": 21,
   "bodyLine": 300,
   "ignore": [],
@@ -13545,6 +13591,9 @@ const WORKS = [{"id":"eikenq1_p2p_01","src":"en-q1","data":{
   "category": "科学・健康",
   "grade": "中学生〜高校生",
   "levelFile": "e1j",
+  "column": "夜ふかしは体内時計のせいかもしれない。ただ、動画の「次のおすすめ」にも少しは責任がある。",
+  "meanings": { "regulate": "（感情を）おさえる", "pronounce": "目立つ、はっきりした", "deprivation": "不足", "irritate": "いらいらした", "lasting": "長く続く", "noticeable": "気づくほどの", "underlying": "〜の根底にある", "inhibit": "さまたげる", "foster": "はぐくむ、育てる" },
+  "forms": { "pronounce": "pronounced", "irritate": "irritated", "lasting": "long-lasting" },
   "bodySize": 21,
   "bodyLine": 300,
   "ignore": [],
@@ -14298,6 +14347,1710 @@ const WORKS = [{"id":"eikenq1_p2p_01","src":"en-q1","data":{
       ],
       "basis": "④の文",
       "expl": "④「以前は孤立していると感じていたお年寄りが、今ではそこに来る」が根拠。isolated を lonely と言いかえている。"
+    }
+  ]
+}},
+{"id":"reading_p2v_01","src":"en-reading","data":{
+  "title": "長文ワーク 準2級 単語ワーク①② 1",
+  "level": "準2級",
+  "topic": "高校の練習の選挙で、生徒が市長の候補者の提案を比べて投票した話",
+  "category": "社会・学校生活",
+  "grade": "中学生",
+  "levelFile": "e2j",
+  "review": ["government", "survey", "nervous", "election", "vote", "mayor", "citizen", "voter", "politician", "proposal", "opinion", "argue", "decision"],
+  "ignore": ["nagano"],
+  "notes": [],
+  "paragraphs": [
+    "In Japan, people can vote in an election from the age of eighteen. However, a government survey shows that many young voters do not go to vote. To change this, a high school in Nagano holds a practice election every year before the real election for mayor.",
+    "This year, three politicians who wanted to become mayor visited the school. Each of them gave a short speech and explained a proposal for the city. One wanted to build a new sports center, and another wanted to make buses free for elderly people. The students listened carefully and wrote down questions.",
+    "After the speeches, the students talked in small groups. At first, some of them began to argue because their opinions were very different. Their teacher told them, \"It is fine to disagree. Listen to the reasons behind each opinion.\" The students then compared the proposals and thought about which one would help the most citizens.",
+    "Finally, each student made a decision and voted. The results were sent to the three politicians, and one of them visited the school again to thank the students. Many students said that the practice election had made them more interested in their own city. One student said, \"I was nervous when I voted, but I will go to the real election when I turn eighteen.\""
+  ],
+  "targets": [
+    { "marked": "To change this, a high school in Nagano holds a practice election every year before the real election for mayor." },
+    { "marked": "Each of them gave a short speech and explained a proposal for the city." },
+    { "marked": "The students then compared the proposals and thought about which one would help the most citizens." },
+    { "marked": "Many students said that the practice election had made them more interested in their own city." }
+  ],
+  "summaries": [
+    { "text": "（{A}）、長野のある高校は、本物の市長選挙の前に毎年（{B}）。", "blanks": { "A": "これを変えるために", "B": "練習の選挙を開いている" } },
+    { "text": "それぞれの候補者は（{C}）、市のための（{D}）。", "blanks": { "C": "短いスピーチをして", "D": "提案を説明した" } },
+    { "text": "生徒たちは提案を比べて、どれが（{E}）を考えた。", "blanks": { "E": "いちばん多くの市民の役に立つか" } },
+    { "text": "多くの生徒は、練習の選挙で（{F}）と言った。", "blanks": { "F": "自分の市にもっと興味をもつようになった" } }
+  ],
+  "ja": [
+    "日本では、18歳から選挙で投票できます。しかし、政府の調査によると、若い有権者の多くは投票に行きません。これを変えるために、長野のある高校は、本物の市長選挙の前に毎年練習の選挙を開いています。（①は3番目の文）",
+    "今年は市長になりたい政治家3人が学校に来ました。それぞれが短いスピーチをして、市のための提案を説明しました。1人は新しいスポーツセンターを建てたいと言い、別の1人はお年寄りのバスを無料にしたいと言いました。生徒たちはしっかり聞いて、質問を書きとめました。（②は2番目の文）",
+    "スピーチのあと、生徒たちは少人数のグループで話し合いました。最初は意見が大きくちがったので、言い争いを始める生徒もいました。先生は「意見がちがうのはかまいません。それぞれの意見の理由を聞きましょう」と言いました。それから生徒たちは提案を比べて、どれがいちばん多くの市民の役に立つかを考えました。（③は最後の文）",
+    "最後に、生徒は一人ひとり決定をして投票しました。結果は3人の政治家に送られ、そのうちの1人は生徒たちにお礼を言うために、もう一度学校に来ました。多くの生徒は、練習の選挙で自分の市にもっと興味をもつようになったと言いました。ある生徒は「投票するときは緊張したけど、18歳になったら本物の選挙に行きます」と言いました。（④は3番目の文）"
+  ],
+  "questions": [
+    {
+      "q": "Why does the high school in Nagano hold a practice election?",
+      "qja": "長野の高校は、なぜ練習の選挙を開くのですか。",
+      "correct": { "en": "Many young people do not take part in elections.", "ja": "多くの若い人が選挙に参加しないから。" },
+      "wrong": [
+        { "en": "The city asked the students to choose a new mayor.", "ja": "市が生徒に新しい市長を選ぶようたのんだから。" },
+        { "en": "Students must vote in the real election at sixteen.", "ja": "生徒は16歳で本物の選挙に投票しなければならないから。" },
+        { "en": "The teachers want to become politicians.", "ja": "先生たちが政治家になりたいから。" }
+      ],
+      "basis": "①の文＋前の文",
+      "expl": "①の this は前の文の「若い有権者の多くは投票に行かない」を指す。do not go to vote が do not take part in elections に言いかえられている。"
+    },
+    {
+      "q": "What did the three politicians do at the school?",
+      "qja": "3人の政治家は学校で何をしましたか。",
+      "correct": { "en": "They talked about their plans for the city.", "ja": "市のための計画について話した。" },
+      "wrong": [
+        { "en": "They built a new sports center.", "ja": "新しいスポーツセンターを建てた。" },
+        { "en": "They answered questions from elderly people.", "ja": "お年寄りからの質問に答えた。" },
+        { "en": "They gave free bus tickets to the students.", "ja": "生徒に無料のバスの券を配った。" }
+      ],
+      "basis": "②の文",
+      "expl": "②の explained a proposal for the city が talked about their plans for the city に言いかえられている。スポーツセンターは建てたいと話しただけで、建てたわけではない。"
+    },
+    {
+      "q": "What did the students think about when they compared the proposals?",
+      "qja": "生徒たちは提案を比べたとき、何について考えましたか。",
+      "correct": { "en": "Which plan would be good for the largest number of people in the city.", "ja": "どの計画が市のいちばん多くの人のためになるか。" },
+      "wrong": [
+        { "en": "Which politician gave the longest speech.", "ja": "どの政治家がいちばん長いスピーチをしたか。" },
+        { "en": "How they could stop arguing in their group.", "ja": "どうすればグループで言い争うのをやめられるか。" },
+        { "en": "Why their teacher did not like their opinions.", "ja": "なぜ先生が自分たちの意見を気に入らなかったか。" }
+      ],
+      "basis": "③の文",
+      "expl": "③の which one would help the most citizens が、which plan would be good for the largest number of people に言いかえられている。"
+    },
+    {
+      "q": "How did the practice election change many students?",
+      "qja": "練習の選挙で、多くの生徒はどう変わりましたか。",
+      "correct": { "en": "They began to care more about the place where they live.", "ja": "自分の住む場所のことを、前より気にかけるようになった。" },
+      "wrong": [
+        { "en": "They decided to become politicians in the future.", "ja": "将来、政治家になることに決めた。" },
+        { "en": "They stopped going to the real election.", "ja": "本物の選挙に行くのをやめた。" },
+        { "en": "They wanted to move to another city.", "ja": "別の市にひっこしたくなった。" }
+      ],
+      "basis": "④の文",
+      "expl": "④の more interested in their own city が、care more about the place where they live に言いかえられている。"
+    }
+  ]
+}},
+{"id":"reading_p2v_02","src":"en-reading","data":{
+  "title": "長文ワーク 準2級 単語ワーク①② 2",
+  "level": "準2級",
+  "topic": "借金に苦しんだ小さなみその会社が、ヨーロッパへの輸出とネットの宣伝で立ち直った話",
+  "category": "経済・仕事",
+  "grade": "中学生",
+  "levelFile": "e2j",
+  "review": ["culture", "research", "earn", "consumer", "advertising", "profit", "manufacturer", "export", "import", "economy", "debt", "salary", "credit"],
+  "ignore": ["miso", "aichi"],
+  "notes": ["miso＝みそ"],
+  "paragraphs": [
+    "A small miso company in Aichi has a history of more than one hundred years. About ten years ago, however, it was in trouble. Fewer Japanese consumers were buying miso, and the company had a large debt to the bank. The owner could not even pay a good salary to his workers.",
+    "His daughter, who had studied food culture in France for several years, had an idea. She thought that people in other countries might be interested in miso because Japanese food was becoming popular there. The company decided to export its miso to Europe.",
+    "At first, sales were slow. After doing some research, the daughter found that many people in Europe did not know how to use miso. So the daughter made short videos that showed easy recipes, such as miso soup with vegetables and miso dressing for salad. This kind of advertising worked well, and orders began to come from shops in France and Germany.",
+    "Today, the company makes a profit again. It has paid back its debt and has gained credit with the bank. Its workers now earn a better salary, too. Other manufacturers in the town are now trying to export their products, too. Some people say that small companies like this one can help the local economy. Japan imports a lot of food, but it can also sell its own food to the world."
+  ],
+  "targets": [
+    { "marked": "Fewer Japanese consumers were buying miso, and the company had a large debt to the bank." },
+    { "marked": "She thought that people in other countries might be interested in miso because Japanese food was becoming popular there." },
+    { "marked": "This kind of advertising worked well, and orders began to come from shops in France and Germany." },
+    { "marked": "Other manufacturers in the town are now trying to export their products, too." }
+  ],
+  "summaries": [
+    { "text": "みそを買う日本の（{A}）が減り、会社は銀行に（{B}）。", "blanks": { "A": "消費者", "B": "大きな借金があった" } },
+    { "text": "日本の食べ物が人気になってきているので、外国の人も（{C}）と考えた。", "blanks": { "C": "みそに興味をもつかもしれない" } },
+    { "text": "このような（{D}）はうまくいき、（{E}）。", "blanks": { "D": "宣伝", "E": "フランスやドイツの店から注文が来はじめた" } },
+    { "text": "町の（{F}）も、今は自分たちの製品を（{G}）。", "blanks": { "F": "ほかの製造業者", "G": "輸出しようとしている" } }
+  ],
+  "ja": [
+    "愛知にある小さなみその会社には、100年以上の歴史があります。しかし、10年ほど前、この会社はこまっていました。みそを買う日本の消費者が減り、会社は銀行に大きな借金がありました。社長は社員に十分な給料をはらうこともできませんでした。（①は3番目の文）",
+    "フランスで数年間、食文化を学んでいた社長のむすめには、ある考えがありました。日本の食べ物がほかの国で人気になってきているので、そこの人たちもみそに興味をもつかもしれないと考えたのです。会社はヨーロッパにみそを輸出することに決めました。（②は2番目の文）",
+    "最初は、なかなか売れませんでした。少し調べてみると、ヨーロッパの多くの人は、みその使い方を知らないことがわかりました。そこで、むすめは野菜のみそ汁やサラダ用のみそドレッシングのような、かんたんな作り方を見せる短い動画を作りました。このような宣伝はうまくいき、フランスやドイツの店から注文が来はじめました。（③は最後の文）",
+    "今、会社はふたたびもうけを出しています。借金を返し、銀行からの信用も得ました。社員も、今は前よりよい給料を稼いでいます。町のほかの製造業者も、今は自分たちの製品を輸出しようとしています。このような小さな会社が地元の経済を助けられると言う人もいます。日本は多くの食べ物を輸入していますが、自分の国の食べ物を世界に売ることもできるのです。（④は3番目の文）"
+  ],
+  "questions": [
+    {
+      "q": "Why was the miso company in trouble about ten years ago?",
+      "qja": "みその会社は、10年ほど前、なぜこまっていたのですか。",
+      "correct": { "en": "Not as many people in Japan were buying its miso.", "ja": "日本でみそを買う人が前ほどいなくなっていたから。" },
+      "wrong": [
+        { "en": "Its workers asked for a higher salary.", "ja": "社員がもっと高い給料を求めたから。" },
+        { "en": "The bank closed its shop.", "ja": "銀行が会社の店を閉めたから。" },
+        { "en": "It could not make enough miso for Europe.", "ja": "ヨーロッパ向けのみそを十分に作れなかったから。" }
+      ],
+      "basis": "①の文",
+      "expl": "①の Fewer Japanese consumers were buying miso が、Not as many people in Japan were buying its miso に言いかえられている。"
+    },
+    {
+      "q": "What did the owner's daughter think?",
+      "qja": "社長のむすめはどう考えましたか。",
+      "correct": { "en": "Miso might sell in other countries because Japanese food was getting popular.", "ja": "日本の食べ物が人気になってきているので、ほかの国でもみそが売れるかもしれない。" },
+      "wrong": [
+        { "en": "Miso was too expensive for people in Europe.", "ja": "ヨーロッパの人にとって、みそは高すぎる。" },
+        { "en": "The company should open a restaurant in France.", "ja": "会社はフランスにレストランを開くべきだ。" },
+        { "en": "Young Japanese people would start eating miso again.", "ja": "日本の若い人がまたみそを食べはじめるだろう。" }
+      ],
+      "basis": "②の文",
+      "expl": "②の might be interested in miso が might sell に、was becoming popular が was getting popular に言いかえられている。"
+    },
+    {
+      "q": "How did the company get more orders?",
+      "qja": "会社はどのようにして注文をふやしましたか。",
+      "correct": { "en": "It showed people simple ways to cook with miso.", "ja": "みそを使ったかんたんな料理のしかたを見せた。" },
+      "wrong": [
+        { "en": "It sold miso at a lower price.", "ja": "みそをもっと安く売った。" },
+        { "en": "It opened its own shops in France and Germany.", "ja": "フランスとドイツに自分の店を開いた。" },
+        { "en": "It gave free miso soup to stores.", "ja": "店に無料のみそ汁を配った。" }
+      ],
+      "basis": "③の文＋前の文",
+      "expl": "③の This kind of advertising は前の文の「かんたんな作り方を見せる動画」を指す。easy recipes が simple ways to cook に言いかえられている。"
+    },
+    {
+      "q": "What is happening in the town now?",
+      "qja": "町では今、何が起きていますか。",
+      "correct": { "en": "More companies there are trying to sell their goods to other countries.", "ja": "町のもっと多くの会社が、製品をほかの国に売ろうとしている。" },
+      "wrong": [
+        { "en": "Companies have started to import miso from Europe.", "ja": "会社がヨーロッパからみそを輸入しはじめた。" },
+        { "en": "The miso company still cannot pay its workers.", "ja": "みその会社は、まだ社員に給料をはらえない。" },
+        { "en": "People have stopped buying food from the town.", "ja": "人々が町の食べ物を買わなくなった。" }
+      ],
+      "basis": "④の文",
+      "expl": "④の Other manufacturers ... are trying to export their products が、More companies ... are trying to sell their goods to other countries に言いかえられている。export は「ほかの国に売る」こと。"
+    }
+  ]
+}},
+{"id":"reading_p2v_03","src":"en-reading","data":{
+  "title": "長文ワーク 準2級 単語ワーク①② 3",
+  "level": "準2級",
+  "topic": "ブラジルから来た家族が町の祭りで日本の習慣を学び、自分たちの文化も紹介した話",
+  "category": "文化・国際",
+  "grade": "中学生",
+  "levelFile": "e2j",
+  "review": ["employee", "curious", "decision", "immigrant", "translate", "language", "culture", "foreign", "abroad", "custom", "tradition", "polite", "behave"],
+  "ignore": ["ana", "gunma", "sato", "samba"],
+  "notes": ["samba＝サンバ（ブラジルのおどり）"],
+  "paragraphs": [
+    "Ana and her family moved from Brazil to a small town in Gunma five years ago. Many immigrants from Brazil live in this town and work as employees in factories. When Ana's family first arrived, they did not understand the Japanese language well, so they often used a phone app to translate words.",
+    "Some Japanese customs seemed strange to Ana. For example, people took off their shoes at home and bowed when they said hello. She was worried that people might think she was rude because she did not know how to behave. Her neighbor, Mrs. Sato, kindly taught the family these customs and told them that being polite was important in Japan.",
+    "Every summer, the town holds a festival with a long tradition. Ana was curious about the festival, so Mrs. Sato invited her family to join the dance. At first, Ana felt shy, but the other dancers helped her learn the steps. After the festival, Ana asked Mrs. Sato, \"Can I share my culture with the town, too?\"",
+    "The next year, the town made a decision to add a new part to the festival. Ana's family and other families from Brazil cooked Brazilian food and showed a samba dance. Many Japanese people tried the food for the first time. Mrs. Sato said, \"Now our children can learn about a foreign culture without going abroad.\" The festival has become a place where two cultures meet."
+  ],
+  "targets": [
+    { "marked": "When Ana's family first arrived, they did not understand the Japanese language well, so they often used a phone app to translate words." },
+    { "marked": "She was worried that people might think she was rude because she did not know how to behave." },
+    { "marked": "At first, Ana felt shy, but the other dancers helped her learn the steps." },
+    { "marked": "The festival has become a place where two cultures meet." }
+  ],
+  "summaries": [
+    { "text": "アナの家族は（{A}）ので、よく（{B}）。", "blanks": { "A": "日本語がよくわからなかった", "B": "スマホのアプリで言葉を翻訳した" } },
+    { "text": "アナは（{C}）がわからなかったので、（{D}）と心配した。", "blanks": { "C": "どう振る舞えばいいか", "D": "失礼だと思われるかもしれない" } },
+    { "text": "最初アナは（{E}）が、ほかのおどり手が（{F}）。", "blanks": { "E": "はずかしかった", "F": "ステップを覚えるのを手伝ってくれた" } },
+    { "text": "祭りは（{G}）になった。", "blanks": { "G": "二つの文化が出会う場所" } }
+  ],
+  "ja": [
+    "アナと家族は5年前、ブラジルから群馬の小さな町にひっこしてきました。この町にはブラジルから来た移民がたくさん住んでいて、工場で従業員として働いています。アナの家族は来たばかりのころ日本語がよくわからなかったので、よくスマホのアプリで言葉を翻訳していました。（①は3番目の文）",
+    "日本の慣習の中には、アナにとってふしぎなものもありました。たとえば、人々は家でくつをぬぎ、あいさつのときにおじぎをしました。アナはどう振る舞えばいいかわからなかったので、失礼だと思われるかもしれないと心配しました。となりに住む佐藤さんは、家族にこうした慣習を親切に教え、日本では礼儀正しくすることが大切だと話しました。（②は3番目の文）",
+    "この町では毎年夏に、長い伝統のある祭りが開かれます。アナが祭りに興味しんしんだったので、佐藤さんはアナの家族をおどりにさそいました。最初アナははずかしかったのですが、ほかのおどり手がステップを覚えるのを手伝ってくれました。祭りのあと、アナは佐藤さんに「私の文化も町のみんなに紹介していいですか」とたずねました。（③は3番目の文）",
+    "次の年、町は祭りに新しい出し物を加えるという決定をしました。アナの家族とブラジルから来たほかの家族が、ブラジルの料理を作り、サンバのおどりを見せたのです。多くの日本人が初めてその料理を食べてみました。佐藤さんは「これで子どもたちは、外国へ行かなくても外国の文化を学べます」と言いました。祭りは二つの文化が出会う場所になったのです。（④は最後の文）"
+  ],
+  "questions": [
+    {
+      "q": "Why did Ana's family often use a phone app?",
+      "qja": "アナの家族は、なぜよくスマホのアプリを使ったのですか。",
+      "correct": { "en": "They needed help to understand Japanese.", "ja": "日本語を理解するのに助けが必要だったから。" },
+      "wrong": [
+        { "en": "They wanted to call their friends in Brazil.", "ja": "ブラジルの友だちに電話したかったから。" },
+        { "en": "They used it to find work in factories.", "ja": "工場の仕事を探すのに使ったから。" },
+        { "en": "Mrs. Sato asked them to use it.", "ja": "佐藤さんに使うようたのまれたから。" }
+      ],
+      "basis": "①の文",
+      "expl": "①の did not understand the Japanese language well から、日本語を理解するのに助けが必要だったとわかる。"
+    },
+    {
+      "q": "What did Mrs. Sato do for Ana's family?",
+      "qja": "佐藤さんはアナの家族のために何をしましたか。",
+      "correct": { "en": "She showed them how people usually act in Japan.", "ja": "日本で人々がふつうどう行動するかを教えた。" },
+      "wrong": [
+        { "en": "She taught them how to dance samba.", "ja": "サンバのおどり方を教えた。" },
+        { "en": "She translated Brazilian books into Japanese.", "ja": "ブラジルの本を日本語に翻訳した。" },
+        { "en": "She gave them new shoes for the festival.", "ja": "祭りのために新しいくつをあげた。" }
+      ],
+      "basis": "②の文＋次の文",
+      "expl": "②（どう振る舞えばいいかわからず心配した）と、次の文（佐藤さんが慣習を教えた）を合わせて考える。customs が how people usually act に言いかえられている。"
+    },
+    {
+      "q": "What happened when Ana joined the dance?",
+      "qja": "アナがおどりに加わったとき、何がありましたか。",
+      "correct": { "en": "Other people in the dance helped her.", "ja": "おどりに出ているほかの人たちが助けてくれた。" },
+      "wrong": [
+        { "en": "She taught the steps to the other dancers.", "ja": "アナがほかのおどり手にステップを教えた。" },
+        { "en": "She decided not to dance because she was shy.", "ja": "はずかしかったので、おどらないことにした。" },
+        { "en": "Mrs. Sato danced instead of her.", "ja": "佐藤さんがアナのかわりにおどった。" }
+      ],
+      "basis": "③の文",
+      "expl": "③の the other dancers helped her が、Other people in the dance helped her に言いかえられている。"
+    },
+    {
+      "q": "What was new at the festival the next year?",
+      "qja": "次の年の祭りでは、何が新しかったのですか。",
+      "correct": { "en": "People could enjoy food and a dance from Brazil.", "ja": "ブラジルの料理とおどりを楽しめた。" },
+      "wrong": [
+        { "en": "Children went abroad to learn about Brazil.", "ja": "子どもたちがブラジルについて学ぶために外国へ行った。" },
+        { "en": "Ana's family moved back to Brazil.", "ja": "アナの家族がブラジルにもどった。" },
+        { "en": "The festival stopped having Japanese dances.", "ja": "祭りで日本のおどりをやめた。" }
+      ],
+      "basis": "④の文＋前の文",
+      "expl": "第4段落の初め（ブラジルの料理とサンバを見せた）と、④（二つの文化が出会う場所になった）を合わせて考える。"
+    }
+  ]
+}},
+{"id":"reading_p2v_04","src":"en-reading","data":{
+  "title": "長文ワーク 準2級 単語ワーク①② 4",
+  "level": "準2級",
+  "topic": "犬がにおいで病気を見つける研究と、犬の鼻のような機械を作る計画",
+  "category": "科学・医療",
+  "grade": "中学生",
+  "levelFile": "e2j",
+  "review": ["university", "protect", "device", "virus", "disease", "research", "scientific", "chemical", "theory", "observation", "analysis", "detect", "symptom"],
+  "ignore": [],
+  "notes": [],
+  "meanings": {},
+  "paragraphs": [
+    "Dogs have a very good sense of smell. Their noses are thousands of times better than ours. Some scientists have a theory that dogs can even smell a disease in people. When we are sick, our bodies may produce special chemicals, and these chemicals can change the smell of our breath or skin.",
+    "To test this idea, a research team at a university in England trained dogs for several months. The dogs smelled many samples and learned to sit down when they found one from a sick person. In one study, the dogs were able to detect a virus in people who had no symptoms yet.",
+    "This is important because people without symptoms may not know that they are sick. They may go to school or work and spread the virus to others. If dogs could check people at airports or large events, it might be possible to stop a disease from spreading early. This could help protect many people.",
+    "However, more scientific work is still needed. Dogs sometimes make mistakes, and they get tired after working for a long time. Now, scientists are using careful observation and computer analysis to find out exactly which smells the dogs notice. They hope to make a machine that can do the same job as a dog's nose. Such a device could work all day without getting tired."
+  ],
+  "targets": [
+    { "marked": "When we are sick, our bodies may produce special chemicals, and these chemicals can change the smell of our breath or skin." },
+    { "marked": "In one study, the dogs were able to detect a virus in people who had no symptoms yet." },
+    { "marked": "If dogs could check people at airports or large events, it might be possible to stop a disease from spreading early. This could help protect many people." },
+    { "marked": "They hope to make a machine that can do the same job as a dog's nose. Such a device could work all day without getting tired." }
+  ],
+  "summaries": [
+    { "text": "病気のとき、体は（{A}）かもしれず、それが（{B}）ことがある。", "blanks": { "A": "特別な化学物質を作る", "B": "息やはだのにおいを変える" } },
+    { "text": "ある研究で、犬は（{C}）の（{D}）ことができた。", "blanks": { "C": "まだ症状のない人", "D": "ウイルスを見つける" } },
+    { "text": "犬が（{E}）ことができれば、病気が広がるのを早く止められるかもしれない。", "blanks": { "E": "空港や大きなイベントで人を調べる" } },
+    { "text": "科学者たちは（{F}）を作りたいと思っている。", "blanks": { "F": "犬の鼻と同じ仕事ができる機械" } }
+  ],
+  "ja": [
+    "犬はとてもすぐれた鼻をもっています。犬の鼻は、人間の鼻より何千倍もよいのです。犬は人の病気のにおいまでかぎ分けられるという理論をもつ科学者もいます。私たちが病気のとき、体は特別な化学物質を作ることがあり、その化学物質が息やはだのにおいを変えることがあるのです。（①は4番目の文）",
+    "この考えを確かめるために、イギリスのある大学の研究チームは数か月間、犬を訓練しました。犬はたくさんのサンプルのにおいをかぎ、病気の人のサンプルを見つけるとおすわりするようになりました。ある研究では、犬はまだ症状のない人のウイルスを見つけることができました。（②は3番目の文）",
+    "症状のない人は自分が病気だと気づいていないかもしれないので、これは大切なことです。そういう人は学校や仕事に行って、ほかの人にウイルスを広げてしまうかもしれません。犬が空港や大きなイベントで人を調べることができれば、病気が広がるのを早く止められるかもしれません。そうすれば、多くの人を守る助けになるでしょう。（③は3番目の文）",
+    "しかし、まだ科学的な研究がもっと必要です。犬はときどきまちがえますし、長い時間働くとつかれてしまいます。今、科学者たちは注意深い観察とコンピューターによる分析を使って、犬がどのにおいに気づいているのかを正確に調べています。科学者たちは、犬の鼻と同じ仕事ができる機械を作りたいと思っています。そのような装置なら、つかれずに一日中働けるかもしれません。（④は4番目の文）"
+  ],
+  "questions": [
+    {
+      "q": "What may happen to our bodies when we are sick?",
+      "qja": "病気のとき、私たちの体に何が起こることがありますか。",
+      "correct": { "en": "They may give off a different smell.", "ja": "ちがうにおいを出すことがある。" },
+      "wrong": [
+        { "en": "Our noses may become as good as dogs' noses.", "ja": "鼻が犬の鼻と同じくらいよくなることがある。" },
+        { "en": "Dogs may stop smelling us.", "ja": "犬が私たちのにおいをかがなくなることがある。" },
+        { "en": "Our skin may change color.", "ja": "はだの色が変わることがある。" }
+      ],
+      "basis": "①の文",
+      "expl": "①の these chemicals can change the smell of our breath or skin が、give off a different smell に言いかえられている。"
+    },
+    {
+      "q": "What were the dogs able to do in one study?",
+      "qja": "ある研究で、犬は何ができましたか。",
+      "correct": { "en": "They found the virus in people who did not feel sick yet.", "ja": "まだ具合が悪いと感じていない人のウイルスを見つけた。" },
+      "wrong": [
+        { "en": "They found the virus only in people with a high fever.", "ja": "高い熱がある人だけのウイルスを見つけた。" },
+        { "en": "They taught the scientists how to make samples.", "ja": "科学者にサンプルの作り方を教えた。" },
+        { "en": "They made people with the virus feel better.", "ja": "ウイルスのある人の気分をよくした。" }
+      ],
+      "basis": "②の文",
+      "expl": "②の detect が found に、had no symptoms yet が did not feel sick yet に言いかえられている。"
+    },
+    {
+      "q": "Why could dogs be useful at airports?",
+      "qja": "犬は空港でなぜ役に立つかもしれないのですか。",
+      "correct": { "en": "They might help to stop a disease before many people catch it.", "ja": "多くの人がかかる前に、病気を止める助けになるかもしれないから。" },
+      "wrong": [
+        { "en": "They could carry bags for sick travelers.", "ja": "病気の旅行者のかばんを運べるから。" },
+        { "en": "They could find people who are late for flights.", "ja": "飛行機におくれている人を見つけられるから。" },
+        { "en": "They might tell people which medicine to take.", "ja": "どの薬を飲めばいいか教えてくれるかもしれないから。" }
+      ],
+      "basis": "③の文",
+      "expl": "③の stop a disease from spreading early が、stop a disease before many people catch it に言いかえられている。"
+    },
+    {
+      "q": "What do scientists hope to do in the future?",
+      "qja": "科学者たちは将来、何をしたいと思っていますか。",
+      "correct": { "en": "Build a machine that can smell diseases like dogs do.", "ja": "犬のように病気のにおいをかぎ分けられる機械を作る。" },
+      "wrong": [
+        { "en": "Train dogs to work without getting tired.", "ja": "つかれずに働けるように犬を訓練する。" },
+        { "en": "Stop using dogs at large events.", "ja": "大きなイベントで犬を使うのをやめる。" },
+        { "en": "Make dogs' noses even better.", "ja": "犬の鼻をもっとよくする。" }
+      ],
+      "basis": "④の文",
+      "expl": "④の a machine that can do the same job as a dog's nose が、a machine that can smell diseases like dogs do に言いかえられている。"
+    }
+  ]
+}},
+{"id":"reading_p2v_05","src":"en-reading","data":{
+  "title": "長文ワーク 準2級 単語ワーク①② 5",
+  "level": "準2級",
+  "topic": "台風のあと、ペットといっしょに避難できる場所を作った町の話",
+  "category": "防災・動物",
+  "grade": "中学生",
+  "levelFile": "e2j",
+  "review": ["storage", "nervous", "mayor", "climate", "weather", "disaster", "emergency", "warn", "protect", "destroy", "aid", "assistance", "survival"],
+  "ignore": ["chiba"],
+  "notes": [],
+  "paragraphs": [
+    "Because the climate is changing, Japan has more heavy rain and strong typhoons than before. When the weather becomes dangerous, cities send messages to warn people to leave their homes. However, during past disasters, some people stayed at home because they could not take their pets with them.",
+    "In 2019, a strong typhoon destroyed many houses in a town in Chiba. An old man stayed in his house with his dog, and he was almost hurt. After this, the town decided to change its emergency plan so that people could protect both themselves and their pets.",
+    "Now, a school gym in the town has a special room for animals. People can bring their pets in cages, and volunteers give assistance to owners who need help. Pet food and water are also kept in a storage room there. The town got aid from a pet food company to buy these things.",
+    "Some people are afraid of animals, and pets often become nervous in a new place, so the pets are kept in a different room from people. The town says that pets are part of the family, and that this plan is important for the survival of both people and animals. The town's mayor says that other towns in Japan are now learning from this idea."
+  ],
+  "targets": [
+    { "marked": "However, during past disasters, some people stayed at home because they could not take their pets with them." },
+    { "marked": "After this, the town decided to change its emergency plan so that people could protect both themselves and their pets." },
+    { "marked": "People can bring their pets in cages, and volunteers give assistance to owners who need help." },
+    { "marked": "The town says that pets are part of the family, and that this plan is important for the survival of both people and animals." }
+  ],
+  "summaries": [
+    { "text": "過去の災害では、（{A}）ので、（{B}）人もいた。", "blanks": { "A": "ペットを連れて行けなかった", "B": "家に残った" } },
+    { "text": "町は、人々が（{C}）ように、（{D}）ことにした。", "blanks": { "C": "自分とペットの両方を守れる", "D": "緊急事態の計画を変える" } },
+    { "text": "人々はペットをケージに入れて連れてこられ、ボランティアが（{E}）。", "blanks": { "E": "助けが必要な飼い主を手伝う" } },
+    { "text": "この計画は（{F}）のために大切だ。", "blanks": { "F": "人と動物の両方が生きのびる" } }
+  ],
+  "ja": [
+    "気候が変わってきているので、日本では前よりも大雨や強い台風がふえています。天気が危険になると、市は家を出るよう警告するメッセージを送ります。しかし、過去の災害では、ペットを連れて行けないので家に残った人もいました。（①は3番目の文）",
+    "2019年、強い台風が千葉のある町で多くの家を破壊しました。あるおじいさんは犬といっしょに家に残り、もう少しでけがをするところでした。このことがあってから、町は人々が自分とペットの両方を守れるように、緊急事態の計画を変えることにしました。（②は3番目の文）",
+    "今、町の学校の体育館には、動物のための特別な部屋があります。人々はペットをケージに入れて連れてくることができ、ボランティアが助けが必要な飼い主を手伝います。ペットのえさと水も、そこの保管用の部屋に置いてあります。町はこうした物を買うために、ペットフードの会社から援助を受けました。（③は2番目の文）",
+    "動物をこわがる人もいますし、ペットも知らない場所では緊張しやすいので、ペットは人とは別の部屋に置かれます。町は、ペットは家族の一員であり、この計画は人と動物の両方が生きのびるために大切だと言っています。町長によると、日本のほかの町も今この考えを学んでいます。（④は2番目の文）"
+  ],
+  "questions": [
+    {
+      "q": "Why did some people stay at home during past disasters?",
+      "qja": "過去の災害のとき、なぜ家に残った人がいたのですか。",
+      "correct": { "en": "They were not able to bring their animals with them.", "ja": "自分の動物を連れて行くことができなかったから。" },
+      "wrong": [
+        { "en": "The city did not send any messages.", "ja": "市がメッセージを一つも送らなかったから。" },
+        { "en": "Their houses were stronger than the school.", "ja": "家のほうが学校より丈夫だったから。" },
+        { "en": "They wanted to watch the typhoon.", "ja": "台風を見たかったから。" }
+      ],
+      "basis": "①の文",
+      "expl": "①の could not take their pets with them が、were not able to bring their animals with them に言いかえられている。"
+    },
+    {
+      "q": "What did the town in Chiba do after the typhoon in 2019?",
+      "qja": "2019年の台風のあと、千葉の町は何をしましたか。",
+      "correct": { "en": "It made a new plan for emergencies that included pets.", "ja": "ペットもふくめた、緊急事態のための新しい計画を作った。" },
+      "wrong": [
+        { "en": "It built new houses for old people.", "ja": "お年寄りのために新しい家を建てた。" },
+        { "en": "It asked people to leave their pets at home.", "ja": "ペットを家に置いてくるようにたのんだ。" },
+        { "en": "It gave dogs to people who lived alone.", "ja": "一人ぐらしの人に犬をあげた。" }
+      ],
+      "basis": "②の文",
+      "expl": "②の change its emergency plan so that people could protect both themselves and their pets が言いかえられている。"
+    },
+    {
+      "q": "What can people get at the school gym now?",
+      "qja": "今、人々は学校の体育館で何を受けられますか。",
+      "correct": { "en": "Help from volunteers when they come with their pets.", "ja": "ペットといっしょに来たとき、ボランティアの手助け。" },
+      "wrong": [
+        { "en": "Pet food at a low price.", "ja": "安いペットのえさ。" },
+        { "en": "A new pet from a pet food company.", "ja": "ペットフードの会社からの新しいペット。" },
+        { "en": "A room where they can sleep with their pets.", "ja": "ペットといっしょにねられる部屋。" }
+      ],
+      "basis": "③の文",
+      "expl": "③の volunteers give assistance to owners が、Help from volunteers に言いかえられている。ペットは人とは別の部屋に置かれる（第4段落）。"
+    },
+    {
+      "q": "Why does the town think this plan is important?",
+      "qja": "町は、なぜこの計画が大切だと考えているのですか。",
+      "correct": { "en": "It helps both people and their animals stay alive in a disaster.", "ja": "災害のとき、人と動物の両方が生きのびる助けになるから。" },
+      "wrong": [
+        { "en": "It makes people buy more pet food.", "ja": "人々がペットのえさをもっと買うようになるから。" },
+        { "en": "It helps the town get money from companies.", "ja": "町が会社からお金をもらう助けになるから。" },
+        { "en": "It stops typhoons from destroying houses.", "ja": "台風が家をこわすのを防ぐから。" }
+      ],
+      "basis": "④の文",
+      "expl": "④の important for the survival of both people and animals が、helps both people and their animals stay alive に言いかえられている。"
+    }
+  ]
+}},
+{"id":"reading_p2v_06","src":"en-reading","data":{
+  "title": "長文ワーク 準2級 単語ワーク①② 6",
+  "level": "準2級",
+  "topic": "仕事を引退した男性が、近所のパン屋で大学生といっしょに働きはじめた話",
+  "category": "仕事・くらし",
+  "grade": "中学生",
+  "levelFile": "e2j",
+  "review": ["automobile", "knowledge", "profit", "employee", "employer", "hire", "retire", "pension", "occupation", "manager", "promotion", "company", "earn"],
+  "ignore": ["kato", "mori"],
+  "notes": [],
+  "paragraphs": [
+    "Mr. Kato worked for an automobile company for forty years. When he was sixty-five, he decided to retire. He received a pension every month, so he did not have to worry about money. However, after a few months at home, he started to feel bored and lonely.",
+    "One day, he saw a sign at a bakery near his house. It said, \"We hire people of all ages.\" The manager of the bakery, Ms. Mori, was looking for someone who could work in the early morning. Mr. Kato was used to getting up early, so he decided to try.",
+    "At the bakery, Mr. Kato is the oldest employee. Most of the other workers are university students. At first, he was not good at using the new machines, but the students taught him. In return, he shares what he learned during his long time at the company. With his knowledge, he tells them how to talk to customers politely and how to solve problems. He also gives Ms. Mori ideas to help the bakery make a bigger profit.",
+    "Mr. Kato does not earn as much money as before, and he has no chance of a promotion. But he says that his new occupation makes him happy because he can meet young people every day. Ms. Mori says, \"He is a wonderful worker. As an employer, I have learned that age does not matter.\""
+  ],
+  "targets": [
+    { "marked": "He received a pension every month, so he did not have to worry about money." },
+    { "marked": "Mr. Kato was used to getting up early, so he decided to try." },
+    { "marked": "In return, he shares what he learned during his long time at the company." },
+    { "marked": "But he says that his new occupation makes him happy because he can meet young people every day." }
+  ],
+  "summaries": [
+    { "text": "加藤さんは毎月（{A}）ので、（{B}）。", "blanks": { "A": "年金を受け取っていた", "B": "お金の心配をしなくてよかった" } },
+    { "text": "加藤さんは（{C}）ので、（{D}）。", "blanks": { "C": "早起きに慣れていた", "D": "やってみることにした" } },
+    { "text": "そのかわりに、加藤さんは（{E}）を伝えている。", "blanks": { "E": "会社で長く働いたあいだに学んだこと" } },
+    { "text": "加藤さんは、毎日（{F}）ので、新しい職業で幸せだと言う。", "blanks": { "F": "若い人に会える" } }
+  ],
+  "ja": [
+    "加藤さんは40年間、自動車の会社で働きました。65歳のとき、引退することにしました。毎月年金を受け取っていたので、お金の心配をしなくてよかったのです。しかし、家で数か月すごすと、たいくつでさびしく感じるようになりました。（①は3番目の文）",
+    "ある日、加藤さんは家の近くのパン屋で、はり紙を見つけました。そこには「どんな年れいの人でも雇います」と書いてありました。パン屋の経営者の森さんは、朝早くに働ける人を探していました。加藤さんは早起きに慣れていたので、やってみることにしました。（②は最後の文）",
+    "パン屋では、加藤さんがいちばん年上の従業員です。ほかの働く人のほとんどは大学生です。最初、加藤さんは新しい機械を使うのが苦手でしたが、学生たちが教えてくれました。そのかわりに、加藤さんは会社で長く働いたあいだに学んだことを伝えています。その知識を生かして、お客さんへのていねいな話し方や、問題の解決のしかたを教えているのです。森さんには、店のもうけをふやすための考えも伝えています。（③は4番目の文）",
+    "加藤さんは前ほどお金を稼いでいませんし、昇進することもありません。しかし、毎日若い人に会えるので、新しい職業で幸せだと言います。森さんは「加藤さんはすばらしい働き手です。雇い主として、年れいは関係ないことを学びました」と話しています。（④は2番目の文）"
+  ],
+  "questions": [
+    {
+      "q": "Why did Mr. Kato not have to worry about money after he retired?",
+      "qja": "加藤さんは引退したあと、なぜお金の心配をしなくてよかったのですか。",
+      "correct": { "en": "He was given money every month even after he stopped working.", "ja": "働くのをやめたあとも、毎月お金をもらっていたから。" },
+      "wrong": [
+        { "en": "His children sent him money.", "ja": "子どもがお金を送ってくれたから。" },
+        { "en": "The car company gave him a new job.", "ja": "自動車の会社が新しい仕事をくれたから。" },
+        { "en": "He sold his house near the bakery.", "ja": "パン屋の近くの家を売ったから。" }
+      ],
+      "basis": "①の文",
+      "expl": "①の received a pension every month が、was given money every month に言いかえられている。pension（年金）は、仕事をやめたあとに毎月もらうお金。"
+    },
+    {
+      "q": "Why did Mr. Kato decide to work at the bakery?",
+      "qja": "加藤さんは、なぜパン屋で働くことにしたのですか。",
+      "correct": { "en": "The bakery needed someone in the early morning, and he usually woke up early.", "ja": "パン屋は朝早くに働く人が必要で、加藤さんはふだん早起きだったから。" },
+      "wrong": [
+        { "en": "He wanted to learn how to make bread.", "ja": "パンの作り方を習いたかったから。" },
+        { "en": "Ms. Mori was an old friend of his.", "ja": "森さんが古い友だちだったから。" },
+        { "en": "The bakery paid more than the car company.", "ja": "パン屋のほうが自動車の会社より給料がよかったから。" }
+      ],
+      "basis": "②の文＋前の文",
+      "expl": "前の文（森さんは朝早くに働ける人を探していた）と、②（早起きに慣れていた）を合わせて考える。"
+    },
+    {
+      "q": "What does Mr. Kato do for the students?",
+      "qja": "加藤さんは学生たちのために何をしていますか。",
+      "correct": { "en": "He tells them things he learned in his past job.", "ja": "前の仕事で学んだことを伝えている。" },
+      "wrong": [
+        { "en": "He teaches them how to use the new machines.", "ja": "新しい機械の使い方を教えている。" },
+        { "en": "He helps them study for their classes at university.", "ja": "大学の授業の勉強を手伝っている。" },
+        { "en": "He gives them bread after work.", "ja": "仕事のあとにパンをあげている。" }
+      ],
+      "basis": "③の文",
+      "expl": "③の shares what he learned during his long time at the company が、tells them things he learned in his past job に言いかえられている。機械の使い方は、学生たちが加藤さんに教えた。"
+    },
+    {
+      "q": "Why is Mr. Kato happy with his new job?",
+      "qja": "加藤さんは、なぜ新しい仕事で幸せなのですか。",
+      "correct": { "en": "He has a chance to spend time with young people.", "ja": "若い人とすごす機会があるから。" },
+      "wrong": [
+        { "en": "He earns more money than before.", "ja": "前より多くのお金を稼いでいるから。" },
+        { "en": "He hopes to become the manager of the bakery.", "ja": "パン屋の経営者になりたいから。" },
+        { "en": "He can work at home.", "ja": "家で働けるから。" }
+      ],
+      "basis": "④の文",
+      "expl": "④の because he can meet young people every day が、has a chance to spend time with young people に言いかえられている。"
+    }
+  ]
+}},
+{"id":"reading_p2v_07","src":"en-reading","data":{
+  "title": "長文ワーク 準2級 単語ワーク①② 7",
+  "level": "準2級",
+  "topic": "観光客がふえすぎた島が、入島の税と森への立ち入りの法律で自然を守った話",
+  "category": "観光・自然",
+  "grade": "中学生",
+  "levelFile": "e2j",
+  "review": ["economy", "opinion", "resource", "law", "ban", "permit", "punish", "authority", "government", "enforcement", "criticize", "approval", "tax"],
+  "ignore": ["okinawa", "ueda"],
+  "notes": [],
+  "paragraphs": [
+    "A small island in Okinawa is famous for its beautiful sea and rare animals. In recent years, however, too many tourists have come. Some of them left trash on the beach and walked into the forest, where rare birds live.",
+    "To protect the island, the local government made a new law. Under this law, every visitor must pay a tax of 500 yen. The law also bans people from entering the forest alone. Only tour groups that are permitted by the island can go into the forest with a guide. People who break the rules can be punished.",
+    "At first, some people criticized the law. Shop owners worried that fewer tourists would come and that the island's economy would suffer. Another opinion was that it was difficult to check every visitor. To make enforcement easier, the island started selling tickets online and asked boat companies to check them.",
+    "Two years later, the result is clear. There is much less trash on the beach, and the number of rare birds has increased. Dr. Ueda, an authority on island birds, says that the law has worked well to protect the island's natural resources. The plan has also received approval from many visitors, who say that they are happy to help protect nature."
+  ],
+  "targets": [
+    { "marked": "Some of them left trash on the beach and walked into the forest, where rare birds live." },
+    { "marked": "Only tour groups that are permitted by the island can go into the forest with a guide." },
+    { "marked": "To make enforcement easier, the island started selling tickets online and asked boat companies to check them." },
+    { "marked": "The plan has also received approval from many visitors, who say that they are happy to help protect nature." }
+  ],
+  "summaries": [
+    { "text": "観光客の中には、（{A}）、（{B}）人もいた。", "blanks": { "A": "ビーチにごみを残し", "B": "めずらしい鳥がすむ森に入った" } },
+    { "text": "島に（{C}）ツアーのグループだけが、（{D}）。", "blanks": { "C": "許可された", "D": "ガイドといっしょに森に入れる" } },
+    { "text": "（{E}）ために、島は（{F}）、船の会社にチケットを確かめるようたのんだ。", "blanks": { "E": "法律の執行をしやすくする", "F": "チケットをネットで売りはじめ" } },
+    { "text": "この計画は、多くの観光客からも（{G}）。", "blanks": { "G": "承認されている" } }
+  ],
+  "ja": [
+    "沖縄のある小さな島は、美しい海とめずらしい動物で有名です。しかし、ここ数年、観光客が多く来すぎるようになりました。観光客の中には、ビーチにごみを残したり、めずらしい鳥がすむ森に入ったりする人もいました。（①は3番目の文）",
+    "島を守るために、地元の政府は新しい法律を作りました。この法律では、島に来る人はみんな500円の税金をはらわなければなりません。また、一人で森に入ることも禁止されています。島に許可されたツアーのグループだけが、ガイドといっしょに森に入れます。ルールを破った人は罰せられることがあります。（②は4番目の文）",
+    "最初は、この法律を批判する人もいました。店の人たちは、観光客が減って島の経済が苦しくなるのではないかと心配しました。島に来る人を全員調べるのはむずかしい、という意見もありました。法律の執行をしやすくするために、島はチケットをネットで売りはじめ、船の会社にチケットを確かめるようたのみました。（③は最後の文）",
+    "2年たって、結果ははっきりしています。ビーチのごみはずっと少なくなり、めずらしい鳥の数もふえました。島の鳥の権威である上田博士は、この法律は島の自然の資源を守るのにうまくいっていると言います。この計画は多くの観光客からも承認されていて、その人たちは自然を守る手伝いができてうれしいと話しています。（④は最後の文）"
+  ],
+  "questions": [
+    {
+      "q": "What problem did the island have?",
+      "qja": "島にはどんな問題がありましたか。",
+      "correct": { "en": "Some visitors did not take care of the beach and the forest.", "ja": "ビーチや森を大切にしない観光客がいた。" },
+      "wrong": [
+        { "en": "There were not enough boats for tourists.", "ja": "観光客のための船が足りなかった。" },
+        { "en": "Rare birds were attacking tourists.", "ja": "めずらしい鳥が観光客をおそっていた。" },
+        { "en": "The sea was too dirty to swim in.", "ja": "海がよごれすぎて泳げなかった。" }
+      ],
+      "basis": "①の文",
+      "expl": "①（ごみを残し、鳥のすむ森に入った）が、did not take care of the beach and the forest にまとめて言いかえられている。"
+    },
+    {
+      "q": "Who can go into the forest now?",
+      "qja": "今、森に入れるのはだれですか。",
+      "correct": { "en": "Visitors in groups that have the island's permission.", "ja": "島の許可をもつグループの観光客。" },
+      "wrong": [
+        { "en": "Anyone who pays a tax of 500 yen.", "ja": "500円の税金をはらった人ならだれでも。" },
+        { "en": "Only people who live on the island.", "ja": "島に住む人だけ。" },
+        { "en": "Shop owners and boat companies.", "ja": "店の人と船の会社。" }
+      ],
+      "basis": "②の文",
+      "expl": "②の tour groups that are permitted by the island が、groups that have the island's permission に言いかえられている。500円の税金は島に来る人全員がはらうもので、それだけでは森に入れない。"
+    },
+    {
+      "q": "How did the island make it easier to check visitors?",
+      "qja": "島はどのようにして、観光客を調べやすくしましたか。",
+      "correct": { "en": "It sold tickets on the Internet, and boat companies looked at them.", "ja": "チケットをネットで売り、船の会社がそれを確かめた。" },
+      "wrong": [
+        { "en": "It hired more police officers.", "ja": "警察官をもっと雇った。" },
+        { "en": "It stopped boats from coming to the island.", "ja": "船が島に来るのを止めた。" },
+        { "en": "It asked shop owners to check every visitor.", "ja": "店の人に観光客全員を調べるようたのんだ。" }
+      ],
+      "basis": "③の文",
+      "expl": "③の selling tickets online が sold tickets on the Internet に、asked boat companies to check them が boat companies looked at them に言いかえられている。"
+    },
+    {
+      "q": "What do many visitors think about the plan?",
+      "qja": "多くの観光客は、この計画をどう思っていますか。",
+      "correct": { "en": "They agree with it because they can help nature.", "ja": "自然の役に立てるので、賛成している。" },
+      "wrong": [
+        { "en": "They think the tax is too high.", "ja": "税金が高すぎると思っている。" },
+        { "en": "They want the law to end soon.", "ja": "法律がすぐに終わってほしいと思っている。" },
+        { "en": "They are angry that they cannot enter the forest.", "ja": "森に入れないのでおこっている。" }
+      ],
+      "basis": "④の文",
+      "expl": "④の received approval from many visitors が agree with it に、happy to help protect nature が because they can help nature に言いかえられている。"
+    }
+  ]
+}},
+{"id":"reading_p2v_08","src":"en-reading","data":{
+  "title": "長文ワーク 準2級 単語ワーク①② 8",
+  "level": "準2級",
+  "topic": "転校して不安だった中学生が、心理学者の本を読み、日記で気持ちを整理した話",
+  "category": "心・学校生活",
+  "grade": "中学生",
+  "levelFile": "e2j",
+  "review": ["recommend", "behave", "essay", "personality", "psychologist", "behavior", "nervous", "curious", "upset", "regret", "comfort", "therapy", "confuse"],
+  "ignore": ["ken"],
+  "notes": [],
+  "paragraphs": [
+    "Ken moved to a new city when he was in the second year of junior high school. On his first day at the new school, he felt nervous and could not speak to anyone. When he got home, he was so upset that he did not want to eat dinner.",
+    "His mother recommended a book written by a psychologist. The book said that every person has a different personality. Some people are curious and enjoy meeting new people, but others need more time to feel relaxed. The book explained that people behave differently, and that both types are normal.",
+    "The book also said that writing about feelings can be a kind of therapy. So Ken started to keep a diary. Every night, he wrote about what happened at school and how he felt. At first, his feelings confused him, but writing them down helped him understand his own behavior.",
+    "After a month, Ken noticed that he felt less afraid. One day, he joined a group of classmates who were talking about a video game. Now he has a few good friends. He even wrote an essay about his experience for a school contest. He says, \"I do not regret those hard days. They taught me that it is okay to be slow.\" His diary is still a comfort to him when he has a bad day."
+  ],
+  "targets": [
+    { "marked": "When he got home, he was so upset that he did not want to eat dinner." },
+    { "marked": "Some people are curious and enjoy meeting new people, but others need more time to feel relaxed." },
+    { "marked": "At first, his feelings confused him, but writing them down helped him understand his own behavior." },
+    { "marked": "His diary is still a comfort to him when he has a bad day." }
+  ],
+  "summaries": [
+    { "text": "家に帰ったとき、ケンは（{A}）、（{B}）。", "blanks": { "A": "とても動揺していて", "B": "夕食を食べたくなかった" } },
+    { "text": "好奇心が強く、新しい人に会うのを楽しむ人もいれば、（{C}）人もいる。", "blanks": { "C": "落ち着くまでにもっと時間が必要な" } },
+    { "text": "最初は（{D}）が、気持ちを書き出すことで（{E}）。", "blanks": { "D": "自分の気持ちに混乱した", "E": "自分の振る舞いを理解できた" } },
+    { "text": "（{F}）には、日記が今もケンの（{G}）になっている。", "blanks": { "F": "いやなことがあった日", "G": "なぐさめ" } }
+  ],
+  "ja": [
+    "ケンは中学2年生のとき、新しい市にひっこしました。新しい学校の最初の日、ケンは緊張して、だれとも話せませんでした。家に帰ったとき、ケンはとても動揺していて、夕食を食べたくありませんでした。（①は3番目の文）",
+    "お母さんは、心理学者が書いた本をケンに勧めました。その本には、人はそれぞれちがう個性をもっていると書いてありました。好奇心が強く、新しい人に会うのを楽しむ人もいれば、落ち着くまでにもっと時間が必要な人もいます。本には、人によって振る舞い方がちがい、どちらのタイプもふつうのことだと説明してありました。（②は3番目の文）",
+    "本には、気持ちについて書くことが療法のひとつになるとも書いてありました。そこで、ケンは日記をつけはじめました。毎晩、学校であったことと、そのときの気持ちを書きました。最初は自分の気持ちに混乱しましたが、気持ちを書き出すことで、自分の振る舞いを理解できるようになりました。（③は最後の文）",
+    "1か月たつと、ケンは前ほどこわくなくなっていることに気づきました。ある日、ケンはテレビゲームの話をしているクラスメートのグループに加わりました。今では何人か仲のよい友だちがいます。学校のコンクールのために、自分の体験について作文も書きました。ケンは「つらかった日々を後悔していません。ゆっくりでもいいんだと教えてくれたからです」と言います。いやなことがあった日には、日記が今もケンのなぐさめになっています。（④は最後の文）"
+  ],
+  "questions": [
+    {
+      "q": "How did Ken feel after his first day at the new school?",
+      "qja": "新しい学校の最初の日のあと、ケンはどう感じましたか。",
+      "correct": { "en": "He felt so bad that he did not want any food.", "ja": "とてもつらくて、何も食べたくなかった。" },
+      "wrong": [
+        { "en": "He was excited about his new friends.", "ja": "新しい友だちのことでわくわくしていた。" },
+        { "en": "He was angry with his teacher.", "ja": "先生におこっていた。" },
+        { "en": "He was very hungry because he did not eat lunch.", "ja": "昼ごはんを食べなかったので、とてもおなかがすいていた。" }
+      ],
+      "basis": "①の文",
+      "expl": "①の was so upset that he did not want to eat dinner が、felt so bad that he did not want any food に言いかえられている。"
+    },
+    {
+      "q": "What did the psychologist's book say about people?",
+      "qja": "心理学者の本には、人についてどう書いてありましたか。",
+      "correct": { "en": "It is normal for some people to need a long time to get used to others.", "ja": "ほかの人に慣れるのに長い時間がかかる人がいるのは、ふつうのことだ。" },
+      "wrong": [
+        { "en": "Curious people are better than other people.", "ja": "好奇心の強い人は、ほかの人よりすぐれている。" },
+        { "en": "Everyone enjoys meeting new people.", "ja": "だれでも新しい人に会うのを楽しむ。" },
+        { "en": "People should change their personality.", "ja": "人は個性を変えるべきだ。" }
+      ],
+      "basis": "②の文＋次の文",
+      "expl": "②（落ち着くまでにもっと時間が必要な人もいる）と、次の文（どちらのタイプもふつうだ）を合わせて考える。"
+    },
+    {
+      "q": "How did keeping a diary help Ken?",
+      "qja": "日記をつけることは、ケンにどう役立ちましたか。",
+      "correct": { "en": "It helped him see why he acted the way he did.", "ja": "自分がなぜそのように行動したのかがわかるようになった。" },
+      "wrong": [
+        { "en": "It helped him make many friends on the first day.", "ja": "最初の日にたくさんの友だちができた。" },
+        { "en": "It made his mother stop worrying about him.", "ja": "お母さんがケンの心配をしなくなった。" },
+        { "en": "It helped him get good grades at school.", "ja": "学校でよい成績がとれた。" }
+      ],
+      "basis": "③の文",
+      "expl": "③の helped him understand his own behavior が、helped him see why he acted the way he did に言いかえられている。"
+    },
+    {
+      "q": "When does Ken's diary help him now?",
+      "qja": "今、ケンの日記はどんなときに役立っていますか。",
+      "correct": { "en": "When something bad happens to him.", "ja": "いやなことがあったとき。" },
+      "wrong": [
+        { "en": "When he plays video games with his friends.", "ja": "友だちとテレビゲームをするとき。" },
+        { "en": "When he has a test at school.", "ja": "学校でテストがあるとき。" },
+        { "en": "When he moves to another city.", "ja": "別の市にひっこすとき。" }
+      ],
+      "basis": "④の文",
+      "expl": "④の when he has a bad day が、When something bad happens to him に言いかえられている。"
+    }
+  ]
+}},
+{"id":"reading_p2v_09","src":"en-reading","data":{
+  "title": "長文ワーク 準2級 単語ワーク①② 9",
+  "level": "準2級",
+  "topic": "木から作る、鋼鉄のように強くて軽い新しい素材と、車への利用",
+  "category": "テクノロジー・素材",
+  "grade": "中学生",
+  "levelFile": "e2j",
+  "review": ["climate", "manufacturer", "consumer", "device", "electronic", "material", "resource", "storage", "install", "invent", "production", "steel", "automobile"],
+  "ignore": ["kyoto"],
+  "notes": [],
+  "meanings": {},
+  "paragraphs": [
+    "Most automobiles today are made mainly of steel. Steel is strong, but it is also heavy. Heavy cars use more gas, and making steel needs a lot of energy. For this reason, scientists have been looking for a new material that is light and strong.",
+    "A team at a university in Kyoto invented a way to make such a material from wood. They break wood into extremely small pieces and press them together. The new material weighs only about one fifth as much as steel, but it is just as strong.",
+    "Wood is a resource that we can grow again, so this material is good for the environment and may help slow climate change. Companies are now testing it for car parts and electronic devices such as smartphones and speakers. It may also be used for storage boxes for batteries. A test car made with the material has been shown to the public, and a computer program installed in the car records how much energy it saves.",
+    "However, there are still problems. Production of the material costs much more than making steel, so it is too expensive for most companies now. The team is working with a car manufacturer to find a cheaper way to make it. If they succeed, consumers may one day drive cars made from trees."
+  ],
+  "targets": [
+    { "marked": "For this reason, scientists have been looking for a new material that is light and strong." },
+    { "marked": "The new material weighs only about one fifth as much as steel, but it is just as strong." },
+    { "marked": "Companies are now testing it for car parts and electronic devices such as smartphones and speakers." },
+    { "marked": "Production of the material costs much more than making steel, so it is too expensive for most companies now." }
+  ],
+  "summaries": [
+    { "text": "そのため、科学者たちは（{A}）を探してきた。", "blanks": { "A": "軽くて強い新しい素材" } },
+    { "text": "新しい素材は（{B}）が、（{C}）。", "blanks": { "B": "鋼鉄の約5分の1の重さしかない", "C": "鋼鉄と同じくらい強い" } },
+    { "text": "会社は今、車の部品や、スマートフォンやスピーカーのような（{D}）に、それを使うテストをしている。", "blanks": { "D": "電子の装置" } },
+    { "text": "この素材の（{E}）ので、今は（{F}）。", "blanks": { "E": "生産には、鋼鉄を作るよりずっとお金がかかる", "F": "ほとんどの会社には高すぎる" } }
+  ],
+  "ja": [
+    "今の自動車のほとんどは、おもに鋼鉄でできています。鋼鉄は強いのですが、重くもあります。重い車はガソリンを多く使いますし、鋼鉄を作るにはたくさんのエネルギーが要ります。そのため、科学者たちは軽くて強い新しい素材を探してきました。（①は最後の文）",
+    "京都のある大学のチームが、そのような素材を木から作る方法を発明しました。木をとても小さくくだいて、それをおし固めるのです。新しい素材は鋼鉄の約5分の1の重さしかありませんが、鋼鉄と同じくらい強いのです。（②は最後の文）",
+    "木はまた育てることのできる資源なので、この素材は環境によく、気候の変化をおさえる助けになるかもしれません。会社は今、車の部品や、スマートフォンやスピーカーのような電子の装置に、この素材を使うテストをしています。電池を保管する箱に使われるかもしれません。この素材で作った試験用の車がすでに公開されていて、車にインストールされたコンピューターのプログラムが、どのくらいエネルギーを節約できたかを記録しています。（③は2番目の文）",
+    "しかし、まだ問題もあります。この素材の生産には、鋼鉄を作るよりずっとお金がかかるので、今はほとんどの会社には高すぎるのです。チームは自動車の製造業者と協力して、もっと安く作る方法を探しています。それができれば、消費者はいつか木から作られた車に乗るかもしれません。（④は2番目の文）"
+  ],
+  "questions": [
+    {
+      "q": "Why are scientists looking for a new material for cars?",
+      "qja": "科学者たちは、なぜ車のための新しい素材を探しているのですか。",
+      "correct": { "en": "Steel is heavy, and heavy cars need more gas.", "ja": "鋼鉄は重く、重い車はガソリンを多く必要とするから。" },
+      "wrong": [
+        { "en": "Steel is not strong enough for cars.", "ja": "鋼鉄は車にとって強さが足りないから。" },
+        { "en": "There are not enough trees in Japan.", "ja": "日本には木が足りないから。" },
+        { "en": "Cars made of steel are too small.", "ja": "鋼鉄でできた車は小さすぎるから。" }
+      ],
+      "basis": "①の文＋前の文",
+      "expl": "①の For this reason は、前の文の「鋼鉄は重く、重い車はガソリンを多く使う」を指す。"
+    },
+    {
+      "q": "What is special about the new material?",
+      "qja": "新しい素材の特別な点は何ですか。",
+      "correct": { "en": "It is much lighter than steel but has the same strength.", "ja": "鋼鉄よりずっと軽いが、強さは同じ。" },
+      "wrong": [
+        { "en": "It is heavier but stronger than steel.", "ja": "鋼鉄より重いが、強い。" },
+        { "en": "It can be made without using any wood.", "ja": "木を使わずに作れる。" },
+        { "en": "It is cheaper to make than steel.", "ja": "鋼鉄より安く作れる。" }
+      ],
+      "basis": "②の文",
+      "expl": "②の weighs only about one fifth as much as steel が much lighter than steel に、just as strong が has the same strength に言いかえられている。"
+    },
+    {
+      "q": "What are companies doing with the material?",
+      "qja": "会社はこの素材で何をしていますか。",
+      "correct": { "en": "They are trying it in cars and electronic products.", "ja": "車や電子の製品で試している。" },
+      "wrong": [
+        { "en": "They are selling it to build houses.", "ja": "家を建てるために売っている。" },
+        { "en": "They are using it to grow more trees.", "ja": "もっと木を育てるために使っている。" },
+        { "en": "They are making steel from it.", "ja": "それから鋼鉄を作っている。" }
+      ],
+      "basis": "③の文",
+      "expl": "③の testing it for car parts and electronic devices が、trying it in cars and electronic products に言いかえられている。"
+    },
+    {
+      "q": "Why do most companies not use the material yet?",
+      "qja": "ほとんどの会社が、まだこの素材を使わないのはなぜですか。",
+      "correct": { "en": "Making it still costs too much.", "ja": "作るのに、まだお金がかかりすぎるから。" },
+      "wrong": [
+        { "en": "It is not good for the environment.", "ja": "環境によくないから。" },
+        { "en": "It breaks easily in cars.", "ja": "車の中でこわれやすいから。" },
+        { "en": "Nobody knows how to make it.", "ja": "だれも作り方を知らないから。" }
+      ],
+      "basis": "④の文",
+      "expl": "④の Production of the material costs much more than making steel, so it is too expensive が、Making it still costs too much に言いかえられている。"
+    }
+  ]
+}},
+{"id":"reading_p2v_10","src":"en-reading","data":{
+  "title": "長文ワーク 準2級 単語ワーク①② 10",
+  "level": "準2級",
+  "topic": "中学生が大学の教授から調査のしかたを習い、朝ごはんのアンケートを取った話",
+  "category": "教育・研究",
+  "grade": "中学生",
+  "levelFile": "e2j",
+  "review": ["curious", "scientific", "decision", "university", "educational", "knowledge", "academic", "essay", "survey", "poll", "instruction", "assessment", "recommend"],
+  "ignore": ["sendai"],
+  "notes": [],
+  "paragraphs": [
+    "Last summer, a group of junior high school students in Sendai visited a university for a special educational program. A professor who studies what people eat taught them how to do academic research. The students were surprised that research is not only about reading books. Many of them were curious about how a real researcher works.",
+    "First, the professor gave instructions on how to make a survey. She said that good questions must be short and clear. She also explained the difference between a survey and an opinion poll on the news. Then the students made their own survey about breakfast and asked 200 students at their school to answer it.",
+    "The results were interesting. About one in five students did not eat breakfast every day, and many of them said that they felt sleepy in class. With help from university students, the group used a computer to study the answers in a scientific way and made charts. After seeing the charts, the group made a decision to share the results with the whole school.",
+    "At the end of the program, each student wrote an essay about the results. The professor read them and gave an assessment of each one. She said, \"Knowledge from books is important, but finding answers by yourself is even more exciting.\" She recommends that young people try research about things around them."
+  ],
+  "targets": [
+    { "marked": "A professor who studies what people eat taught them how to do academic research." },
+    { "marked": "Then the students made their own survey about breakfast and asked 200 students at their school to answer it." },
+    { "marked": "About one in five students did not eat breakfast every day, and many of them said that they felt sleepy in class." },
+    { "marked": "She recommends that young people try research about things around them." }
+  ],
+  "summaries": [
+    { "text": "（{A}）教授が、（{B}）を教えた。", "blanks": { "A": "人々が何を食べているかを研究している", "B": "学問の研究のやり方" } },
+    { "text": "生徒たちは（{C}）を作り、（{D}）。", "blanks": { "C": "朝ごはんについての自分たちの調査", "D": "学校の200人の生徒に答えてもらった" } },
+    { "text": "約（{E}）の生徒が毎日は朝ごはんを食べておらず、その多くが（{F}）と言った。", "blanks": { "E": "5人に1人", "F": "授業中にねむくなる" } },
+    { "text": "教授は、若い人たちが（{G}）ことを勧めている。", "blanks": { "G": "身の回りのことについて研究してみる" } }
+  ],
+  "ja": [
+    "去年の夏、仙台の中学生のグループが、特別な教育のプログラムのためにある大学を訪れました。人々が何を食べているかを研究している教授が、学問の研究のやり方を教えてくれました。生徒たちは、研究が本を読むことだけではないと知っておどろきました。多くの生徒は、本物の研究者がどのように働くのかに興味しんしんでした。（①は2番目の文）",
+    "まず、教授は調査の作り方について指示を出しました。よい質問は短くてわかりやすくなければならない、と教授は言いました。また、調査と、ニュースで見る世論調査とのちがいも説明しました。それから生徒たちは朝ごはんについての自分たちの調査を作り、学校の200人の生徒に答えてもらいました。（②は最後の文）",
+    "結果はおもしろいものでした。約5人に1人の生徒が毎日は朝ごはんを食べておらず、その多くが授業中にねむくなると答えました。グループは大学生に手伝ってもらいながら、コンピューターで答えを科学的な方法で調べ、グラフを作りました。グラフを見たあと、グループは結果を学校のみんなに伝えるという決定をしました。（③は2番目の文）",
+    "プログラムの最後に、生徒は一人ひとり結果について作文を書きました。教授はそれを読んで、一つひとつに評価をつけました。教授は「本から得る知識は大切ですが、自分で答えを見つけるのはもっとわくわくすることです」と言いました。教授は、若い人たちが身の回りのことについて研究してみることを勧めています。（④は最後の文）"
+  ],
+  "questions": [
+    {
+      "q": "What did the professor teach the students?",
+      "qja": "教授は生徒たちに何を教えましたか。",
+      "correct": { "en": "How to study a topic like a researcher.", "ja": "研究者のようにテーマを調べる方法。" },
+      "wrong": [
+        { "en": "How to cook a healthy breakfast.", "ja": "健康的な朝ごはんの作り方。" },
+        { "en": "How to read books more quickly.", "ja": "本をもっと速く読む方法。" },
+        { "en": "How to become a university student.", "ja": "大学生になる方法。" }
+      ],
+      "basis": "①の文",
+      "expl": "①の how to do academic research が、how to study a topic like a researcher に言いかえられている。教授は食べ物を研究しているが、料理を教えたわけではない。"
+    },
+    {
+      "q": "What did the students do after they made their survey?",
+      "qja": "生徒たちは調査を作ったあと、何をしましたか。",
+      "correct": { "en": "They asked many students at their own school to answer the questions.", "ja": "自分たちの学校の多くの生徒に、質問に答えてもらった。" },
+      "wrong": [
+        { "en": "They sent it to a news program.", "ja": "ニュース番組に送った。" },
+        { "en": "They gave it to the professor's students.", "ja": "教授の学生にわたした。" },
+        { "en": "They asked their parents about breakfast.", "ja": "親に朝ごはんについてたずねた。" }
+      ],
+      "basis": "②の文",
+      "expl": "②の asked 200 students at their school to answer it が、asked many students at their own school to answer the questions に言いかえられている。"
+    },
+    {
+      "q": "What did the survey show?",
+      "qja": "調査で何がわかりましたか。",
+      "correct": { "en": "Many of the students who did not eat breakfast every day felt tired during lessons.", "ja": "毎日は朝ごはんを食べない生徒の多くが、授業中にねむかった。" },
+      "wrong": [
+        { "en": "Most students ate breakfast at school.", "ja": "ほとんどの生徒が学校で朝ごはんを食べていた。" },
+        { "en": "Students who ate breakfast felt sleepy in class.", "ja": "朝ごはんを食べた生徒が授業中にねむかった。" },
+        { "en": "One in five students ate too much breakfast.", "ja": "5人に1人の生徒が朝ごはんを食べすぎていた。" }
+      ],
+      "basis": "③の文",
+      "expl": "③の felt sleepy in class が、felt tired during lessons に言いかえられている。ねむくなったのは朝ごはんを食べない生徒のほう。"
+    },
+    {
+      "q": "What does the professor want young people to do?",
+      "qja": "教授は、若い人たちに何をしてほしいと思っていますか。",
+      "correct": { "en": "Look into things in their daily lives by themselves.", "ja": "ふだんの生活の中のことを自分で調べること。" },
+      "wrong": [
+        { "en": "Read more books than before.", "ja": "前よりもたくさん本を読むこと。" },
+        { "en": "Write an essay every day.", "ja": "毎日作文を書くこと。" },
+        { "en": "Go to a university when they are young.", "ja": "若いうちに大学へ行くこと。" }
+      ],
+      "basis": "④の文＋前の文",
+      "expl": "④の try research about things around them が、Look into things in their daily lives に言いかえられている。前の文の「自分で答えを見つける」とも合う。"
+    }
+  ]
+}},
+{"id":"reading_p2v_11","src":"en-reading","data":{
+  "title": "長文ワーク 準2級 単語ワーク③④ 1",
+  "level": "準2級",
+  "topic": "ひざのけがで家にいることがふえた祖母が、口の体操でかむ力を取りもどした話",
+  "category": "健康・家族",
+  "grade": "中学生",
+  "levelFile": "e2j",
+  "review": ["elderly", "convenient", "celebrate", "diet", "muscle", "habit", "injury", "breathe", "stomach", "bite", "throat", "flavor", "knee"],
+  "ignore": ["yumi"],
+  "notes": ["porridge＝おかゆ"],
+  "meanings": {},
+  "paragraphs": [
+    "Yumi's grandmother is eighty years old. Last year, she had an injury to her knee, and she could not go out for a long time. While she stayed at home, she became quiet and stopped eating many kinds of food.",
+    "One day, Yumi noticed that her grandmother only ate soft food like rice porridge. Her grandmother said, \"It is hard to bite meat now, and sometimes food gets stuck in my throat.\" A doctor explained that the muscles around the mouth become weak when people do not talk or chew much.",
+    "The doctor taught her some easy mouth exercises for elderly people. She opens her mouth wide, moves her tongue, and breathes slowly through her nose. The exercises are convenient because she can do them anywhere. She also sings songs with Yumi every evening. These exercises soon became a daily habit.",
+    "After three months, her grandmother could chew harder food again. Her diet became healthier, and her stomach felt better. She says that she can enjoy the flavor of each dish now. \"I did not know that singing could help me eat,\" she said with a smile. Last month, the family celebrated her birthday at a restaurant."
+  ],
+  "targets": [
+    { "marked": "While she stayed at home, she became quiet and stopped eating many kinds of food." },
+    { "marked": "A doctor explained that the muscles around the mouth become weak when people do not talk or chew much." },
+    { "marked": "These exercises soon became a daily habit." },
+    { "marked": "She says that she can enjoy the flavor of each dish now." }
+  ],
+  "summaries": [
+    { "text": "家にいるあいだに、祖母は（{A}）、（{B}）。", "blanks": { "A": "口数が少なくなり", "B": "いろいろな食べ物を食べなくなった" } },
+    { "text": "人が（{C}）と、口のまわりの（{D}）。", "blanks": { "C": "あまり話したりかんだりしない", "D": "筋肉が弱くなる" } },
+    { "text": "これらの体操は、すぐに（{E}）になった。", "blanks": { "E": "毎日の習慣" } },
+    { "text": "祖母は今、（{F}）を楽しめると言う。", "blanks": { "F": "一つひとつの料理の風味" } }
+  ],
+  "ja": [
+    "ユミのおばあさんは80歳です。去年、ひざにけがをして、長いあいだ外出できませんでした。家にいるあいだに、おばあさんは口数が少なくなり、いろいろな食べ物を食べなくなりました。（①は3番目の文）",
+    "ある日、ユミはおばあさんがおかゆのようなやわらかい物しか食べていないことに気づきました。おばあさんは「今は肉をかむのがたいへんで、ときどき食べ物がのどにつかえるの」と言いました。医者は、人があまり話したりかんだりしないと、口のまわりの筋肉が弱くなると説明しました。（②は3番目の文）",
+    "医者は、お年寄りのためのかんたんな口の体操を教えてくれました。口を大きく開け、舌を動かし、鼻でゆっくり呼吸するのです。どこでもできるので、この体操は便利です。おばあさんは毎晩、ユミといっしょに歌も歌います。これらの体操は、すぐに毎日の習慣になりました。（③は最後の文）",
+    "3か月後、おばあさんはまたかたい物をかめるようになりました。食事が健康的になり、おなかの調子もよくなりました。おばあさんは、今は一つひとつの料理の風味を楽しめると言います。「歌が食べることの役に立つなんて知らなかったわ」と、おばあさんは笑顔で言いました。先月、家族はレストランでおばあさんの誕生日を祝いました。（④は3番目の文）"
+  ],
+  "questions": [
+    {
+      "q": "What happened to Yumi's grandmother while she stayed at home?",
+      "qja": "家にいるあいだに、ユミのおばあさんに何が起きましたか。",
+      "correct": { "en": "She talked less and ate fewer kinds of food.", "ja": "話すことが減り、食べる物の種類も減った。" },
+      "wrong": [
+        { "en": "She hurt her knee again.", "ja": "またひざをけがした。" },
+        { "en": "She started to cook for Yumi every day.", "ja": "毎日ユミのために料理を始めた。" },
+        { "en": "She ate more meat than before.", "ja": "前より多く肉を食べた。" }
+      ],
+      "basis": "①の文",
+      "expl": "①の became quiet が talked less に、stopped eating many kinds of food が ate fewer kinds of food に言いかえられている。"
+    },
+    {
+      "q": "According to the doctor, why do the muscles around the mouth become weak?",
+      "qja": "医者によると、口のまわりの筋肉はなぜ弱くなるのですか。",
+      "correct": { "en": "People do not use their mouths enough for talking and chewing.", "ja": "話したりかんだりするのに、口を十分に使わないから。" },
+      "wrong": [
+        { "en": "People eat too much meat.", "ja": "肉を食べすぎるから。" },
+        { "en": "People sing too many songs.", "ja": "歌を歌いすぎるから。" },
+        { "en": "People hurt their knees.", "ja": "ひざをけがするから。" }
+      ],
+      "basis": "②の文",
+      "expl": "②の when people do not talk or chew much が、do not use their mouths enough for talking and chewing に言いかえられている。"
+    },
+    {
+      "q": "What did the grandmother do with Yumi every evening?",
+      "qja": "おばあさんは毎晩、ユミと何をしましたか。",
+      "correct": { "en": "She sang songs with her.", "ja": "いっしょに歌を歌った。" },
+      "wrong": [
+        { "en": "She went for a walk with her.", "ja": "いっしょに散歩に行った。" },
+        { "en": "She visited the doctor with her.", "ja": "いっしょに医者に行った。" },
+        { "en": "She cooked soft food with her.", "ja": "いっしょにやわらかい料理を作った。" }
+      ],
+      "basis": "③の前の文",
+      "expl": "③の前の文 She also sings songs with Yumi every evening に書かれている。歌も体操と同じく毎日の習慣になった。"
+    },
+    {
+      "q": "How is the grandmother's life different now?",
+      "qja": "おばあさんの生活は今、どう変わりましたか。",
+      "correct": { "en": "She can taste and enjoy her meals again.", "ja": "また食事を味わって楽しめるようになった。" },
+      "wrong": [
+        { "en": "She eats only rice porridge.", "ja": "おかゆしか食べない。" },
+        { "en": "She works as a singer.", "ja": "歌手として働いている。" },
+        { "en": "She no longer needs to see a doctor about her knee.", "ja": "ひざのことで医者に行く必要がなくなった。" }
+      ],
+      "basis": "④の文",
+      "expl": "④の can enjoy the flavor of each dish が、can taste and enjoy her meals に言いかえられている。ひざについては、第4段落に書かれていない。"
+    }
+  ]
+}},
+{"id":"reading_p2v_12","src":"en-reading","data":{
+  "title": "長文ワーク 準2級 単語ワーク③④ 2",
+  "level": "準2級",
+  "topic": "高校の授業で、生徒が弁護士や陪審の役になって模擬裁判をした話",
+  "category": "社会・学校生活",
+  "grade": "中学生",
+  "levelFile": "e2j",
+  "review": ["evidence", "hesitate", "headline", "clue", "investigator", "criminal", "portrait", "deny", "admit", "prisoner", "attorney", "jury", "reward"],
+  "ignore": ["tanaka"],
+  "notes": ["trial＝裁判　insurance company＝保険会社　guilty＝有罪の　innocent＝罪のない"],
+  "paragraphs": [
+    "In a high school in Osaka, students take a special class about the law. Last month, they held a practice trial in their classroom. Some students played attorneys, and others became members of the jury.",
+    "The story of the trial was made by their teacher. A portrait of a famous artist was stolen from a small gallery. An investigator found a clue: a man's shoe print near the window. The police thought that a man named Mr. Tanaka was the criminal, but he denied it.",
+    "During the trial, the students asked many questions. One attorney showed evidence that Mr. Tanaka's shoes were a different size from the print. Another student pointed out that the gallery owner had promised a large reward to anyone who found the painting. When the students asked the owner about the reward, he hesitated to answer. Later, the owner admitted that he had hidden it himself to get money from an insurance company.",
+    "In the end, the jury decided that Mr. Tanaka was not guilty. The school newspaper reported the trial with the headline \"Students Save an Innocent Man.\" \"In real life, an innocent person can become a prisoner if we do not think carefully,\" said one student. The teacher hopes that the class will help students understand how important fair trials are."
+  ],
+  "targets": [
+    { "marked": "Some students played attorneys, and others became members of the jury." },
+    { "marked": "The police thought that a man named Mr. Tanaka was the criminal, but he denied it." },
+    { "marked": "Later, the owner admitted that he had hidden it himself to get money from an insurance company." },
+    { "marked": "The teacher hopes that the class will help students understand how important fair trials are." }
+  ],
+  "summaries": [
+    { "text": "（{A}）生徒もいれば、（{B}）生徒もいた。", "blanks": { "A": "弁護士の役をする", "B": "陪審の一員になる" } },
+    { "text": "警察は田中さんが（{C}）と考えたが、田中さんは（{D}）。", "blanks": { "C": "犯人だ", "D": "それを否定した" } },
+    { "text": "あとで、持ち主は（{E}）、自分でそれをかくしたと（{F}）。", "blanks": { "E": "保険会社からお金をもらうために", "F": "認めた" } },
+    { "text": "先生は、この授業で生徒が（{G}）を理解できることを願っている。", "blanks": { "G": "公平な裁判がどれほど大切か" } }
+  ],
+  "ja": [
+    "大阪のある高校では、生徒が法律についての特別な授業を受けています。先月、生徒たちは教室で練習の裁判を開きました。弁護士の役をする生徒もいれば、陪審の一員になる生徒もいました。（①は3番目の文）",
+    "裁判の話は先生が作りました。小さな美術館から、有名な画家の肖像画がぬすまれました。捜査官は、窓の近くにあった男の人のくつのあとという手がかりを見つけました。警察は田中さんという男の人が犯人だと考えましたが、田中さんはそれを否定しました。（②は最後の文）",
+    "裁判のあいだ、生徒たちはたくさんの質問をしました。弁護士の一人は、田中さんのくつが、くつのあとと大きさがちがうという証拠を示しました。別の生徒は、美術館の持ち主が、絵を見つけた人に大きなほうびをあげると約束していたことを指摘しました。生徒たちがほうびについてたずねると、持ち主は答えるのをためらいました。あとで、持ち主は保険会社からお金をもらうために、自分で絵をかくしたと認めました。（③は最後の文）",
+    "最後に、陪審は田中さんは無罪だと決めました。学校新聞は「生徒が罪のない男の人を救う」という見出しで、この裁判を伝えました。「現実でも、よく考えないと、罪のない人が囚人になってしまうかもしれません」と、ある生徒は言いました。先生は、この授業で生徒が、公平な裁判がどれほど大切かを理解できることを願っています。（④は最後の文）"
+  ],
+  "questions": [
+    {
+      "q": "What did the students do in the practice trial?",
+      "qja": "生徒たちは練習の裁判で何をしましたか。",
+      "correct": { "en": "They took different roles, such as lawyers and members of the jury.", "ja": "弁護士や陪審の一員など、いろいろな役をした。" },
+      "wrong": [
+        { "en": "They watched a real trial in Osaka.", "ja": "大阪で本物の裁判を見た。" },
+        { "en": "They wrote the story of the trial.", "ja": "裁判の話を書いた。" },
+        { "en": "They visited a small gallery.", "ja": "小さな美術館を訪れた。" }
+      ],
+      "basis": "①の文",
+      "expl": "①の played attorneys と became members of the jury が、took different roles にまとめて言いかえられている。話を作ったのは先生（第2段落）。"
+    },
+    {
+      "q": "What did Mr. Tanaka say about the police's idea?",
+      "qja": "田中さんは、警察の考えについてどう言いましたか。",
+      "correct": { "en": "He said that he did not steal the painting.", "ja": "自分は絵をぬすんでいないと言った。" },
+      "wrong": [
+        { "en": "He said that he had found a clue.", "ja": "手がかりを見つけたと言った。" },
+        { "en": "He said that he wanted the reward.", "ja": "ほうびがほしいと言った。" },
+        { "en": "He said that the owner was his friend.", "ja": "持ち主は自分の友だちだと言った。" }
+      ],
+      "basis": "②の文",
+      "expl": "②の he denied it は、「自分が犯人だということを否定した」という意味。"
+    },
+    {
+      "q": "Why had the gallery owner hidden the painting?",
+      "qja": "美術館の持ち主は、なぜ絵をかくしていたのですか。",
+      "correct": { "en": "He wanted to receive money from an insurance company.", "ja": "保険会社からお金を受け取りたかったから。" },
+      "wrong": [
+        { "en": "He wanted to give it to Mr. Tanaka.", "ja": "田中さんにあげたかったから。" },
+        { "en": "He was afraid that a criminal would steal it.", "ja": "犯人にぬすまれるのがこわかったから。" },
+        { "en": "He did not like the artist.", "ja": "その画家が好きではなかったから。" }
+      ],
+      "basis": "③の文",
+      "expl": "③の to get money from an insurance company が、wanted to receive money from an insurance company に言いかえられている。"
+    },
+    {
+      "q": "What does the teacher hope?",
+      "qja": "先生は何を願っていますか。",
+      "correct": { "en": "That students will learn why fair trials matter.", "ja": "生徒が、公平な裁判がなぜ大切かを学ぶこと。" },
+      "wrong": [
+        { "en": "That students will become attorneys in the future.", "ja": "生徒が将来、弁護士になること。" },
+        { "en": "That students will catch real criminals.", "ja": "生徒が本物の犯人をつかまえること。" },
+        { "en": "That students will visit a prison.", "ja": "生徒が刑務所を訪れること。" }
+      ],
+      "basis": "④の文",
+      "expl": "④の understand how important fair trials are が、learn why fair trials matter に言いかえられている。"
+    }
+  ]
+}},
+{"id":"reading_p2v_13","src":"en-reading","data":{
+  "title": "長文ワーク 準2級 単語ワーク③④ 3",
+  "level": "準2級",
+  "topic": "都会の人がネットで働きながら山の村に移り住み、村の人口がふえた話",
+  "category": "地域・仕事",
+  "grade": "中学生",
+  "levelFile": "e2j",
+  "review": ["convenient", "harvest", "gather", "rural", "population", "elderly", "agriculture", "landscape", "urban", "decade", "regional", "headline", "expand"],
+  "ignore": ["tokushima"],
+  "notes": [],
+  "paragraphs": [
+    "For decades, a small village in the mountains of Tokushima had a problem. Its population was getting smaller, and most of the people who lived there were elderly. Many young people had moved to urban areas to find jobs.",
+    "About ten years ago, the village decided to build a fast Internet network. This made it possible for people to work for city companies without leaving the village. Soon, some workers from Tokyo and Osaka began to rent old houses there and work online. They say that working online is convenient because they do not have to take crowded trains.",
+    "The newcomers say that the rural life is better than they expected. From their windows, they can see a beautiful landscape of green hills and rivers. Some of them help elderly farmers on weekends and learn about agriculture. Their children go to the village school, which had almost closed. In autumn, villagers and newcomers gather to help with the rice harvest.",
+    "Now, more people are moving to the village every year. A regional newspaper reported the story with the headline \"Mountain Village Comes Back to Life.\" The village is planning to expand its Internet service so that more people can work there. Other rural towns are watching closely."
+  ],
+  "targets": [
+    { "marked": "Its population was getting smaller, and most of the people who lived there were elderly." },
+    { "marked": "This made it possible for people to work for city companies without leaving the village." },
+    { "marked": "Some of them help elderly farmers on weekends and learn about agriculture." },
+    { "marked": "The village is planning to expand its Internet service so that more people can work there." }
+  ],
+  "summaries": [
+    { "text": "村の（{A}）、住んでいる人のほとんどが（{B}）。", "blanks": { "A": "人口は減ってきていて", "B": "お年寄りだった" } },
+    { "text": "これによって、人々は（{C}）、（{D}）ようになった。", "blanks": { "C": "村を出ずに", "D": "都会の会社で働ける" } },
+    { "text": "週末に（{E}）、農業について学ぶ人もいる。", "blanks": { "E": "年配の農家を手伝い" } },
+    { "text": "村は、もっと多くの人がそこで働けるように、（{F}）計画をしている。", "blanks": { "F": "インターネットのサービスを拡大する" } }
+  ],
+  "ja": [
+    "徳島の山の中にある小さな村は、何十年ものあいだ、ある問題をかかえていました。村の人口は減ってきていて、住んでいる人のほとんどがお年寄りでした。多くの若い人は、仕事を見つけるために都会の地域へひっこしていたのです。（①は2番目の文）",
+    "10年ほど前、村は速いインターネットの通信網を作ることにしました。これによって、人々は村を出ずに、都会の会社で働けるようになりました。まもなく、東京や大阪の会社員の中から、村の古い家を借りて、インターネットで仕事をする人が出てきました。満員電車に乗らなくていいので、インターネットで働くのは便利だと言います。（②は2番目の文）",
+    "新しく来た人たちは、田舎の生活は思っていたよりよいと言います。窓からは、緑の丘と川の美しい景観が見えます。週末に年配の農家を手伝い、農業について学ぶ人もいます。その子どもたちは、閉校しそうになっていた村の学校に通っています。秋には、村の人と新しく来た人が集まって、米の収穫を手伝います。（③は3番目の文）",
+    "今、村にひっこしてくる人は毎年ふえています。地域の新聞は「山の村がよみがえる」という見出しで、この話をのせました。村は、もっと多くの人がそこで働けるように、インターネットのサービスを拡大する計画をしています。ほかの田舎の町も、この村をよく見守っています。（④は3番目の文）"
+  ],
+  "questions": [
+    {
+      "q": "What problem did the village have for a long time?",
+      "qja": "村は長いあいだ、どんな問題をかかえていましたか。",
+      "correct": { "en": "Fewer people were living there, and many of them were old.", "ja": "住む人が減り、その多くがお年寄りだった。" },
+      "wrong": [
+        { "en": "There were too many young people.", "ja": "若い人が多すぎた。" },
+        { "en": "The mountains were too dangerous to live in.", "ja": "山が危険すぎて住めなかった。" },
+        { "en": "City companies wanted to build factories there.", "ja": "都会の会社がそこに工場を建てたがっていた。" }
+      ],
+      "basis": "①の文",
+      "expl": "①の population was getting smaller が Fewer people were living there に、elderly が old に言いかえられている。"
+    },
+    {
+      "q": "What did the fast Internet network make possible?",
+      "qja": "速いインターネットの通信網によって、何ができるようになりましたか。",
+      "correct": { "en": "People could stay in the village and still work for companies in cities.", "ja": "村にいたまま、都会の会社で働けるようになった。" },
+      "wrong": [
+        { "en": "Villagers could move to Tokyo more easily.", "ja": "村の人が東京へひっこしやすくなった。" },
+        { "en": "Farmers could sell rice online for the first time.", "ja": "農家が初めてネットで米を売れるようになった。" },
+        { "en": "Old houses could be built quickly.", "ja": "古い家をすばやく建てられるようになった。" }
+      ],
+      "basis": "②の文",
+      "expl": "②の work for city companies without leaving the village が、stay in the village and still work for companies in cities に言いかえられている。"
+    },
+    {
+      "q": "What do some of the newcomers do on weekends?",
+      "qja": "新しく来た人の中には、週末に何をしている人がいますか。",
+      "correct": { "en": "They work with older farmers and learn how to farm.", "ja": "年上の農家といっしょに働き、農業のしかたを学んでいる。" },
+      "wrong": [
+        { "en": "They go back to their offices in the city.", "ja": "都会の会社にもどっている。" },
+        { "en": "They teach at the village school.", "ja": "村の学校で教えている。" },
+        { "en": "They write stories for the newspaper.", "ja": "新聞に記事を書いている。" }
+      ],
+      "basis": "③の文",
+      "expl": "③の help elderly farmers ... and learn about agriculture が、work with older farmers and learn how to farm に言いかえられている。"
+    },
+    {
+      "q": "What is the village planning to do?",
+      "qja": "村は何をする計画ですか。",
+      "correct": { "en": "Make its Internet service larger for more workers.", "ja": "もっと多くの働く人のために、インターネットのサービスを大きくする。" },
+      "wrong": [
+        { "en": "Start its own newspaper.", "ja": "自分たちの新聞を始める。" },
+        { "en": "Build a new school in the city.", "ja": "都会に新しい学校を建てる。" },
+        { "en": "Stop people from moving to the village.", "ja": "村にひっこしてくる人を止める。" }
+      ],
+      "basis": "④の文",
+      "expl": "④の expand its Internet service so that more people can work there が、Make its Internet service larger for more workers に言いかえられている。"
+    }
+  ]
+}},
+{"id":"reading_p2v_14","src":"en-reading","data":{
+  "title": "長文ワーク 準2級 単語ワーク③④ 4",
+  "level": "準2級",
+  "topic": "温泉の町が、地下の蒸気を使った発電で電気を自分たちで作るようになった話",
+  "category": "環境・エネルギー",
+  "grade": "中学生",
+  "levelFile": "e2j",
+  "review": ["pollution", "supply", "regional", "coal", "steam", "fuel", "electric", "source", "consumption", "absorb", "industry", "satellite", "increase"],
+  "ignore": ["oita"],
+  "notes": ["tourism＝観光業　CO2＝二酸化炭素"],
+  "paragraphs": [
+    "A town in Oita is famous for its hot springs. Under the ground, rain water is absorbed by hot rocks and turns into steam. For a long time, the town used this hot water only for baths and tourism, which is its main industry.",
+    "However, the town needed a lot of electricity for its hotels and houses. Most of it came from power plants that burned coal or other fuel. These plants were far away, and they caused air pollution and produced a lot of CO2. So the town started to think about a new source of energy.",
+    "About fifteen years ago, the town built a small power plant that uses the steam from under the ground. The steam turns a machine, and electric power is made without burning anything. To find good places for the plant, engineers studied pictures taken by a satellite.",
+    "Today, the plant supplies more than half of the electricity that the town uses. Electricity consumption has increased because more tourists visit, but the town does not need much power from outside. The plant has also become a regional model, and students from other cities come to learn how it works."
+  ],
+  "targets": [
+    { "marked": "Under the ground, rain water is absorbed by hot rocks and turns into steam." },
+    { "marked": "So the town started to think about a new source of energy." },
+    { "marked": "The steam turns a machine, and electric power is made without burning anything." },
+    { "marked": "Electricity consumption has increased because more tourists visit, but the town does not need much power from outside." }
+  ],
+  "summaries": [
+    { "text": "地下では、雨水が（{A}）、（{B}）。", "blanks": { "A": "熱い岩に吸収されて", "B": "蒸気に変わる" } },
+    { "text": "そこで、町は（{C}）について考えはじめた。", "blanks": { "C": "新しいエネルギーの源" } },
+    { "text": "蒸気が機械を回し、（{D}）電気の力が作られる。", "blanks": { "D": "何も燃やさずに" } },
+    { "text": "（{E}）ので電気の消費はふえたが、町は（{F}）。", "blanks": { "E": "観光客がふえた", "F": "外からの電気をあまり必要としない" } }
+  ],
+  "ja": [
+    "大分のある町は温泉で有名です。地下では、雨水が熱い岩に吸収されて蒸気に変わります。長いあいだ、町はこのお湯をおふろと、町のおもな産業である観光にしか使っていませんでした。（①は2番目の文）",
+    "しかし、町ではホテルや家のためにたくさんの電気が必要でした。電気のほとんどは、石炭やほかの燃料を燃やす発電所から来ていました。こうした発電所は遠くにあり、空気の汚染を起こし、二酸化炭素もたくさん出していました。そこで、町は新しいエネルギーの源について考えはじめました。（②は最後の文）",
+    "15年ほど前、町は地下の蒸気を使う小さな発電所を作りました。蒸気が機械を回し、何も燃やさずに電気の力が作られます。発電所によい場所を見つけるために、技術者は人工衛星がとった写真を調べました。（③は2番目の文）",
+    "今、この発電所は町が使う電気の半分以上を供給しています。観光客がふえたので電気の消費はふえましたが、町は外からの電気をあまり必要としません。発電所は地域のお手本にもなり、ほかの市からも生徒がしくみを学びに来ています。（④は2番目の文）"
+  ],
+  "questions": [
+    {
+      "q": "How is steam made under the town?",
+      "qja": "町の地下では、どのようにして蒸気ができるのですか。",
+      "correct": { "en": "Rain water goes into hot rocks and becomes steam.", "ja": "雨水が熱い岩の中に入り、蒸気になる。" },
+      "wrong": [
+        { "en": "People burn coal under the ground.", "ja": "人が地下で石炭を燃やす。" },
+        { "en": "Hotels heat water for their baths.", "ja": "ホテルがおふろのためにお湯をわかす。" },
+        { "en": "A satellite sends heat to the ground.", "ja": "人工衛星が地面に熱を送る。" }
+      ],
+      "basis": "①の文",
+      "expl": "①の rain water is absorbed by hot rocks and turns into steam が、goes into hot rocks and becomes steam に言いかえられている。"
+    },
+    {
+      "q": "Why did the town start to think about a new source of energy?",
+      "qja": "町は、なぜ新しいエネルギーの源について考えはじめたのですか。",
+      "correct": { "en": "Its electricity came from far-away plants that were bad for the air.", "ja": "電気が、空気に悪い遠くの発電所から来ていたから。" },
+      "wrong": [
+        { "en": "Tourists did not like the hot springs.", "ja": "観光客が温泉を気に入らなかったから。" },
+        { "en": "The town had too much electricity.", "ja": "町の電気があまっていたから。" },
+        { "en": "The hot water became too cold for baths.", "ja": "お湯がおふろには冷たくなりすぎたから。" }
+      ],
+      "basis": "②の文＋前の文",
+      "expl": "②の So は、前の文の「発電所は遠くにあり、二酸化炭素をたくさん出していた」を受けている。"
+    },
+    {
+      "q": "What is special about the town's power plant?",
+      "qja": "町の発電所の特別な点は何ですか。",
+      "correct": { "en": "It makes electricity with steam and does not need to burn fuel.", "ja": "蒸気で電気を作り、燃料を燃やす必要がない。" },
+      "wrong": [
+        { "en": "It uses coal from the town.", "ja": "町の石炭を使う。" },
+        { "en": "It was built by students from other cities.", "ja": "ほかの市の生徒が作った。" },
+        { "en": "It sends electricity to a satellite.", "ja": "人工衛星に電気を送る。" }
+      ],
+      "basis": "③の文",
+      "expl": "③の without burning anything が、does not need to burn fuel に言いかえられている。"
+    },
+    {
+      "q": "What is true about the town today?",
+      "qja": "今の町について正しいものはどれですか。",
+      "correct": { "en": "It uses more electricity than before, but it gets little power from outside.", "ja": "前より多くの電気を使っているが、外からの電気はわずかしか受けていない。" },
+      "wrong": [
+        { "en": "It makes all of its electricity from steam.", "ja": "電気をすべて蒸気で作っている。" },
+        { "en": "Fewer tourists visit the town.", "ja": "町を訪れる観光客が減った。" },
+        { "en": "It has stopped using its hot springs for baths.", "ja": "温泉をおふろに使うのをやめた。" }
+      ],
+      "basis": "④の文＋前の文",
+      "expl": "④（電気の消費はふえたが、外からの電気はあまり要らない）と、前の文（半分以上を供給している）を合わせて考える。「すべて」ではない。"
+    }
+  ]
+}},
+{"id":"reading_p2v_15","src":"en-reading","data":{
+  "title": "長文ワーク 準2級 単語ワーク③④ 5",
+  "level": "準2級",
+  "topic": "アメリカの先住民の部族が、言葉と工芸を若い人に伝える活動",
+  "category": "文化・伝統",
+  "grade": "中学生",
+  "levelFile": "e2j",
+  "review": ["celebrate", "legend", "wisdom", "craft", "heritage", "sculpture", "historic", "poet", "compose", "comedy", "tribe", "gather", "preserve"],
+  "ignore": ["arizona"],
+  "notes": [],
+  "paragraphs": [
+    "In the United States, there are hundreds of Native American tribes. Each tribe has its own language, songs, and crafts. However, many of these languages are now spoken only by a small number of elderly people.",
+    "One tribe in Arizona is working hard to preserve its heritage. Every summer, people of all ages gather at a historic building in their village to celebrate their culture. Elderly members teach children how to make baskets and small wooden sculptures. While they work, they speak only in their own language.",
+    "Young people are also finding new ways to use the language. A poet in the tribe writes poems in both English and the tribe's language. A young musician composes songs with words from the old language, and a group of high school students makes short comedy videos. These videos have become popular on the Internet.",
+    "The leaders of the tribe believe that a language is more than words. \"When we lose our language, we also lose our legends and the wisdom of our grandparents,\" one leader said. Thanks to these efforts, the number of children who can speak the language has begun to grow."
+  ],
+  "targets": [
+    { "marked": "However, many of these languages are now spoken only by a small number of elderly people." },
+    { "marked": "Elderly members teach children how to make baskets and small wooden sculptures." },
+    { "marked": "A young musician composes songs with words from the old language, and a group of high school students makes short comedy videos." },
+    { "marked": "Thanks to these efforts, the number of children who can speak the language has begun to grow." }
+  ],
+  "summaries": [
+    { "text": "しかし、こうした言葉の多くは、今では（{A}）しか話していない。", "blanks": { "A": "少ない数のお年寄り" } },
+    { "text": "年配の人たちが子どもに、（{B}）や（{C}）の作り方を教える。", "blanks": { "B": "かご", "C": "小さな木の彫刻" } },
+    { "text": "若い音楽家は（{D}）を作曲し、高校生のグループは（{E}）を作っている。", "blanks": { "D": "古い言葉を使った歌", "E": "短い喜劇の動画" } },
+    { "text": "こうした努力のおかげで、（{F}）がふえはじめた。", "blanks": { "F": "その言葉を話せる子どもの数" } }
+  ],
+  "ja": [
+    "アメリカには、何百ものアメリカ先住民の部族があります。部族にはそれぞれ、自分たちの言葉や歌や工芸があります。しかし、こうした言葉の多くは、今では少ない数のお年寄りしか話していません。（①は3番目の文）",
+    "アリゾナのある部族は、自分たちの遺産を保存するために力をつくしています。毎年夏になると、あらゆる年れいの人が自分たちの文化を祝うために、村の由緒のある建物に集まります。年配の人たちが子どもに、かごや小さな木の彫刻の作り方を教えます。作業をしているあいだ、みんな自分たちの言葉だけで話します。（②は3番目の文）",
+    "若い人たちも、この言葉を使う新しい方法を見つけています。部族のある詩人は、英語と部族の言葉の両方で詩を書いています。若い音楽家は古い言葉を使った歌を作曲し、高校生のグループは短い喜劇の動画を作っています。こうした動画は、インターネットで人気になりました。（③は3番目の文）",
+    "部族のリーダーたちは、言葉はただの単語以上のものだと考えています。「言葉を失うと、私たちの伝説や、祖父母の知恵も失ってしまうのです」と、あるリーダーは言いました。こうした努力のおかげで、その言葉を話せる子どもの数がふえはじめました。（④は最後の文）"
+  ],
+  "questions": [
+    {
+      "q": "What problem do many Native American languages have?",
+      "qja": "多くのアメリカ先住民の言葉には、どんな問題がありますか。",
+      "correct": { "en": "Only a few old people still speak them.", "ja": "まだ話しているのは、少しのお年寄りだけだ。" },
+      "wrong": [
+        { "en": "They are too difficult for elderly people.", "ja": "お年寄りにはむずかしすぎる。" },
+        { "en": "They have no songs or stories.", "ja": "歌や物語がない。" },
+        { "en": "They are spoken by too many tribes.", "ja": "多すぎる部族が話している。" }
+      ],
+      "basis": "①の文",
+      "expl": "①の spoken only by a small number of elderly people が、Only a few old people still speak them に言いかえられている。"
+    },
+    {
+      "q": "What happens at the historic building every summer?",
+      "qja": "毎年夏、由緒のある建物では何が行われますか。",
+      "correct": { "en": "Older people show children how to make traditional things.", "ja": "年上の人たちが子どもに、伝統的な物の作り方を見せる。" },
+      "wrong": [
+        { "en": "Children teach elderly people how to use the Internet.", "ja": "子どもがお年寄りにインターネットの使い方を教える。" },
+        { "en": "People sell baskets to tourists.", "ja": "観光客にかごを売る。" },
+        { "en": "Everyone practices speaking English.", "ja": "みんなが英語を話す練習をする。" }
+      ],
+      "basis": "②の文",
+      "expl": "②の teach children how to make baskets and small wooden sculptures が、show children how to make traditional things にまとめて言いかえられている。"
+    },
+    {
+      "q": "How are young people using the tribe's language?",
+      "qja": "若い人たちは、部族の言葉をどのように使っていますか。",
+      "correct": { "en": "They use it in music and funny videos.", "ja": "音楽やおもしろい動画の中で使っている。" },
+      "wrong": [
+        { "en": "They use it only at the historic building.", "ja": "由緒のある建物の中だけで使っている。" },
+        { "en": "They are translating it into many other languages.", "ja": "ほかのたくさんの言葉に翻訳している。" },
+        { "en": "They are making a dictionary for tourists.", "ja": "観光客のための辞書を作っている。" }
+      ],
+      "basis": "③の文",
+      "expl": "③の composes songs が music に、comedy videos が funny videos に言いかえられている。"
+    },
+    {
+      "q": "What has happened because of the tribe's efforts?",
+      "qja": "部族の努力によって、何が起きましたか。",
+      "correct": { "en": "More children are able to speak the language.", "ja": "その言葉を話せる子どもがふえた。" },
+      "wrong": [
+        { "en": "The tribe has stopped speaking English.", "ja": "部族が英語を話さなくなった。" },
+        { "en": "Every child in the village speaks the language perfectly.", "ja": "村の子どもがみな、その言葉を完ぺきに話す。" },
+        { "en": "Elderly people have moved to big cities.", "ja": "お年寄りが大きな町にひっこした。" }
+      ],
+      "basis": "④の文",
+      "expl": "④の the number of children who can speak the language has begun to grow が、More children are able to speak the language に言いかえられている。「みな完ぺきに」とは書かれていない。"
+    }
+  ]
+}},
+{"id":"reading_p2v_16","src":"en-reading","data":{
+  "title": "長文ワーク 準2級 単語ワーク③④ 6",
+  "level": "準2級",
+  "topic": "宇宙探査機ボイジャーの、50年近く続く長い旅",
+  "category": "科学・宇宙",
+  "grade": "中学生",
+  "levelFile": "e2j",
+  "review": ["brilliant", "origin", "achievement", "astronaut", "universe", "gravity", "orbit", "planet", "launch", "explorer", "journey", "atmosphere", "explore"],
+  "ignore": ["voyager", "jupiter", "saturn", "nasa"],
+  "notes": ["Voyager＝ボイジャー　Jupiter＝木星　Saturn＝土星　NASA＝アメリカ航空宇宙局　space probe＝宇宙探査機　solar system＝太陽系"],
+  "paragraphs": [
+    "In 1977, NASA launched two space probes called Voyager 1 and Voyager 2. There was no astronaut on board. They were small machines with cameras, and their job was to explore the outer planets of our solar system.",
+    "The journey was long, but the scientists had a smart plan. When Voyager passed near a big planet like Jupiter, it used the planet's gravity to gain speed. In this way, it could travel much farther without using much fuel.",
+    "On the way, the Voyagers sent back brilliant pictures. They showed storms in the atmosphere of Jupiter and the beautiful rings of Saturn. They also found that some moons in orbit around these planets have active volcanoes and ice.",
+    "Today, both Voyagers are more than 20 billion kilometers away from the earth. They have left the solar system and are traveling into the wider universe. Scientists hope that their data will help us learn more about the origin of the universe. Each one carries a golden record with sounds and music from the earth, in case someone out there finds it. These little explorers are still sending messages home after almost fifty years. This is a great achievement for such small machines."
+  ],
+  "targets": [
+    { "marked": "They were small machines with cameras, and their job was to explore the outer planets of our solar system." },
+    { "marked": "When Voyager passed near a big planet like Jupiter, it used the planet's gravity to gain speed." },
+    { "marked": "They showed storms in the atmosphere of Jupiter and the beautiful rings of Saturn." },
+    { "marked": "Each one carries a golden record with sounds and music from the earth, in case someone out there finds it." }
+  ],
+  "summaries": [
+    { "text": "ボイジャーはカメラのついた小さな機械で、その仕事は（{A}）ことだった。", "blanks": { "A": "太陽系の外側の惑星を探検する" } },
+    { "text": "木星のような大きな惑星の近くを通るとき、ボイジャーは（{B}）を使って（{C}）。", "blanks": { "B": "その惑星の重力", "C": "速度を上げた" } },
+    { "text": "写真には、（{D}）や土星の美しい環が写っていた。", "blanks": { "D": "木星の大気の中の嵐" } },
+    { "text": "どちらも、（{E}）ように、（{F}）を運んでいる。", "blanks": { "E": "宇宙のだれかが見つけたときのために", "F": "地球の音や音楽が入った金色のレコード" } }
+  ],
+  "ja": [
+    "1977年、アメリカ航空宇宙局（NASA）は、ボイジャー1号と2号という2つの宇宙探査機を打ち上げました。宇宙飛行士は乗っていませんでした。2つはカメラのついた小さな機械で、その仕事は太陽系の外側の惑星を探検することでした。（①は3番目の文）",
+    "旅は長いものでしたが、科学者にはかしこい計画がありました。木星のような大きな惑星の近くを通るとき、ボイジャーはその惑星の重力を使って速度を上げたのです。こうして、燃料をあまり使わずに、ずっと遠くまで進むことができました。（②は2番目の文）",
+    "とちゅうで、ボイジャーは見事な写真を送ってきました。写真には、木星の大気の中の嵐や、土星の美しい環が写っていました。また、これらの惑星のまわりの軌道を回っている月の中には、活発な火山や氷があるものも見つかりました。（③は2番目の文）",
+    "今、2つのボイジャーはどちらも地球から200億キロメートル以上はなれています。太陽系を出て、もっと広い宇宙へと進んでいるのです。科学者たちは、そのデータが宇宙の起源についてもっと知る助けになることを願っています。どちらも、宇宙のだれかが見つけたときのために、地球の音や音楽が入った金色のレコードを運んでいます。この小さな探検家たちは、50年近くたった今も、地球にメッセージを送りつづけています。こんなに小さな機械にとって、これは大きな業績です。（④は4番目の文）"
+  ],
+  "questions": [
+    {
+      "q": "What was the job of the Voyagers?",
+      "qja": "ボイジャーの仕事は何でしたか。",
+      "correct": { "en": "To travel to faraway planets and study them.", "ja": "遠くの惑星まで旅をして、それを調べること。" },
+      "wrong": [
+        { "en": "To carry astronauts to Jupiter.", "ja": "宇宙飛行士を木星まで運ぶこと。" },
+        { "en": "To take pictures of the earth.", "ja": "地球の写真をとること。" },
+        { "en": "To bring ice back from the moon.", "ja": "月から氷を持って帰ること。" }
+      ],
+      "basis": "①の文",
+      "expl": "①の explore the outer planets が、travel to faraway planets and study them に言いかえられている。宇宙飛行士は乗っていない。"
+    },
+    {
+      "q": "How did the Voyagers become faster?",
+      "qja": "ボイジャーはどのようにして速くなったのですか。",
+      "correct": { "en": "They used the pull of large planets.", "ja": "大きな惑星の引く力を使った。" },
+      "wrong": [
+        { "en": "They burned a lot of fuel.", "ja": "たくさんの燃料を燃やした。" },
+        { "en": "They were pushed by storms on Jupiter.", "ja": "木星の嵐におされた。" },
+        { "en": "Scientists sent them more power from the earth.", "ja": "科学者が地球からもっと力を送った。" }
+      ],
+      "basis": "②の文＋次の文",
+      "expl": "②の used the planet's gravity が、used the pull of large planets に言いかえられている。次の文に、燃料はあまり使わなかったとある。"
+    },
+    {
+      "q": "What did the Voyagers' pictures show?",
+      "qja": "ボイジャーの写真には何が写っていましたか。",
+      "correct": { "en": "Bad weather on Jupiter and the rings around Saturn.", "ja": "木星の荒れた天気と、土星のまわりの環。" },
+      "wrong": [
+        { "en": "Rings around Jupiter and storms on Saturn.", "ja": "木星のまわりの環と、土星の嵐。" },
+        { "en": "People living on the moons of Saturn.", "ja": "土星の月に住む人々。" },
+        { "en": "A golden record in space.", "ja": "宇宙にある金色のレコード。" }
+      ],
+      "basis": "③の文",
+      "expl": "③の storms in the atmosphere of Jupiter が Bad weather on Jupiter に言いかえられている。嵐は木星、環は土星で、逆にしたものはまちがい。"
+    },
+    {
+      "q": "Why does each Voyager carry a golden record?",
+      "qja": "ボイジャーは、なぜ金色のレコードを運んでいるのですか。",
+      "correct": { "en": "In case someone in space discovers it some day.", "ja": "いつか宇宙のだれかが見つけたときのため。" },
+      "wrong": [
+        { "en": "To play music for the scientists.", "ja": "科学者のために音楽を流すため。" },
+        { "en": "To make the machines heavier.", "ja": "機械を重くするため。" },
+        { "en": "To protect the cameras from the cold.", "ja": "カメラを寒さから守るため。" }
+      ],
+      "basis": "④の文",
+      "expl": "④の in case someone out there finds it が、In case someone in space discovers it some day に言いかえられている。"
+    }
+  ]
+}},
+{"id":"reading_p2v_17","src":"en-reading","data":{
+  "title": "長文ワーク 準2級 単語ワーク③④ 7",
+  "level": "準2級",
+  "topic": "中学校が給食の食べ残しを肥料にして、学校の畑で野菜を育てる活動",
+  "category": "環境・食べ物",
+  "grade": "中学生",
+  "levelFile": "e2j",
+  "review": ["diet", "consumption", "flavor", "harvest", "crop", "fertilizer", "leftover", "garbage", "sustainable", "pollution", "consume", "supply", "shortage"],
+  "ignore": ["shizuoka"],
+  "notes": [],
+  "paragraphs": [
+    "Every day, students at a junior high school in Shizuoka eat school lunch together. School lunch is planned to give them a healthy diet. In the past, a lot of food was left on their plates. These leftovers were thrown away as garbage, and burning them caused air pollution.",
+    "Three years ago, the students started a project to use the leftovers. They put them into a special machine that turns food waste into fertilizer in about a day. Then they used the fertilizer in a small field behind the school. The machine's electricity consumption is small, so it is cheap to use.",
+    "In the field, the students grow crops such as potatoes, carrots, and onions. Last autumn, they had a big harvest. The vegetables were used in their school lunch, so the food came back to their plates. Students say that the vegetables have a rich flavor. Many students say that they leave less food now because they know how hard it is to grow it.",
+    "The project has also taught students about the world. In some countries, there is a shortage of fertilizer, and farmers cannot supply enough food. At the same time, rich countries consume more food than they need and waste a lot. The students hope that their small project can show a more sustainable way of living."
+  ],
+  "targets": [
+    { "marked": "These leftovers were thrown away as garbage, and burning them caused air pollution." },
+    { "marked": "They put them into a special machine that turns food waste into fertilizer in about a day." },
+    { "marked": "Many students say that they leave less food now because they know how hard it is to grow it." },
+    { "marked": "In some countries, there is a shortage of fertilizer, and farmers cannot supply enough food." }
+  ],
+  "summaries": [
+    { "text": "食べ残しは（{A}）、それを燃やすことで（{B}）。", "blanks": { "A": "ごみとして捨てられ", "B": "空気の汚染が起きた" } },
+    { "text": "生徒たちは、食べ物のごみを（{C}）特別な機械に食べ残しを入れた。", "blanks": { "C": "1日ほどで肥料に変える" } },
+    { "text": "多くの生徒は、（{D}）を知っているので、今は（{E}）と言う。", "blanks": { "D": "食べ物を育てるのがどれほどたいへんか", "E": "食べ残しが減った" } },
+    { "text": "国によっては（{F}）、農家は（{G}）。", "blanks": { "F": "肥料が不足していて", "G": "十分な食べ物を供給できない" } }
+  ],
+  "ja": [
+    "静岡のある中学校では、生徒が毎日いっしょに給食を食べます。給食は、生徒が健康的な食事をとれるように考えられています。以前は、たくさんの食べ物がお皿に残っていました。こうした食べ残しはごみとして捨てられ、それを燃やすことで空気の汚染が起きていました。（①は4番目の文）",
+    "3年前、生徒たちは食べ残しを使う取り組みを始めました。食べ物のごみを1日ほどで肥料に変える特別な機械に、食べ残しを入れたのです。それから、その肥料を学校のうらの小さな畑で使いました。機械の電気の消費は少ないので、安く使えます。（②は2番目の文）",
+    "畑では、生徒たちがジャガイモやニンジン、タマネギのような作物を育てています。去年の秋には、たくさんの収穫がありました。その野菜は給食に使われたので、食べ物がまたお皿にもどってきたのです。生徒たちは、その野菜は風味がこいと言います。多くの生徒は、食べ物を育てるのがどれほどたいへんかを知っているので、今は前より食べ残しが減ったと言います。（③は最後の文）",
+    "この取り組みは、世界のことも生徒に教えてくれました。国によっては肥料が不足していて、農家は十分な食べ物を供給できません。いっぽうで、豊かな国は必要以上に食べ物を消費し、たくさん捨てています。生徒たちは、自分たちの小さな取り組みが、もっと持続可能なくらし方を示せることを願っています。（④は2番目の文）"
+  ],
+  "questions": [
+    {
+      "q": "What was the problem with the leftovers in the past?",
+      "qja": "以前、食べ残しにはどんな問題がありましたか。",
+      "correct": { "en": "They were burned as garbage, which made the air dirty.", "ja": "ごみとして燃やされ、空気をよごしていた。" },
+      "wrong": [
+        { "en": "They were given to animals on farms.", "ja": "農場の動物にあたえられていた。" },
+        { "en": "They were too heavy to carry.", "ja": "重すぎて運べなかった。" },
+        { "en": "They were used again in the next day's lunch.", "ja": "次の日の給食にまた使われていた。" }
+      ],
+      "basis": "①の文",
+      "expl": "①の caused air pollution が、made the air dirty に言いかえられている。"
+    },
+    {
+      "q": "What does the special machine do?",
+      "qja": "特別な機械は何をするのですか。",
+      "correct": { "en": "It changes food waste into something that helps plants grow.", "ja": "食べ物のごみを、植物が育つのを助ける物に変える。" },
+      "wrong": [
+        { "en": "It cooks vegetables for school lunch.", "ja": "給食の野菜を料理する。" },
+        { "en": "It burns garbage without pollution.", "ja": "汚染を出さずにごみを燃やす。" },
+        { "en": "It plants seeds in the field.", "ja": "畑に種をまく。" }
+      ],
+      "basis": "②の文",
+      "expl": "②の turns food waste into fertilizer が言いかえられている。fertilizer（肥料）を something that helps plants grow と説明している。"
+    },
+    {
+      "q": "Why do many students leave less food now?",
+      "qja": "多くの生徒は、なぜ今、前より食べ残しが減ったのですか。",
+      "correct": { "en": "They have learned that growing food takes a lot of work.", "ja": "食べ物を育てるには多くの手間がかかると知ったから。" },
+      "wrong": [
+        { "en": "The school lunch has become smaller.", "ja": "給食の量が少なくなったから。" },
+        { "en": "Their teachers check their plates every day.", "ja": "先生が毎日お皿を確かめるから。" },
+        { "en": "They do not like the vegetables from the field.", "ja": "畑の野菜が好きではないから。" }
+      ],
+      "basis": "③の文",
+      "expl": "③の they know how hard it is to grow it が、have learned that growing food takes a lot of work に言いかえられている。"
+    },
+    {
+      "q": "What happens in some countries?",
+      "qja": "いくつかの国では、何が起きていますか。",
+      "correct": { "en": "Farmers do not have enough fertilizer to grow enough food.", "ja": "農家に肥料が足りず、十分な食べ物を作れない。" },
+      "wrong": [
+        { "en": "People eat more food than they need.", "ja": "人々が必要以上に食べ物を食べている。" },
+        { "en": "Farmers send fertilizer to rich countries.", "ja": "農家が豊かな国に肥料を送っている。" },
+        { "en": "Schools have stopped serving lunch.", "ja": "学校が給食を出さなくなった。" }
+      ],
+      "basis": "④の文",
+      "expl": "④の there is a shortage of fertilizer が do not have enough fertilizer に、cannot supply enough food が to grow enough food に言いかえられている。必要以上に食べているのは豊かな国（次の文）。"
+    }
+  ]
+}},
+{"id":"reading_p2v_18","src":"en-reading","data":{
+  "title": "長文ワーク 準2級 単語ワーク③④ 8",
+  "level": "準2級",
+  "topic": "高校のバスケットボール部が、車いすバスケットボールのチームと試合をして学んだ話",
+  "category": "スポーツ・共生",
+  "grade": "中学生",
+  "levelFile": "e2j",
+  "review": ["arrange", "muscle", "injury", "match", "opponent", "spectator", "competitor", "defeat", "celebrate", "brilliant", "hesitate", "achievement", "equal"],
+  "ignore": ["riku"],
+  "notes": ["people with disabilities＝障がいのある人"],
+  "paragraphs": [
+    "Last spring, a teacher arranged a special match for the basketball team at a high school in Kobe. Their opponent was a wheelchair basketball team. To make the game equal, the high school players also had to play in wheelchairs.",
+    "At first, some of the players hesitated. Riku, the captain, thought, \"We are strong competitors in our city. It will be easy to win.\" But when the game began, he soon learned that he was wrong. Moving the wheelchair and shooting the ball at the same time was very difficult. The next day, his arm muscles hurt.",
+    "The wheelchair team moved fast and passed the ball skillfully. One of their players made a brilliant shot from far away, and the spectators stood up and cheered. In the end, the high school team was defeated by more than forty points.",
+    "After the match, both teams celebrated together. Riku learned that some of the players could not walk because of an injury. Riku said, \"I learned that people with disabilities are amazing athletes. Their achievements come from years of hard training, just like ours.\" Now the two teams practice together once a month, and the high school players have become fans of wheelchair basketball."
+  ],
+  "targets": [
+    { "marked": "To make the game equal, the high school players also had to play in wheelchairs." },
+    { "marked": "But when the game began, he soon learned that he was wrong." },
+    { "marked": "One of their players made a brilliant shot from far away, and the spectators stood up and cheered." },
+    { "marked": "Their achievements come from years of hard training, just like ours." }
+  ],
+  "summaries": [
+    { "text": "（{A}）ために、高校の選手たちも（{B}）なければならなかった。", "blanks": { "A": "試合を平等にする", "B": "車いすでプレーし" } },
+    { "text": "しかし、試合が始まると、リクは（{C}）とすぐにわかった。", "blanks": { "C": "自分がまちがっていた" } },
+    { "text": "選手の一人が（{D}）、観客は（{E}）。", "blanks": { "D": "遠くから見事なシュートを決め", "E": "立ち上がって声援を送った" } },
+    { "text": "彼らの業績は、自分たちと同じように（{F}）から生まれている。", "blanks": { "F": "何年もの厳しい練習" } }
+  ],
+  "ja": [
+    "去年の春、ある先生が、神戸のある高校のバスケットボール部のために特別な試合を手配しました。対戦相手は車いすバスケットボールのチームでした。試合を平等にするために、高校の選手たちも車いすでプレーしなければなりませんでした。（①は3番目の文）",
+    "最初は、ためらう選手もいました。キャプテンのリクは「ぼくたちは市内で強い競争相手だ。勝つのはかんたんだろう」と思いました。しかし、試合が始まると、リクは自分がまちがっていたとすぐにわかりました。車いすを動かしながらボールをシュートするのは、とてもむずかしかったのです。次の日、リクは腕の筋肉が痛くなりました。（②は3番目の文）",
+    "車いすのチームは速く動き、じょうずにボールをパスしました。選手の一人が遠くから見事なシュートを決め、観客は立ち上がって声援を送りました。最後には、高校のチームは40点以上の差で打ち負かされました。（③は2番目の文）",
+    "試合のあと、両方のチームはいっしょに祝いました。リクは、けがで歩けなくなった選手がいることを知りました。リクは「障がいのある人はすごい選手なんだとわかりました。彼らの業績は、ぼくたちと同じように何年もの厳しい練習から生まれているのです」と言いました。今では、2つのチームは月に1回いっしょに練習していて、高校の選手たちは車いすバスケットボールのファンになりました。（④は第4段落のリクの言葉の2文目）"
+  ],
+  "questions": [
+    {
+      "q": "Why did the high school players have to use wheelchairs?",
+      "qja": "高校の選手たちは、なぜ車いすを使わなければならなかったのですか。",
+      "correct": { "en": "So that both teams could play under the same conditions.", "ja": "両方のチームが同じ条件でプレーできるようにするため。" },
+      "wrong": [
+        { "en": "Because some of them were hurt.", "ja": "けがをしている選手がいたから。" },
+        { "en": "Because they wanted to lose the game.", "ja": "試合に負けたかったから。" },
+        { "en": "Because the gym was too small.", "ja": "体育館がせますぎたから。" }
+      ],
+      "basis": "①の文",
+      "expl": "①の To make the game equal が、So that both teams could play under the same conditions に言いかえられている。"
+    },
+    {
+      "q": "What did Riku think before the game?",
+      "qja": "試合の前、リクはどう思っていましたか。",
+      "correct": { "en": "His team would win without much trouble.", "ja": "自分のチームはあまり苦労せずに勝つだろう。" },
+      "wrong": [
+        { "en": "Wheelchair basketball would be very difficult.", "ja": "車いすバスケットボールはとてもむずかしいだろう。" },
+        { "en": "He did not want to play in the match.", "ja": "試合に出たくない。" },
+        { "en": "The other team was the best in the city.", "ja": "相手のチームは市内でいちばん強い。" }
+      ],
+      "basis": "②の文＋前の文",
+      "expl": "前の文の It will be easy to win が、would win without much trouble に言いかえられている。②で、それがまちがいだったとわかる。"
+    },
+    {
+      "q": "What happened during the game?",
+      "qja": "試合のあいだに何が起きましたか。",
+      "correct": { "en": "The people watching were excited by a great shot.", "ja": "見ていた人たちが、すばらしいシュートに興奮した。" },
+      "wrong": [
+        { "en": "Riku made a brilliant shot from far away.", "ja": "リクが遠くから見事なシュートを決めた。" },
+        { "en": "The high school team won by forty points.", "ja": "高校のチームが40点差で勝った。" },
+        { "en": "The spectators left before the end of the game.", "ja": "観客は試合が終わる前に帰った。" }
+      ],
+      "basis": "③の文",
+      "expl": "③の spectators が The people watching に、stood up and cheered が were excited に言いかえられている。シュートを決めたのは車いすのチームの選手。"
+    },
+    {
+      "q": "What did Riku learn from the match?",
+      "qja": "リクは試合から何を学びましたか。",
+      "correct": { "en": "The wheelchair players had also trained hard for many years.", "ja": "車いすの選手たちも、何年も厳しく練習してきたこと。" },
+      "wrong": [
+        { "en": "Wheelchair basketball is easier than basketball.", "ja": "車いすバスケットボールはふつうのバスケットボールよりやさしいこと。" },
+        { "en": "His team did not need to practice.", "ja": "自分のチームは練習する必要がないこと。" },
+        { "en": "It is important to win every match.", "ja": "すべての試合に勝つことが大切だということ。" }
+      ],
+      "basis": "④の文",
+      "expl": "④の Their achievements come from years of hard training, just like ours が、had also trained hard for many years に言いかえられている。"
+    }
+  ]
+}},
+{"id":"reading_p2v_19","src":"en-reading","data":{
+  "title": "長文ワーク 準2級 単語ワーク③④ 9",
+  "level": "準2級",
+  "topic": "船しかなかった島に、小さな航空会社が本土と結ぶ飛行機の便を始めた話",
+  "category": "くらし・交通",
+  "grade": "中学生",
+  "levelFile": "e2j",
+  "review": ["rural", "fuel", "landscape", "airline", "aircraft", "terminal", "delay", "transfer", "convenient", "arrange", "harbor", "vehicle", "urgent"],
+  "ignore": ["nagasaki"],
+  "notes": ["mainland＝本土　runway＝滑走路"],
+  "meanings": {},
+  "paragraphs": [
+    "On a small rural island in Nagasaki, about two thousand people live. For many years, the only way to go to the mainland was by ship. The ships left the harbor only three times a day, and when the sea was rough, there were often long delays.",
+    "This was a serious problem for sick people. When someone needed urgent care, they had to wait for a ship or call a helicopter. Many elderly people also found it hard to travel to the big hospital in the city.",
+    "Five years ago, a small airline started flights between the island and the mainland. Its aircraft can carry only nine people, but the flight takes just twenty minutes. Because the plane is small, it does not use much fuel. The island built a small terminal next to the runway, and a small vehicle takes people from the terminal to the town center.",
+    "Life on the island has become much more convenient. Tourists also come to enjoy the island's beautiful landscape from the air. Passengers can easily transfer to other flights at the mainland airport. The airline also helps the hospital arrange flights for patients. One woman said, \"Now I can see my doctor and come home on the same day.\""
+  ],
+  "targets": [
+    { "marked": "The ships left the harbor only three times a day, and when the sea was rough, there were often long delays." },
+    { "marked": "When someone needed urgent care, they had to wait for a ship or call a helicopter." },
+    { "marked": "Its aircraft can carry only nine people, but the flight takes just twenty minutes." },
+    { "marked": "The airline also helps the hospital arrange flights for patients." }
+  ],
+  "summaries": [
+    { "text": "船が港を出るのは（{A}）だけで、海が荒れると、（{B}）。", "blanks": { "A": "1日3回", "B": "よく長い遅れが出た" } },
+    { "text": "（{C}）が必要なとき、人々は（{D}）なければならなかった。", "blanks": { "C": "緊急の手当て", "D": "船を待つか、ヘリコプターを呼ば" } },
+    { "text": "航空機には（{E}）が、飛ぶ時間はたった20分だ。", "blanks": { "E": "9人しか乗れない" } },
+    { "text": "航空会社は、病院が（{F}）のも手伝っている。", "blanks": { "F": "患者のための便を手配する" } }
+  ],
+  "ja": [
+    "長崎の田舎のある小さな島には、2000人ほどが住んでいます。長いあいだ、本土へ行く方法は船しかありませんでした。船が港を出るのは1日3回だけで、海が荒れると、よく長い遅れが出ました。（①は3番目の文）",
+    "これは、病気の人にとって大きな問題でした。だれかが緊急の手当てを必要とするとき、船を待つか、ヘリコプターを呼ばなければなりませんでした。多くのお年寄りにとっても、市内の大きな病院へ行くのはたいへんなことでした。（②は2番目の文）",
+    "5年前、小さな航空会社が島と本土を結ぶ便を始めました。その航空機には9人しか乗れませんが、飛ぶ時間はたった20分です。飛行機が小さいので、燃料もあまり使いません。島は滑走路のとなりに小さなターミナルを作り、小さな乗り物がターミナルから町の中心まで人を運んでいます。（③は2番目の文）",
+    "島のくらしはずっと便利になりました。空から島の美しい景観を楽しもうと、観光客も来るようになりました。乗客は、本土の空港でほかの便にかんたんに乗り換えられます。航空会社は、病院が患者のための便を手配するのも手伝っています。ある女性は「今は医者に診てもらって、その日のうちに家に帰れます」と言いました。（④は4番目の文）"
+  ],
+  "questions": [
+    {
+      "q": "What was a problem with the ships to the mainland?",
+      "qja": "本土へ行く船には、どんな問題がありましたか。",
+      "correct": { "en": "There were few of them, and they were often late in bad weather.", "ja": "数が少なく、天気が悪いとよくおくれた。" },
+      "wrong": [
+        { "en": "They were too small to carry many people.", "ja": "小さすぎて多くの人を運べなかった。" },
+        { "en": "They did not stop at the harbor.", "ja": "港に止まらなかった。" },
+        { "en": "They were more expensive than airplanes.", "ja": "飛行機より高かった。" }
+      ],
+      "basis": "①の文",
+      "expl": "①の only three times a day が There were few of them に、when the sea was rough, there were often long delays が they were often late in bad weather に言いかえられている。"
+    },
+    {
+      "q": "Why was the island's situation hard for sick people?",
+      "qja": "島の状況は、なぜ病気の人にとってたいへんだったのですか。",
+      "correct": { "en": "They could not get to a hospital quickly when they needed help.", "ja": "助けが必要なときに、すぐに病院へ行けなかったから。" },
+      "wrong": [
+        { "en": "There were no doctors in the city.", "ja": "市内に医者がいなかったから。" },
+        { "en": "Helicopters could not fly to the island.", "ja": "ヘリコプターが島に飛べなかったから。" },
+        { "en": "The hospital on the island was too big.", "ja": "島の病院が大きすぎたから。" }
+      ],
+      "basis": "②の文",
+      "expl": "②（緊急の手当てが必要なとき、船を待つかヘリコプターを呼ぶしかなかった）から、すぐに病院へ行けなかったことがわかる。"
+    },
+    {
+      "q": "What is true about the airline's flights?",
+      "qja": "航空会社の便について正しいものはどれですか。",
+      "correct": { "en": "The plane is small, but the trip is very short.", "ja": "飛行機は小さいが、移動の時間はとても短い。" },
+      "wrong": [
+        { "en": "The plane can carry many people at once.", "ja": "飛行機は一度にたくさんの人を運べる。" },
+        { "en": "The flight takes about two hours.", "ja": "飛ぶ時間は2時間ほどだ。" },
+        { "en": "The flights leave only three times a week.", "ja": "便は週に3回しか出ない。" }
+      ],
+      "basis": "③の文",
+      "expl": "③の can carry only nine people が The plane is small に、takes just twenty minutes が the trip is very short に言いかえられている。"
+    },
+    {
+      "q": "How does the airline help sick people?",
+      "qja": "航空会社は、病気の人をどのように助けていますか。",
+      "correct": { "en": "It works with the hospital to plan flights for patients.", "ja": "病院と協力して、患者のための便を計画している。" },
+      "wrong": [
+        { "en": "It has built a hospital next to the terminal.", "ja": "ターミナルのとなりに病院を建てた。" },
+        { "en": "It gives free tickets to everyone on the island.", "ja": "島の全員に無料のきっぷを配っている。" },
+        { "en": "It sends doctors to the island by ship.", "ja": "船で島に医者を送っている。" }
+      ],
+      "basis": "④の文",
+      "expl": "④の helps the hospital arrange flights for patients が、works with the hospital to plan flights for patients に言いかえられている。"
+    }
+  ]
+}},
+{"id":"reading_p2v_20","src":"en-reading","data":{
+  "title": "長文ワーク 準2級 単語ワーク③④ 10",
+  "level": "準2級",
+  "topic": "ペルーの砂漠にあるナスカの地上絵のなぞと、新しい技術で見つかった絵",
+  "category": "歴史・科学",
+  "grade": "中学生",
+  "levelFile": "e2j",
+  "review": ["satellite", "explore", "preserve", "civilization", "legend", "evidence", "origin", "desert", "brick", "historical", "wisdom", "emerge", "continent"],
+  "ignore": ["nazca", "peru"],
+  "notes": ["Nazca＝ナスカ（ペルー南部の地名）　mud＝泥　drone＝ドローン"],
+  "paragraphs": [
+    "In a desert in Peru, on the South American continent, there are huge pictures drawn on the ground. They are called the Nazca Lines. Some of them show animals such as a monkey and a bird, and they are so large that they can be seen clearly only from the sky.",
+    "The lines were made about two thousand years ago by the Nazca people. This civilization lived in small towns and built houses from mud bricks. They did not have any machines, but they used ropes and wooden sticks to draw straight lines over long distances. This shows their great wisdom.",
+    "For a long time, the origin of the lines was a mystery. Some local legends say that giants made them. Other people believed that they were messages to the gods who brought rain. Today, many researchers think that the lines were used in ceremonies, but there is not enough evidence yet.",
+    "Recently, scientists have used satellite pictures, drones, and AI to explore the desert. Thanks to this new technology, hundreds of new pictures have emerged from the ground. These discoveries are giving us more historical facts about the Nazca people and their way of life. Peru is now working hard to preserve the lines for the future."
+  ],
+  "targets": [
+    { "marked": "Some of them show animals such as a monkey and a bird, and they are so large that they can be seen clearly only from the sky." },
+    { "marked": "They did not have any machines, but they used ropes and wooden sticks to draw straight lines over long distances." },
+    { "marked": "Today, many researchers think that the lines were used in ceremonies, but there is not enough evidence yet." },
+    { "marked": "Thanks to this new technology, hundreds of new pictures have emerged from the ground." }
+  ],
+  "summaries": [
+    { "text": "サルや鳥などの動物をえがいた絵もあり、とても大きいので（{A}）。", "blanks": { "A": "空からしかはっきり見えない" } },
+    { "text": "ナスカの人々は機械をもっていなかったが、（{B}）を使って（{C}）。", "blanks": { "B": "ロープと木の棒", "C": "長いきょりにまっすぐな線を引いた" } },
+    { "text": "多くの研究者は、地上絵は（{D}）と考えているが、（{E}）。", "blanks": { "D": "儀式で使われた", "E": "まだ十分な証拠はない" } },
+    { "text": "この新しい技術のおかげで、（{F}）。", "blanks": { "F": "何百もの新しい絵が地面から現れた" } }
+  ],
+  "ja": [
+    "南アメリカ大陸のペルーの砂漠には、地面にえがかれた巨大な絵があります。ナスカの地上絵とよばれるものです。サルや鳥などの動物をえがいた絵もあり、とても大きいので、空からしかはっきり見えません。（①は3番目の文）",
+    "地上絵は、約2000年前にナスカの人々が作りました。この文明の人々は小さな町に住み、泥のれんがで家を建てていました。機械はもっていませんでしたが、ロープと木の棒を使って、長いきょりにまっすぐな線を引いたのです。このことから、彼らの大きな知恵がわかります。（②は3番目の文）",
+    "長いあいだ、地上絵の起源はなぞでした。地元の伝説には、巨人が作ったというものがあります。雨をもたらす神々へのメッセージだと信じる人もいました。今、多くの研究者は、地上絵は儀式で使われたと考えていますが、まだ十分な証拠はありません。（③は最後の文）",
+    "最近、科学者たちは、人工衛星の写真やドローン、AIを使って、砂漠を探検するように調べています。この新しい技術のおかげで、何百もの新しい絵が地面から現れました。こうした発見から、ナスカの人々とそのくらし方について、歴史的な事実がもっとわかってきています。ペルーは今、地上絵を未来に残すため、保存に力を入れています。（④は2番目の文）"
+  ],
+  "questions": [
+    {
+      "q": "What is special about the Nazca Lines?",
+      "qja": "ナスカの地上絵の特別な点は何ですか。",
+      "correct": { "en": "Some are so big that people need to be in the air to see them well.", "ja": "とても大きいので、よく見るには空の上にいる必要があるものもある。" },
+      "wrong": [
+        { "en": "They were drawn on the walls of houses.", "ja": "家のかべにえがかれている。" },
+        { "en": "They show only people, not animals.", "ja": "人だけで、動物はえがかれていない。" },
+        { "en": "They were made about two hundred years ago.", "ja": "約200年前に作られた。" }
+      ],
+      "basis": "①の文",
+      "expl": "①の can be seen clearly only from the sky が、people need to be in the air to see them well に言いかえられている。"
+    },
+    {
+      "q": "How did the Nazca people draw straight lines?",
+      "qja": "ナスカの人々は、どのようにしてまっすぐな線を引いたのですか。",
+      "correct": { "en": "They used simple tools like ropes and sticks.", "ja": "ロープや棒のようなかんたんな道具を使った。" },
+      "wrong": [
+        { "en": "They used machines from other countries.", "ja": "ほかの国の機械を使った。" },
+        { "en": "They used mud bricks to mark the lines.", "ja": "泥のれんがで線のしるしをつけた。" },
+        { "en": "They drew them from the sky.", "ja": "空からえがいた。" }
+      ],
+      "basis": "②の文",
+      "expl": "②の used ropes and wooden sticks が、used simple tools like ropes and sticks に言いかえられている。れんがは家を建てるのに使った。"
+    },
+    {
+      "q": "What do many researchers think about the lines today?",
+      "qja": "今、多くの研究者は地上絵についてどう考えていますか。",
+      "correct": { "en": "They may have been used for ceremonies, but this is not proven yet.", "ja": "儀式に使われたのかもしれないが、まだ証明されていない。" },
+      "wrong": [
+        { "en": "Giants surely made them.", "ja": "巨人が作ったにちがいない。" },
+        { "en": "They were messages to people in other countries.", "ja": "ほかの国の人へのメッセージだった。" },
+        { "en": "They have found enough evidence about the lines.", "ja": "地上絵について十分な証拠を見つけた。" }
+      ],
+      "basis": "③の文",
+      "expl": "③の there is not enough evidence yet が、this is not proven yet に言いかえられている。巨人の話は地元の伝説で、研究者の考えではない。"
+    },
+    {
+      "q": "What happened when scientists used drones and AI?",
+      "qja": "科学者がドローンとAIを使ったとき、何が起きましたか。",
+      "correct": { "en": "They found many pictures that no one had seen before.", "ja": "それまでだれも見たことのない絵をたくさん見つけた。" },
+      "wrong": [
+        { "en": "They drew new pictures in the desert.", "ja": "砂漠に新しい絵をえがいた。" },
+        { "en": "They found a city made of bricks.", "ja": "れんがでできた町を見つけた。" },
+        { "en": "They learned that the lines were made by giants.", "ja": "地上絵は巨人が作ったとわかった。" }
+      ],
+      "basis": "④の文",
+      "expl": "④の hundreds of new pictures have emerged from the ground が、found many pictures that no one had seen before に言いかえられている。"
     }
   ]
 }},
@@ -50793,6 +52546,299 @@ const WORKS = [{"id":"eikenq1_p2p_01","src":"en-q1","data":{
  },
  "source": "チャットの物語（language-story）から取り出したもの"
 }},
+{"id":"ko_comp_12","src":"app","data":{
+ "lang": "ko",
+ "kind": "story",
+ "genre": "物語",
+ "book": "単語コンプ物語（ハン検準2級）",
+ "title": "けちな登山客と洞窟のトッケビのなぞなぞ",
+ "topic": "けちな登山客と洞窟のトッケビのなぞなぞ",
+ "readOn": "2026-11-29",
+ "paragraphs": [
+  "인색한 경수는 친구들과 등산을 가도 간식을 혼자 몰래 먹는 사람이었다. 그날도 산 입구 가게에서 물 한 병을 오천 원에 사고 \"바가지를 썼다\"며 투덜거렸다. 무거운 가방을 짊어진 경수는 친구들을 따라잡지 못하고 혼자 뒤처졌다. 갑자기 비가 쏟아져서 경수는 작은 동굴로 뛰어들었다. 그런데 어둠 속에서 뿔이 달린 도깨비가 나타나 길을 가로막았다. 간이 콩알만 해진 경수에게 도깨비가 말했다. \"내 수수께끼를 맞추면 보내 주지. 늘 네 등 뒤에 있는데, 너는 한 번도 본 적이 없는 것은 무엇이냐?\" 경수는 머뭇거리다가 성급하게 \"제 가방이요!\"라고 외쳤다. 도깨비는 고개를 젓고, 증거라며 과자 봉지를 내밀었다. 경수가 산길에 몰래 버린 것이었다. \"네가 숨어서 과자를 먹을 때, 네 등 뒤에서 친구들이 어떤 얼굴을 했는지 아느냐?\" 도깨비는 서운해하던 친구들의 얼굴을 하나하나 묘사했다. 다 들켰다는 생각에 경수는 얼굴이 빨개졌고, 가슴이 아팠다. \"등잔 밑이 어둡다더니, 제일 가까운 것을 못 봤네요.\" 그러자 도깨비는 \"이제 방해하지 않으마\" 하고 옆으로 비켜 주었다. 경수는 본능적으로 친구들에게 달려가 가방 속 간식을 전부 꺼내 나눠 주었다. 친구들은 입이 떡 벌어졌다. 나누는 기분이 이렇게 짜릿할 줄은 몰랐다. 산을 내려올 때 가게 할머니가 윙크를 했는데, 머리 위에 작은 뿔이 보인 것 같았다."
+ ],
+ "ja": [
+  "けちなギョンスは、友達と登山に行っても、おやつを一人でこっそり食べる人だった。その日も山の入り口の店で水を1本5000ウォンで買い、「ぼったくられた」とぶつぶつ言っていた。重いかばんを背負ったギョンスは友達に追いつけず、一人だけ遅れた。急に雨が降り出し、ギョンスは小さな洞窟に駆け込んだ。すると暗やみの中から角の生えたトッケビが現れ、道をふさいだ。肝を冷やしたギョンスに、トッケビは言った。「わしのなぞなぞに答えられたら、帰してやろう。いつもおまえの背中のうしろにあるのに、おまえが一度も見たことのないものは何だ？」ギョンスはぐずぐずしたあと、あわてて「ぼくのかばんです！」と叫んだ。トッケビは首を横に振り、証拠だと言ってお菓子の袋を差し出した。ギョンスが山道にこっそり捨てたものだった。「おまえが隠れてお菓子を食べているとき、背中のうしろで友達がどんな顔をしていたか知っているか？」トッケビは、がっかりしていた友達の顔を一人ずつ話して聞かせた。全部ばれていたと思うと、ギョンスは顔が赤くなり、胸が痛んだ。「灯台下暗しと言いますけど、いちばん近くにあるものが見えていなかったんですね。」するとトッケビは「もう邪魔はせんよ」と言って、横にどいてくれた。ギョンスは本能的に友達のところへ走り、かばんの中のおやつを全部出して分けた。友達は開いた口がふさがらなかった。分け合う気持ちがこんなにわくわくするものだとは思わなかった。山を下りるとき、店のおばあさんがウインクしたが、その頭の上に小さな角が見えた気がした。"
+ ],
+ "words": [
+  {"word": "인색하다", "info": "", "meaning": "けちだ", "tag": "新"},
+  {"word": "바가지를 쓰다", "info": "", "meaning": "ぼったくられる", "tag": "新"},
+  {"word": "짊어지다", "info": "", "meaning": "背負う", "tag": "新"},
+  {"word": "따라잡다", "info": "", "meaning": "追いつく", "tag": "新"},
+  {"word": "동굴", "info": "", "meaning": "洞窟", "tag": "新"},
+  {"word": "가로막다", "info": "", "meaning": "遮る", "tag": "復習"},
+  {"word": "간이 콩알만 해지다", "info": "", "meaning": "肝を冷やす", "tag": "復習"},
+  {"word": "맞추다", "info": "", "meaning": "合わせる、当てる", "tag": "復習"},
+  {"word": "머뭇거리다", "info": "", "meaning": "ぐずぐずする", "tag": "復習"},
+  {"word": "성급하다", "info": "", "meaning": "せっかちだ", "tag": "復習"},
+  {"word": "증거", "info": "", "meaning": "証拠", "tag": "復習"},
+  {"word": "묘사하다", "info": "", "meaning": "描写する", "tag": "新"},
+  {"word": "들키다", "info": "", "meaning": "ばれる", "tag": "復習"},
+  {"word": "가슴이 아프다", "info": "", "meaning": "胸が痛む", "tag": "新"},
+  {"word": "등잔 밑이 어둡다", "info": "", "meaning": "灯台下暗し", "tag": "復習"},
+  {"word": "방해하다", "info": "", "meaning": "邪魔する、妨害する", "tag": "新"},
+  {"word": "비키다", "info": "", "meaning": "どく、よける", "tag": "復習"},
+  {"word": "본능", "info": "", "meaning": "本能", "tag": "新"},
+  {"word": "입이 떡 벌어지다", "info": "", "meaning": "開いた口がふさがらない", "tag": "復習"},
+  {"word": "짜릿하다", "info": "", "meaning": "ぞくぞくする", "tag": "新"}
+ ],
+ "vocab": [
+  {"word": "인색하다", "info": "", "meaning": "けちだ", "level": "今回の単語（新）"},
+  {"word": "바가지를 쓰다", "info": "", "meaning": "ぼったくられる", "level": "今回の単語（新）"},
+  {"word": "짊어지다", "info": "", "meaning": "背負う", "level": "今回の単語（新）"},
+  {"word": "따라잡다", "info": "", "meaning": "追いつく", "level": "今回の単語（新）"},
+  {"word": "동굴", "info": "", "meaning": "洞窟", "level": "今回の単語（新）"},
+  {"word": "가로막다", "info": "", "meaning": "遮る", "level": "今回の単語（復習）"},
+  {"word": "간이 콩알만 해지다", "info": "", "meaning": "肝を冷やす", "level": "今回の単語（復習）"},
+  {"word": "맞추다", "info": "", "meaning": "合わせる、当てる", "level": "今回の単語（復習）"},
+  {"word": "머뭇거리다", "info": "", "meaning": "ぐずぐずする", "level": "今回の単語（復習）"},
+  {"word": "성급하다", "info": "", "meaning": "せっかちだ", "level": "今回の単語（復習）"},
+  {"word": "증거", "info": "", "meaning": "証拠", "level": "今回の単語（復習）"},
+  {"word": "묘사하다", "info": "", "meaning": "描写する", "level": "今回の単語（新）"},
+  {"word": "들키다", "info": "", "meaning": "ばれる", "level": "今回の単語（復習）"},
+  {"word": "가슴이 아프다", "info": "", "meaning": "胸が痛む", "level": "今回の単語（新）"},
+  {"word": "등잔 밑이 어둡다", "info": "", "meaning": "灯台下暗し", "level": "今回の単語（復習）"},
+  {"word": "방해하다", "info": "", "meaning": "邪魔する、妨害する", "level": "今回の単語（新）"},
+  {"word": "비키다", "info": "", "meaning": "どく、よける", "level": "今回の単語（復習）"},
+  {"word": "본능", "info": "", "meaning": "本能", "level": "今回の単語（新）"},
+  {"word": "입이 떡 벌어지다", "info": "", "meaning": "開いた口がふさがらない", "level": "今回の単語（復習）"},
+  {"word": "짜릿하다", "info": "", "meaning": "ぞくぞくする", "level": "今回の単語（新）"},
+  {"word": "도깨비", "info": "", "meaning": "トッケビ(韓国の昔話の鬼・妖怪)", "level": ""},
+  {"word": "수수께끼", "info": "", "meaning": "なぞなぞ", "level": ""},
+  {"word": "뿔", "info": "", "meaning": "角", "level": ""},
+  {"word": "투덜거리다", "info": "", "meaning": "ぶつぶつ文句を言う", "level": ""},
+  {"word": "뒤처지다", "info": "", "meaning": "遅れる、取り残される", "level": ""},
+  {"word": "서운하다", "info": "", "meaning": "寂しい、がっかりする", "level": ""}
+ ],
+ "grammar": {
+  "title": "文法",
+  "points": [
+   "-(으)ㄴ 적이 없다 〜したことがない:본 적이 없는",
+   "-더니 (ことわざの引用)〜というけれど、本当に:어둡다더니",
+   "-(으)ㄹ 줄 몰랐다 〜とは思わなかった:짜릿할 줄은 몰랐다",
+   "-(으)마 (目下への古風な約束)〜してやろう:방해하지 않으마"
+  ]
+ },
+ "source": "チャットの物語（language-story）から取り出したもの"
+}},
+{"id":"ko_comp_13","src":"app","data":{
+ "lang": "ko",
+ "kind": "story",
+ "genre": "物語",
+ "book": "単語コンプ物語（ハン検準2級）",
+ "title": "陶芸工房のカップを毎週買っていく人",
+ "topic": "陶芸工房のカップを毎週買っていく人",
+ "readOn": "2026-11-30",
+ "paragraphs": [
+  "하린이는 작고 아늑한 도자기 공방에서 일한다. 곧 은퇴하는 선생님에게 흙을 다루는 법을 배운 지 벌써 3년이 되었다. 선생님은 \"흙은 날씨에 민감하니까 조심해야 해.\"라고 자주 말했다. 매주 화요일에는 준서라는 남자가 무거운 흙 상자를 짊어지고 배달하러 왔다. 웃는 얼굴이 눈부신 사람이라, 하린이는 어느새 화요일을 기다리게 되었다. 요즘 하린이의 컵은 시장에서 날개가 돋친 듯 팔렸다. 컵 표면에는 작은 새가 그려져 있었고, 그 새는 하린이의 자부심이었다. 그런데 컵을 파는 아주머니 말로는, 어떤 남자가 매주 컵을 다섯 개씩 사 간다고 했다. 하린이는 본능적으로 무언가 있다고 느끼고, 그 사람이 누구인지 캐 보기로 했다. 토요일에 시장에서 기다리던 하린이는 깜짝 놀랐다. 컵을 사는 사람은 바로 준서였다. \"준서 씨는 점심도 늘 김밥만 먹을 만큼 자기한테 인색하잖아요. 그런데 왜 컵을 이렇게 많이 사요?\" 준서는 변명하지 않고 얼굴을 붉혔다. \"하린 씨 컵을 하나도 놓치고 싶지 않았어요.\" 옆에 있던 준서의 친구가 \"컵 하나에 삼만 원이라니, 바가지를 쓴 거야.\"라고 하자, 준서는 컵 상자를 소중하게 감쌌다. 하린이는 부끄러워하는 준서를 달래고, 두근거리는 가슴을 누르며 말했다. \"다음 화요일에는 배달 말고, 제가 만든 컵으로 커피 마시러 오세요.\" 그 한마디를 한 순간은 어떤 일보다 짜릿했다."
+ ],
+ "ja": [
+  "ハリンは、小さくて居心地のいい陶芸工房で働いている。もうすぐ引退する先生に土の扱い方を習って、もう3年になった。先生は「土は天気に敏感だから気をつけなさい」とよく言っていた。毎週火曜日には、ジュンソという男性が重い土の箱を背負って配達に来た。笑顔がまぶしい人で、ハリンはいつのまにか火曜日を待つようになった。最近、ハリンのカップは市場で飛ぶように売れていた。カップの表面には小さな鳥が描かれていて、その鳥はハリンの誇りだった。ところが、カップを売っているおばさんの話では、ある男性が毎週カップを5個ずつ買っていくという。ハリンは本能的に何かあると感じて、その人がだれなのか探ってみることにした。土曜日に市場で待っていたハリンは、びっくりした。カップを買っていたのは、なんとジュンソだった。「ジュンソさんは、お昼もいつものり巻きだけですませるくらい、自分にはけちでしょう。なのに、どうしてカップをこんなにたくさん買うんですか？」ジュンソは言い訳をせずに顔を赤らめた。「ハリンさんのカップを一つも逃したくなかったんです。」そばにいたジュンソの友達が「カップ1個に3万ウォンなんて、ぼったくられてるよ」と言うと、ジュンソはカップの箱を大事そうに抱きかかえた。ハリンは恥ずかしがるジュンソをなだめ、どきどきする胸を押さえながら言った。「次の火曜日は配達じゃなくて、わたしが作ったカップでコーヒーを飲みに来てください。」そのひと言を言った瞬間は、どんなことよりもぞくぞくした。"
+ ],
+ "words": [
+  {"word": "아늑하다", "info": "", "meaning": "こぢんまりして居心地がいい", "tag": "復習"},
+  {"word": "은퇴하다", "info": "", "meaning": "引退する", "tag": "新"},
+  {"word": "다루다", "info": "", "meaning": "扱う", "tag": "復習"},
+  {"word": "민감하다", "info": "", "meaning": "敏感だ", "tag": "新"},
+  {"word": "짊어지다", "info": "", "meaning": "背負う", "tag": "復習"},
+  {"word": "배달하다", "info": "", "meaning": "配達する", "tag": "新"},
+  {"word": "눈부시다", "info": "", "meaning": "まぶしい", "tag": "新"},
+  {"word": "날개가 돋치다", "info": "", "meaning": "飛ぶように売れる", "tag": "新"},
+  {"word": "표면", "info": "", "meaning": "表面", "tag": "復習"},
+  {"word": "자부심", "info": "", "meaning": "誇り", "tag": "復習"},
+  {"word": "본능", "info": "", "meaning": "本能", "tag": "復習"},
+  {"word": "캐다", "info": "", "meaning": "掘る、探る", "tag": "復習"},
+  {"word": "인색하다", "info": "", "meaning": "けちだ", "tag": "復習"},
+  {"word": "변명", "info": "", "meaning": "言い訳", "tag": "復習"},
+  {"word": "놓치다", "info": "", "meaning": "逃す", "tag": "復習"},
+  {"word": "바가지를 쓰다", "info": "", "meaning": "ぼったくられる", "tag": "復習"},
+  {"word": "감싸다", "info": "", "meaning": "包み込む、かばう", "tag": "復習"},
+  {"word": "달래다", "info": "", "meaning": "なだめる", "tag": "復習"},
+  {"word": "누르다", "info": "", "meaning": "押さえる、（ボタンを）押す", "tag": "新"},
+  {"word": "짜릿하다", "info": "", "meaning": "ぞくぞくする", "tag": "復習"}
+ ],
+ "vocab": [
+  {"word": "아늑하다", "info": "", "meaning": "こぢんまりして居心地がいい", "level": "今回の単語（復習）"},
+  {"word": "은퇴하다", "info": "", "meaning": "引退する", "level": "今回の単語（新）"},
+  {"word": "다루다", "info": "", "meaning": "扱う", "level": "今回の単語（復習）"},
+  {"word": "민감하다", "info": "", "meaning": "敏感だ", "level": "今回の単語（新）"},
+  {"word": "짊어지다", "info": "", "meaning": "背負う", "level": "今回の単語（復習）"},
+  {"word": "배달하다", "info": "", "meaning": "配達する", "level": "今回の単語（新）"},
+  {"word": "눈부시다", "info": "", "meaning": "まぶしい", "level": "今回の単語（新）"},
+  {"word": "날개가 돋치다", "info": "", "meaning": "飛ぶように売れる", "level": "今回の単語（新）"},
+  {"word": "표면", "info": "", "meaning": "表面", "level": "今回の単語（復習）"},
+  {"word": "자부심", "info": "", "meaning": "誇り", "level": "今回の単語（復習）"},
+  {"word": "본능", "info": "", "meaning": "本能", "level": "今回の単語（復習）"},
+  {"word": "캐다", "info": "", "meaning": "掘る、探る", "level": "今回の単語（復習）"},
+  {"word": "인색하다", "info": "", "meaning": "けちだ", "level": "今回の単語（復習）"},
+  {"word": "변명", "info": "", "meaning": "言い訳", "level": "今回の単語（復習）"},
+  {"word": "놓치다", "info": "", "meaning": "逃す", "level": "今回の単語（復習）"},
+  {"word": "바가지를 쓰다", "info": "", "meaning": "ぼったくられる", "level": "今回の単語（復習）"},
+  {"word": "감싸다", "info": "", "meaning": "包み込む、かばう", "level": "今回の単語（復習）"},
+  {"word": "달래다", "info": "", "meaning": "なだめる", "level": "今回の単語（復習）"},
+  {"word": "누르다", "info": "", "meaning": "押さえる、（ボタンを）押す", "level": "今回の単語（新）"},
+  {"word": "짜릿하다", "info": "", "meaning": "ぞくぞくする", "level": "今回の単語（復習）"},
+  {"word": "도자기 공방", "info": "", "meaning": "陶芸工房", "level": ""},
+  {"word": "흙", "info": "", "meaning": "土", "level": ""},
+  {"word": "두근거리다", "info": "", "meaning": "どきどきする", "level": ""}
+ ],
+ "grammar": {
+  "title": "文法",
+  "points": [
+   "-(으)ㄴ 지 〜되다 〜してから(時間が)たつ:배운 지 벌써 3년이 되었다",
+   "-게 되다 〜するようになる:기다리게 되었다",
+   "-(으)ㄴ 듯(이) 〜するように:날개가 돋친 듯 팔렸다",
+   "-다니 〜なんて(驚き・あきれ):삼만 원이라니"
+  ]
+ },
+ "source": "チャットの物語（language-story）から取り出したもの"
+}},
+{"id":"ko_comp_14","src":"app","data":{
+ "lang": "ko",
+ "kind": "story",
+ "genre": "物語",
+ "book": "単語コンプ物語（ハン検準2級）",
+ "title": "毎日午後2時に冷房が消える会社",
+ "topic": "毎日午後2時に冷房が消える会社",
+ "readOn": "2026-11-30",
+ "paragraphs": [
+  "7월, 수빈이가 다니는 작은 회사에서 이상한 일이 생겼다. 매일 오후 두 시만 되면 사무실 냉방이 저절로 꺼지는 것이었다. 창밖에서는 눈부신 햇빛이 들어오고, 사무실은 금방 더워졌다. 더위 때문에 컴퓨터가 멈춰서, 저장하지 않은 파일을 겨우 건진 날도 있었다. 직원들은 일을 방해하는 더위를 견디지 못하고, 결국 인터넷에서 날개가 돋친 듯 팔리는 선풍기를 주문했다. 수리 기사가 와서 에어컨을 진단했지만, 기계에는 아무 문제도 없었다. 모두 모여 의논하며 범인을 추측했다. 평소 추리 실력이 뛰어나다고 자랑하던 과장님이 회의에서 부장님을 지적했다. \"부장님은 전기를 절약하는 걸 좋아하시잖아요. 부장님이 끄신 거죠?\" 부장님은 아니라고 했고, 회의실 분위기는 어색해졌다. 다음 날 오후 두 시, 수빈이는 사무실을 조용히 지켜보았다. 그때 과장님이 전화를 받으며 벽에 등을 기댔는데, 그 등이 에어컨 버튼을 누르고 있었다. 과장님은 추위에 민감해서 여름에도 두꺼운 옷을 입고 있었기 때문에, 등에 닿는 버튼을 전혀 느끼지 못했던 것이다. 자존심이 센 과장님은 코가 납작해졌고, 부장님께 어색하게 사과했다. 그 뒤로 버튼 위에는 \"기대지 마세요!\"라는 커다란 종이가 붙었고, 온도는 모두에게 적당한 26도로 맞춰졌다."
+ ],
+ "ja": [
+  "7月、スビンが勤める小さな会社で、おかしなことが起きた。毎日午後2時になると、事務所の冷房がひとりでに消えてしまうのだ。窓の外からはまぶしい日差しが入り、事務所はすぐに暑くなった。暑さのせいでパソコンが止まり、保存していなかったファイルをやっと救い出した日もあった。社員たちは仕事のじゃまになる暑さに耐えられず、とうとうネットで飛ぶように売れている扇風機を注文した。修理の人が来てエアコンを診断したが、機械にはなんの問題もなかった。みんなで集まって話し合い、犯人を推測した。ふだんから推理の腕がすぐれていると自慢していた課長が、会議で部長を名指しした。「部長は電気を節約するのがお好きですよね。部長が消したんでしょう？」部長は違うと言い、会議室の空気は気まずくなった。次の日の午後2時、スビンは事務所を静かに見張った。そのとき、課長が電話に出ながら壁に背中をもたれたのだが、その背中がエアコンのボタンを押していた。課長は寒さに敏感で、夏でも厚い服を着ていたので、背中に当たるボタンにまったく気づかなかったのだ。プライドの高い課長は鼻をへし折られ、部長にぎこちなく謝った。それからボタンの上には「もたれないでください！」という大きな紙がはられ、温度はみんなにちょうどいい26度に合わせられた。"
+ ],
+ "words": [
+  {"word": "냉방", "info": "", "meaning": "冷房", "tag": "新"},
+  {"word": "눈부시다", "info": "", "meaning": "まぶしい", "tag": "復習"},
+  {"word": "저장하다", "info": "", "meaning": "保存する", "tag": "復習"},
+  {"word": "건지다", "info": "", "meaning": "すくい上げる", "tag": "復習"},
+  {"word": "방해하다", "info": "", "meaning": "邪魔する、妨害する", "tag": "復習"},
+  {"word": "견디다", "info": "", "meaning": "耐える", "tag": "復習"},
+  {"word": "날개가 돋치다", "info": "", "meaning": "飛ぶように売れる", "tag": "復習"},
+  {"word": "주문하다", "info": "", "meaning": "注文する", "tag": "新"},
+  {"word": "진단하다", "info": "", "meaning": "診断する", "tag": "新"},
+  {"word": "의논하다", "info": "", "meaning": "話し合う、相談する", "tag": "復習"},
+  {"word": "추측하다", "info": "", "meaning": "推測する", "tag": "復習"},
+  {"word": "뛰어나다", "info": "", "meaning": "優れている", "tag": "新"},
+  {"word": "지적하다", "info": "", "meaning": "指摘する", "tag": "復習"},
+  {"word": "절약하다", "info": "", "meaning": "節約する", "tag": "復習"},
+  {"word": "어색하다", "info": "", "meaning": "ぎこちない", "tag": "復習"},
+  {"word": "누르다", "info": "", "meaning": "押さえる、（ボタンを）押す", "tag": "復習"},
+  {"word": "민감하다", "info": "", "meaning": "敏感だ", "tag": "復習"},
+  {"word": "자존심", "info": "", "meaning": "自尊心、プライド", "tag": "新"},
+  {"word": "코가 납작해지다", "info": "", "meaning": "鼻をへし折られる", "tag": "新"},
+  {"word": "적당하다", "info": "", "meaning": "適当だ、ほどよい", "tag": "復習"}
+ ],
+ "vocab": [
+  {"word": "냉방", "info": "", "meaning": "冷房", "level": "今回の単語（新）"},
+  {"word": "눈부시다", "info": "", "meaning": "まぶしい", "level": "今回の単語（復習）"},
+  {"word": "저장하다", "info": "", "meaning": "保存する", "level": "今回の単語（復習）"},
+  {"word": "건지다", "info": "", "meaning": "すくい上げる", "level": "今回の単語（復習）"},
+  {"word": "방해하다", "info": "", "meaning": "邪魔する、妨害する", "level": "今回の単語（復習）"},
+  {"word": "견디다", "info": "", "meaning": "耐える", "level": "今回の単語（復習）"},
+  {"word": "날개가 돋치다", "info": "", "meaning": "飛ぶように売れる", "level": "今回の単語（復習）"},
+  {"word": "주문하다", "info": "", "meaning": "注文する", "level": "今回の単語（新）"},
+  {"word": "진단하다", "info": "", "meaning": "診断する", "level": "今回の単語（新）"},
+  {"word": "의논하다", "info": "", "meaning": "話し合う、相談する", "level": "今回の単語（復習）"},
+  {"word": "추측하다", "info": "", "meaning": "推測する", "level": "今回の単語（復習）"},
+  {"word": "뛰어나다", "info": "", "meaning": "優れている", "level": "今回の単語（新）"},
+  {"word": "지적하다", "info": "", "meaning": "指摘する", "level": "今回の単語（復習）"},
+  {"word": "절약하다", "info": "", "meaning": "節約する", "level": "今回の単語（復習）"},
+  {"word": "어색하다", "info": "", "meaning": "ぎこちない", "level": "今回の単語（復習）"},
+  {"word": "누르다", "info": "", "meaning": "押さえる、（ボタンを）押す", "level": "今回の単語（復習）"},
+  {"word": "민감하다", "info": "", "meaning": "敏感だ", "level": "今回の単語（復習）"},
+  {"word": "자존심", "info": "", "meaning": "自尊心、プライド", "level": "今回の単語（新）"},
+  {"word": "코가 납작해지다", "info": "", "meaning": "鼻をへし折られる", "level": "今回の単語（新）"},
+  {"word": "적당하다", "info": "", "meaning": "適当だ、ほどよい", "level": "今回の単語（復習）"},
+  {"word": "저절로", "info": "", "meaning": "ひとりでに", "level": ""},
+  {"word": "수리 기사", "info": "", "meaning": "修理の人", "level": ""},
+  {"word": "기대다", "info": "", "meaning": "もたれる、寄りかかる", "level": ""}
+ ],
+ "grammar": {
+  "title": "文法",
+  "points": [
+   "〜만 되면 〜になると(必ず):두 시만 되면",
+   "-는 것이었다 〜するのだった(説明・強調):꺼지는 것이었다",
+   "-지 못하다 〜できない:견디지 못하고",
+   "-았/었던 것이다 〜だったのだ(真相の説明):느끼지 못했던 것이다"
+  ]
+ },
+ "source": "チャットの物語（language-story）から取り出したもの"
+}},
+{"id":"ko_comp_15","src":"app","data":{
+ "lang": "ko",
+ "kind": "story",
+ "genre": "物語",
+ "book": "単語コンプ物語（ハン検準2級）",
+ "title": "雨の夜に肖像画を頼みに来たおばあさん",
+ "topic": "雨の夜に肖像画を頼みに来たおばあさん",
+ "readOn": "2026-11-30",
+ "paragraphs": [
+  "민호는 사람의 얼굴을 그리는 화가였다. 그림 실력이 뛰어나서 자존심도 강했다. 어느 비 오는 밤, 한 할머니가 화실에 찾아와 자기 얼굴을 그려 달라고 했다. 할머니는 아주 까다로운 손님이었다. 민호가 그림을 보여 줄 때마다 얼굴을 찡그렸다. \"얼굴만 흉내 낸 그림이네. 내 특징은 하나도 없어.\" 민호는 코가 납작해졌다. 답답해진 민호가 성급하게 물었다. \"그럼 할머니의 특징이 뭔데요?\" 할머니는 자기 이야기를 천천히 묘사했다. 백 년 동안 아이들을 재우고, 비와 눈에서 가족을 감싸 주었다고 했다. 그리고 다음 달이면 자기는 헐린다고 했다. 민호는 그제야 알았다. 할머니는 길 건너에 있는 오래된 한옥이었다. 집 주인은 지출을 아끼는 인색한 사람이라, 수리하는 대신 집을 헐기로 했다는 것이다. 민호는 밤새 그림을 그렸다. 진한 먹 냄새 속에서, 아늑한 마루와 아이들의 웃음소리를 그렸다. 아침에 그림을 본 할머니는 처음으로 웃었다. \"이제 내 마음이 전달되었네요. 이 그림을 지키는 건 당신 책임이에요. 결코 잊지 마세요.\" 할머니는 햇빛 속으로 사라졌고, 한 달 뒤 한옥은 정말 헐렸다. 그 그림은 지금도 민호의 화실에 걸려 있는데, 비 오는 밤이면 그림 속 창문에 작은 불이 켜진다."
+ ],
+ "ja": [
+  "ミノは人の顔を描く画家だった。絵の腕がすぐれていたので、プライドも高かった。ある雨の夜、一人のおばあさんがアトリエに訪ねてきて、自分の顔を描いてほしいと言った。おばあさんはとても気難しい客だった。ミノが絵を見せるたびに、顔をしかめた。「顔をまねただけの絵だね。わたしの特徴が一つもない。」ミノは鼻をへし折られた。もどかしくなったミノは、せっかちに聞いた。「じゃあ、おばあさんの特徴って何なんですか？」おばあさんは自分の話をゆっくりと語った。100年のあいだ子どもたちを寝かしつけ、雨や雪から家族を包んで守ってきたという。そして、来月には自分は取り壊されると言った。ミノはそのとき初めてわかった。おばあさんは、道の向かいにある古い韓屋だったのだ。家の持ち主は出費を惜しむけちな人で、修理するかわりに家を取り壊すことにしたのだという。ミノは一晩中絵を描いた。濃い墨のにおいの中で、居心地のいい板の間と、子どもたちの笑い声を描いた。朝、絵を見たおばあさんは初めて笑った。「これでわたしの気持ちが伝わりましたね。この絵を守るのは、あなたの責任ですよ。決して忘れないでください。」おばあさんは日の光の中に消え、1か月後、韓屋は本当に取り壊された。その絵は今もミノのアトリエにかかっていて、雨の夜になると、絵の中の窓に小さな明かりがともる。"
+ ],
+ "words": [
+  {"word": "뛰어나다", "info": "", "meaning": "優れている", "tag": "復習"},
+  {"word": "자존심", "info": "", "meaning": "自尊心、プライド", "tag": "復習"},
+  {"word": "까다롭다", "info": "", "meaning": "気難しい、ややこしい", "tag": "新"},
+  {"word": "찡그리다", "info": "", "meaning": "しかめる", "tag": "新"},
+  {"word": "흉내내다", "info": "", "meaning": "まねる", "tag": "復習"},
+  {"word": "특징", "info": "", "meaning": "特徴", "tag": "新"},
+  {"word": "코가 납작해지다", "info": "", "meaning": "鼻をへし折られる", "tag": "復習"},
+  {"word": "답답하다", "info": "", "meaning": "息苦しい、もどかしい", "tag": "復習"},
+  {"word": "성급하다", "info": "", "meaning": "せっかちだ", "tag": "復習"},
+  {"word": "묘사하다", "info": "", "meaning": "描写する", "tag": "復習"},
+  {"word": "재우다", "info": "", "meaning": "寝かせる", "tag": "新"},
+  {"word": "감싸다", "info": "", "meaning": "包み込む、かばう", "tag": "復習"},
+  {"word": "헐다", "info": "", "meaning": "取り壊す", "tag": "復習"},
+  {"word": "지출", "info": "", "meaning": "支出", "tag": "復習"},
+  {"word": "인색하다", "info": "", "meaning": "けちだ", "tag": "復習"},
+  {"word": "진하다", "info": "", "meaning": "濃い", "tag": "復習"},
+  {"word": "아늑하다", "info": "", "meaning": "こぢんまりして居心地がいい", "tag": "復習"},
+  {"word": "전달하다", "info": "", "meaning": "伝える、伝達する", "tag": "新"},
+  {"word": "책임", "info": "", "meaning": "責任", "tag": "復習"},
+  {"word": "결코", "info": "", "meaning": "決して", "tag": "新"}
+ ],
+ "vocab": [
+  {"word": "뛰어나다", "info": "", "meaning": "優れている", "level": "今回の単語（復習）"},
+  {"word": "자존심", "info": "", "meaning": "自尊心、プライド", "level": "今回の単語（復習）"},
+  {"word": "까다롭다", "info": "", "meaning": "気難しい、ややこしい", "level": "今回の単語（新）"},
+  {"word": "찡그리다", "info": "", "meaning": "しかめる", "level": "今回の単語（新）"},
+  {"word": "흉내내다", "info": "", "meaning": "まねる", "level": "今回の単語（復習）"},
+  {"word": "특징", "info": "", "meaning": "特徴", "level": "今回の単語（新）"},
+  {"word": "코가 납작해지다", "info": "", "meaning": "鼻をへし折られる", "level": "今回の単語（復習）"},
+  {"word": "답답하다", "info": "", "meaning": "息苦しい、もどかしい", "level": "今回の単語（復習）"},
+  {"word": "성급하다", "info": "", "meaning": "せっかちだ", "level": "今回の単語（復習）"},
+  {"word": "묘사하다", "info": "", "meaning": "描写する", "level": "今回の単語（復習）"},
+  {"word": "재우다", "info": "", "meaning": "寝かせる", "level": "今回の単語（新）"},
+  {"word": "감싸다", "info": "", "meaning": "包み込む、かばう", "level": "今回の単語（復習）"},
+  {"word": "헐다", "info": "", "meaning": "取り壊す", "level": "今回の単語（復習）"},
+  {"word": "지출", "info": "", "meaning": "支出", "level": "今回の単語（復習）"},
+  {"word": "인색하다", "info": "", "meaning": "けちだ", "level": "今回の単語（復習）"},
+  {"word": "진하다", "info": "", "meaning": "濃い", "level": "今回の単語（復習）"},
+  {"word": "아늑하다", "info": "", "meaning": "こぢんまりして居心地がいい", "level": "今回の単語（復習）"},
+  {"word": "전달하다", "info": "", "meaning": "伝える、伝達する", "level": "今回の単語（新）"},
+  {"word": "책임", "info": "", "meaning": "責任", "level": "今回の単語（復習）"},
+  {"word": "결코", "info": "", "meaning": "決して", "level": "今回の単語（新）"},
+  {"word": "화가", "info": "", "meaning": "画家", "level": ""},
+  {"word": "화실", "info": "", "meaning": "アトリエ", "level": ""},
+  {"word": "한옥", "info": "", "meaning": "韓屋(韓国の伝統家屋)", "level": ""},
+  {"word": "먹", "info": "", "meaning": "墨", "level": ""},
+  {"word": "마루", "info": "", "meaning": "板の間", "level": ""}
+ ],
+ "grammar": {
+  "title": "文法",
+  "points": [
+   "-아/어 달라고 하다 〜してほしいと言う:그려 달라고 했다",
+   "-(으)ㄹ 때마다 〜するたびに:보여 줄 때마다",
+   "受け身 헐리다(헐다の受け身) 取り壊される:헐린다고 했다",
+   "-는 대신(에) 〜するかわりに:수리하는 대신"
+  ]
+ },
+ "source": "チャットの物語（language-story）から取り出したもの"
+}},
 {"id":"ko_story_01","src":"app","data":{
  "lang": "ko",
  "kind": "story",
@@ -54278,6 +56324,88 @@ const WORKS = [{"id":"eikenq1_p2p_01","src":"en-q1","data":{
  },
  "source": "チャットの物語（language-story）から取り出したもの"
 }},
+{"id":"zh_comp_20","src":"app","data":{
+ "lang": "zh",
+ "kind": "story",
+ "genre": "物語",
+ "book": "単語コンプ物語（新HSK1級）",
+ "title": "背の低い小学生・大人のバスケに入れてもらう",
+ "topic": "背の低い小学生・大人のバスケに入れてもらう",
+ "readOn": "2026-11-28",
+ "paragraphs": [
+  "我是小学生，不太高。",
+  "星期六，几个大人在学校外边打篮球。",
+  "我非常想打，可是我觉得我太小了。",
+  "一个大人看见我，说：“进来吧！你试试！”",
+  "我准备好了，跑得很快。",
+  "我打得不太好，可是大家都很高兴。",
+  "打完了，我们坐下休息。",
+  "那个大人笑着说：“我是你们学校的新老师。明天再来吧！”"
+ ],
+ "pinyin": [
+  "Wǒ shì xiǎoxuéshēng, bú tài gāo.",
+  "Xīngqīliù, jǐ ge dàren zài xuéxiào wàibian dǎ lánqiú.",
+  "Wǒ fēicháng xiǎng dǎ, kěshì wǒ juéde wǒ tài xiǎo le.",
+  "Yí ge dàren kànjiàn wǒ, shuō: “Jìnlai ba! Nǐ shìshi!”",
+  "Wǒ zhǔnbèi hǎo le, pǎo de hěn kuài.",
+  "Wǒ dǎ de bú tài hǎo, kěshì dàjiā dōu hěn gāoxìng.",
+  "Dǎwán le, wǒmen zuòxia xiūxi.",
+  "Nàge dàren xiàozhe shuō: “Wǒ shì nǐmen xuéxiào de xīn lǎoshī. Míngtiān zài lái ba!”"
+ ],
+ "ja": [
+  "私は小学生で、背があまり高くありません。",
+  "土曜日、何人かの大人が学校の外でバスケットボールをしていました。",
+  "私もすごくやりたかったけれど、自分は小さすぎると思いました。",
+  "1人の大人が私に気づいて、「入っておいで！やってみなよ！」と言いました。",
+  "私は準備をして、速く走りました。",
+  "あまり上手にはできなかったけれど、みんなとても楽しそうでした。",
+  "終わってから、私たちは座って休みました。",
+  "その大人は笑って言いました。「私は君たちの学校の新しい先生だよ。明日また来てね！」"
+ ],
+ "words": [
+  {"word": "小学生", "info": "xiǎoxuéshēng", "meaning": "小学生", "tag": "新"},
+  {"word": "高", "info": "gāo", "meaning": "高い（背・高さ）", "tag": "新"},
+  {"word": "大人", "info": "dàren", "meaning": "大人", "tag": "新"},
+  {"word": "篮球", "info": "lánqiú", "meaning": "バスケットボール", "tag": "新"},
+  {"word": "非常", "info": "fēicháng", "meaning": "非常に", "tag": "新"},
+  {"word": "准备", "info": "zhǔnbèi", "meaning": "準備する", "tag": "新"},
+  {"word": "休息", "info": "xiūxi", "meaning": "休む", "tag": "新"},
+  {"word": "再", "info": "zài", "meaning": "また、再び", "tag": "新"},
+  {"word": "觉得", "info": "juéde", "meaning": "〜と感じる、〜と思う", "tag": "復習"},
+  {"word": "进来", "info": "jìnlai", "meaning": "入ってくる", "tag": "復習"},
+  {"word": "试", "info": "shì", "meaning": "試す", "tag": "復習"}
+ ],
+ "vocab": [
+  {"word": "小学生", "info": "xiǎoxuéshēng", "meaning": "小学生", "level": "今回の単語（新）"},
+  {"word": "高", "info": "gāo", "meaning": "高い（背・高さ）", "level": "今回の単語（新）"},
+  {"word": "大人", "info": "dàren", "meaning": "大人", "level": "今回の単語（新）"},
+  {"word": "篮球", "info": "lánqiú", "meaning": "バスケットボール", "level": "今回の単語（新）"},
+  {"word": "非常", "info": "fēicháng", "meaning": "非常に", "level": "今回の単語（新）"},
+  {"word": "准备", "info": "zhǔnbèi", "meaning": "準備する", "level": "今回の単語（新）"},
+  {"word": "休息", "info": "xiūxi", "meaning": "休む", "level": "今回の単語（新）"},
+  {"word": "再", "info": "zài", "meaning": "また、再び", "level": "今回の単語（新）"},
+  {"word": "觉得", "info": "juéde", "meaning": "〜と感じる、〜と思う", "level": "今回の単語（復習）"},
+  {"word": "进来", "info": "jìnlai", "meaning": "入ってくる", "level": "今回の単語（復習）"},
+  {"word": "试", "info": "shì", "meaning": "試す", "level": "今回の単語（復習）"},
+  {"word": "打", "info": "dǎ", "meaning": "（球技を）する、打つ", "level": ""},
+  {"word": "外边", "info": "wàibian", "meaning": "外側", "level": ""},
+  {"word": "看见", "info": "kànjiàn", "meaning": "見える、目に入る", "level": ""},
+  {"word": "跑", "info": "pǎo", "meaning": "走る", "level": ""},
+  {"word": "高兴", "info": "gāoxìng", "meaning": "うれしい、楽しい", "level": ""},
+  {"word": "坐下", "info": "zuòxia", "meaning": "座る、腰を下ろす", "level": ""},
+  {"word": "新", "info": "xīn", "meaning": "新しい", "level": ""}
+ ],
+ "grammar": {
+  "title": "文法",
+  "points": [
+   "動詞＋得＋様子：「跑得很快」で「走るのが速い」、「打得不太好」で「（バスケを）するのがあまり上手でない」。",
+   "太〜了：「太小了」で「小さすぎる」。",
+   "〜吧：「进来吧」「明天再来吧」で「〜しなよ」「〜してね」と、やわらかくすすめる。",
+   "動詞＋着：「笑着说」で「笑いながら言う」。前の話の「拿着」と同じ形です。"
+  ]
+ },
+ "source": "チャットの物語（language-story）から取り出したもの"
+}},
 {"id":"zh_story_01","src":"app","data":{
  "lang": "zh",
  "kind": "story",
@@ -55556,6 +57684,57 @@ function noteHTML(l){
 }
 // 書斎：言語ごとに1つの本棚、棚＝ジャンル。言語・ジャンルが増えると本棚・棚が増える
 const LANG_ORDER = ['ko', 'zh', 'en', 'fr', 'it', 'tl'];
+// 本棚の並び(2026-11-30)：言語の順番(S.langs)と、出さない言語(S.hide)を使う人が選べる。この端末にだけ残る。後から足した言語は最後に出る
+const langList = () => { const all = [...new Set([...LANG_ORDER, ...[...BOOKS.values()].filter(b => !b.room).map(b => b.lang), ...[...RECS.values()].map(r => r.lang)])]
+    .filter(l => [...BOOKS.values()].some(b => !b.room && b.lang === l) || [...RECS.values()].some(r => r.lang === l));
+  const saved = (S.langs || []).filter(l => all.includes(l)); return [...saved, ...all.filter(l => !saved.includes(l))]; };
+const visLangs = () => { const a = langList(), v = a.filter(l => !(S.hide || []).includes(l)); return v.length ? v : a; };
+function arrHTML(){
+  const ls = langList(), vis = visLangs();
+  return `<h2>本棚の並び</h2><p class="note" style="margin:-6px 0 12px">言語の順番を変えたり、使わない言語をしまったりできます（「表示中」を押すとしまえます）。しまっても、答えや「まだの単語」の記録は消えません。設定はこの端末に残ります。</p><div class="arr">`
+    + ls.map((l, i) => { const on = vis.includes(l), n = esc(LANGNAME[l] || l);
+      return `<div class="arr-row${on ? '' : ' off'}"><span class="arr-n">${n}</span>
+        <button class="chip" data-arr="up" data-l="${l}" aria-label="${n}を上へ"${i ? '' : ' disabled'}>▲</button><button class="chip" data-arr="down" data-l="${l}" aria-label="${n}を下へ"${i < ls.length - 1 ? '' : ' disabled'}>▼</button>
+        <button class="chip arr-v${on ? ' on' : ''}" data-arr="vis" data-l="${l}" aria-pressed="${on}"${on && vis.length === 1 ? ' disabled title="1つは出しておきます"' : ''}>${on ? '表示中' : 'しまい中'}</button></div>`; }).join('')
+    + `</div><div class="btns"><button class="btn" id="backShelf">本棚にもどる</button><button class="btn" data-arr="reset">はじめの並びにもどす</button></div>`;
+}
+function arrDo(k, l){
+  const ls = langList(), i = ls.indexOf(l);
+  if (k === 'reset'){ delete S.langs; delete S.hide; }
+  else if (k === 'vis'){ const v = visLangs(); S.hide = v.includes(l) ? ls.filter(x => x === l || !v.includes(x)) : (S.hide || []).filter(x => x !== l); }
+  else { const j = i + (k === 'up' ? -1 : 1); if (j < 0 || j >= ls.length) return; [ls[i], ls[j]] = [ls[j], ls[i]]; S.langs = ls; }
+  saveS(); render();
+  if (l) document.querySelector(`[data-arr="${k}"][data-l="${l}"]`)?.focus();
+}
+// はじめて開いたときの手紙(2026-11-30)：封筒を開けると学びたい言語を選べる。1回だけ(wp-letter)。もう並びを変えている人には出さない
+function showLetter(){
+  if (localStorage.getItem('wp-letter') || S.langs || S.hide) return;
+  const ls = langList(), sel = [], el = document.createElement('div'); el.id = 'letter';
+  el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', '言語の本棚からの手紙');
+  const key = e => { if (e.key === 'Escape'){ close(); return; }
+    if (e.key === 'Tab'){ const f = [...el.querySelectorAll('button:not(:disabled)')], a = document.activeElement; if (!f.length) return;
+      if (!f.includes(a) || (e.shiftKey ? a === f[0] : a === f[f.length - 1])){ e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); } } };
+  const close = () => { localStorage.setItem('wp-letter', '1'); document.removeEventListener('keydown', key); el.remove(); };
+  el.innerHTML = `<button class="lt-env" aria-label="手紙を開ける"><span class="lt-back"></span><span class="lt-sheet"></span><span class="lt-front"></span><span class="lt-fold"></span><span class="lt-flap"></span><span class="lt-seal">本</span><span class="lt-hint">手紙が届いています。押すと開きます。</span></button>`;
+  document.body.append(el); document.addEventListener('keydown', key);
+  const env = el.querySelector('.lt-env'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches; env.focus({preventScroll:true});
+  env.onclick = () => { if (env.classList.contains('open')) return; env.classList.add('open');
+    setTimeout(() => env.classList.add('gone'), calm ? 0 : 1650); setTimeout(paper, calm ? 0 : 1900); };
+  function paper(){
+    if (!el.isConnected) return;
+    el.innerHTML = `<div class="lt-paper" tabindex="-1"><h2>ようこそ、言語の本棚へ</h2><p>この書斎には、いろいろな言語の本があります。</p>
+      <p class="lt-q">学びたい言語はどれですか？</p><p class="note">いくつでも選べます。選んだ順に本棚が並びます。</p>
+      <div class="lt-langs">${ls.map(l => `<button class="lt-l" data-ll="${l}" aria-pressed="false"><i></i>${esc(LANGNAME[l] || l)}</button>`).join('')}</div>
+      <p class="note">選ばなかった言語の本棚はしまっておきます。書斎の「本棚の並びを変える」で、いつでも変えられます。</p>
+      <div class="lt-btns"><button class="btn lt-go" disabled>この本棚にする</button><button class="btn lt-all">全部ならべておく</button></div></div>`;
+    el.querySelector('.lt-paper').focus({preventScroll:true});
+    el.querySelectorAll('.lt-l').forEach(b => b.onclick = () => { const l = b.dataset.ll, i = sel.indexOf(l); i < 0 ? sel.push(l) : sel.splice(i, 1);
+      el.querySelectorAll('.lt-l').forEach(x => { const n = sel.indexOf(x.dataset.ll) + 1; x.classList.toggle('on', n > 0); x.setAttribute('aria-pressed', n > 0); x.firstChild.textContent = n || ''; });
+      el.querySelector('.lt-go').disabled = !sel.length; });
+    el.querySelector('.lt-go').onclick = () => { const rest = ls.filter(l => !sel.includes(l)); S.langs = [...sel, ...rest]; S.hide = rest; saveS(); close(); render(); };
+    el.querySelector('.lt-all').onclick = close;
+  }
+}
 const GENRE_ORDER = ['レッスン', '単語', '語彙・熟語', '文法', '長文', '物語', '小説'];
 // やさしい級から順に並べる(英検・ハン検は 5級→1級、HSK は 1級→9級)
 const LEVELS = ['5級', '4級', '3級', '準2級', '準2級プラス', '2級', '準1級', '1級'];
@@ -55569,12 +57748,12 @@ function shelfHTML(){
     const g = byLang.get(b.lang); if (!g.has(b.genre)) g.set(b.genre, []); g.get(b.genre).push(b);
   }
   const row = (label, inner) => `<div class="bs-row"><div class="plate">${esc(label)}</div><div class="bs-books">${inner}</div></div>`;
-  const cases = [...byLang].sort((a, c) => ord(LANG_ORDER, a[0]) - ord(LANG_ORDER, c[0])).map(([l, genres]) =>
+  const cases = visLangs().filter(l => byLang.has(l)).map(l => [l, byLang.get(l)]).map(([l, genres]) =>
     `<div class="case-col"><div class="case-slot"></div><div class="bookcase"><div class="bs-top"><span class="crest">${esc(LANGNAME[l] || l)}</span></div>`
     + [...genres].sort((a, c) => ord(GENRE_ORDER, a[0]) - ord(GENRE_ORDER, c[0])).map(([g, list]) =>
         row(g, list.sort((a, c) => levelRank(a) - levelRank(c) || a.title.localeCompare(c.title, 'ja', {numeric:true})).map(spineHTML).join(''))).join('')
     + row('単語帳', noteHTML(l)) + `</div></div>`).join('');
-  return `<div class="study"><div class="study-wall"><div class="study-title">書斎</div><div class="cases">${cases || '<p class="note">ワークがまだありません。</p>'}</div>${recordCornerHTML()}${doorsHTML()}</div><div class="study-floor"></div></div>`;
+  return `<div class="study"><div class="study-wall"><div class="study-title">書斎</div><button class="arr-open" data-arr="open">本棚の並びを変える</button><div class="cases">${cases || '<p class="note">ワークがまだありません。</p>'}</div>${recordCornerHTML()}${doorsHTML()}</div><div class="study-floor"></div></div>`;
 }
 // 書斎の奥のとびら → ほかの部屋(本がある部屋だけ)
 function doorsHTML(){
@@ -56011,7 +58190,7 @@ const GRAMO = `<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg"><de
 function recordCornerHTML(){
   const all = [...RECS.values()];
   if (!all.length) return '';
-  const langs = [...new Set(all.map(r => r.lang))].sort((a, c) => ord(LANG_ORDER, a) - ord(LANG_ORDER, c));
+  const langs = visLangs().filter(l => all.some(r => r.lang === l));
   const cases = langs.map(l => {
     const rs = all.filter(r => r.lang === l), grps = [...new Set(rs.map(r => r.grp))].sort((a, c) => grpRank(a) - grpRank(c));
     return `<div class="reccase"><div class="bs-top"><span class="crest">${esc(LANGNAME[l] || l)}のレコード</span></div><div class="rc-recs">` + grps.map(g => { // 仕切り札と最初の1枚は離さない(段の終わりに札だけ残らないように)
@@ -56051,9 +58230,9 @@ function dictAll(){
 const normQ = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 function dictSearch(q, lang){
   q = q.trim(); if (!q) return [];
-  const jp = /[぀-ヿ]/.test(q) || /^[一-鿿]+$/.test(q), nq = normQ(q), nq2 = nq.replace(/[\s']/g, ''), hits = [];
+  const jp = /[぀-ヿ]/.test(q) || /^[一-鿿]+$/.test(q), nq = normQ(q), nq2 = nq.replace(/[\s']/g, ''), hits = [], vis = visLangs();
   for (const e of dictAll()){
-    if (lang && e.lang !== lang) continue;
+    if (lang ? e.lang !== lang : !vis.includes(e.lang)) continue;
     const nw = normQ(e.word), np = normQ(e.info || '').replace(/[\s']/g, '');
     let sc = -1;
     if (nw === nq) sc = 0; else if (nw.startsWith(nq)) sc = 1; else if (np && nq2.length > 1 && np.startsWith(nq2)) sc = 2; else if (nw.includes(nq)) sc = 3;
@@ -56073,7 +58252,7 @@ function dictRowsHTML(){
       <td><button class="mk${mk ? ' on' : ''}" data-dmk="${esc(e.lang + '\u0001' + e.word)}">${mk ? '✓' : ''}</button></td></tr>`; }).join('') + '</table>' + (list.length >= 80 ? '<p class="note">80件まで出しています。もう少しくわしく入れてください。</p>' : '');
 }
 function dictHTML(){
-  const langs = LANG_ORDER.filter(l => dictAll().some(e => e.lang === l));
+  const langs = visLangs().filter(l => dictAll().some(e => e.lang === l));
   return `<h2>辞書</h2><div class="dsearch"><input id="dq" type="search" placeholder="単語・ピンイン・日本語の意味" value="${esc(view.q || '')}" autocomplete="off"></div>
     <div class="vfilter"><button class="chip${view.lang ? '' : ' on'}" data-dl="">全部</button>${langs.map(l => `<button class="chip${view.lang === l ? ' on' : ''}" data-dl="${l}">${LANGNAME[l]}</button>`).join('')}</div>
     <div id="drows">${dictRowsHTML()}</div><div class="btns"><button class="btn" id="backShelf">本棚にもどる</button></div>`;
@@ -56102,11 +58281,11 @@ const TRIP_N = 10;
 const tripSets = l => Math.ceil((PHRASES[l] || []).length / TRIP_N);
 const tripBest = (l, n) => +(localStorage.getItem(`wp-trip-${l}-${n}`) ?? -1);
 function tripHTML(){
-  const ls = LANG_ORDER.filter(l => (PHRASES[l] || []).length);
+  const ls = visLangs().filter(l => (PHRASES[l] || []).length);
   return `<h2>旅のパスポート</h2><p class="note" style="margin:-6px 0 8px">行き先を選んでください。1ページ＝旅行フレーズ${TRIP_N}個。全問正解でスタンプがもらえます。</p><div class="pp-langs">`
     + ls.map(l => { const n = tripSets(l), got = [...Array(n)].filter((_, i) => tripBest(l, i + 1) >= TRIP_N).length;
       return `<button class="pp-book" data-pp="${l}" style="--c:${TRIP[l][2]}"><span class="pt">PASSPORT</span><span class="pc">${esc(TRIP[l][0])}</span><span class="pn">${esc(LANGNAME[l])}</span><span class="pn">スタンプ ${got} / ${n}</span></button>`; }).join('')
-    + `</div><div class="btns"><button class="btn" id="backShelf">本棚にもどる</button></div>`;
+    + (ls.length ? '' : '<p class="note">出している言語には、旅行フレーズがありません。</p>') + `</div><div class="btns"><button class="btn" id="backShelf">本棚にもどる</button></div>`;
 }
 function passportHTML(){
   const l = view.lang, n = tripSets(l);
@@ -56352,6 +58531,7 @@ function render(){
     const sheet = (t, h) => { $('#ttl').textContent = t; main.innerHTML = `<div class="shelf"><div class="page" style="flex:none">${h}</div></div>`; };
     if (view.k === 'dict'){ sheet('辞書', dictHTML()); const inp = $('#dq'); inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length);
       let tm = null; inp.oninput = () => { clearTimeout(tm); tm = setTimeout(() => { view.q = inp.value; $('#drows').innerHTML = dictRowsHTML(); }, 120); }; return; }
+    if (view.k === 'arr'){ $('#bShelf').textContent = '本棚'; sheet('本棚の並び', arrHTML()); return; }
     if (view.k === 'trip'){ sheet('旅行フレーズ', tripHTML()); return; }
     if (view.k === 'pp'){ sheet('旅のパスポート', passportHTML()); return; }
     if (view.k === 'tripq'){ sheet('旅行フレーズ', tripQHTML()); return; }
@@ -56446,6 +58626,7 @@ $('#main').addEventListener('click', e => {
   const ts = t.closest('[data-test]'); if (ts){ startTest(view.lang, ts.dataset.test); return; }
   const ta = t.closest('[data-ta]'); if (ta){ answerTest(+ta.dataset.ta); return; }
   if (t.id === 'tNext'){ view.i++; render(); return; }
+  const ar = t.closest('[data-arr]'); if (ar){ if (ar.dataset.arr === 'open'){ view = {k:'arr'}; render(); scrollTo(0, 0); } else arrDo(ar.dataset.arr, ar.dataset.l); return; }
   const rm = t.closest('[data-room]'); if (rm){ W = null; view = rm.dataset.room === 'study' ? {k:'shelf'} : {k:'room', room:rm.dataset.room}; render(); scrollTo(0, 0); return; }
   const gc = t.closest('[data-gc]'); if (gc){ gSel = +gc.dataset.gc; render(); return; }
   const gn = t.closest('[data-gn]'); if (gn){ gridInput(gn.dataset.gn); return; }
@@ -56502,6 +58683,7 @@ addEventListener('resize', () => { if (isWide() !== wasWide){ wasWide = isWide()
 
 syncChips();
 render();
+showLetter();
 </script>
 </body>
 </html>
