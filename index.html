@@ -184,6 +184,13 @@ nav.pager button{background:#e9dab8;border-color:#8a6a45;border-radius:3px;color
 .toc-row .tn{flex:none;width:4.5em;font-weight:700}
 .toc-row .tt2{flex:1;min-width:0}
 .toc-row .ts{flex:none;font-size:13px;color:var(--red)}
+/* しおり(2026-12-15)：目次の各行の左。1冊に1本。はさんだ回・話は題が赤くなり、赤いリボンが行に垂れる */
+.toc-row{position:relative}
+.toc-row .bm{flex:none;position:relative;width:26px;height:34px;margin:-6px -4px -6px 0;cursor:pointer}
+.toc-row .bm::before{content:"";position:absolute;left:8px;top:2px;width:11px;height:28px;border:1.5px dashed rgba(168,50,42,.35);border-bottom:none;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);background:transparent}
+.toc-row .bm:hover::before{border-color:rgba(168,50,42,.8)}
+.toc-row.marked .bm::before{border:none;top:-12px;height:44px;background:linear-gradient(90deg,#8e271f,#b8392f 45%,#8e271f);box-shadow:1px 1px 2px rgba(0,0,0,.35);filter:drop-shadow(1px 2px 1px rgba(0,0,0,.3))}
+.toc-row.marked .tn,.toc-row.marked .tt2{color:#b3261e}
 /* 書斎(言語ごとの本棚を並べた部屋) */
 .study{width:100%;max-width:1400px;margin:0 auto;align-self:flex-start;display:flex;flex-direction:column;border-radius:4px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.6)}
 .study-wall{padding:16px 24px 0;background-color:#4b3a2a;
@@ -78012,15 +78019,19 @@ function pageHTML(p){
 }
 
 function nextUnit(){ const u = W.book.units, i = u.indexOf(WORKS.indexOf(W)); return i >= 0 && i + 1 < u.length ? u[i + 1] : null; }
+// しおり：本ごとに1本(はさんだワークのid)。この端末に残る
+const getBm = key => localStorage.getItem('wp-bm-' + key) || '';
+const setBm = (key, id) => id ? localStorage.setItem('wp-bm-' + key, id) : localStorage.removeItem('wp-bm-' + key);
+const bmSpan = (w, bm) => `<span class="bm" role="button" data-bm="${esc(w.id)}" title="${bm === w.id ? 'しおりを外す' : 'ここにしおりをはさむ'}"></span>`;
 function tocHTML(){
-  const b = BOOKS.get(view.book);
+  const b = BOOKS.get(view.book), bm = getBm(view.book);
   return `<div class="cover" style="min-height:0;height:auto;margin:10px 0 24px"><div class="ex">${esc(b.room ? ROOMS[b.room]?.name || b.room : LANGNAME[b.lang])}｜${esc(b.genre)}</div><div class="tt">${esc(b.title)}</div></div>
     <h2>目次</h2>` + b.units.map(i => {
       const w = WORKS[i], s = loadSt(w.id);
-      if (w.kind === 'story') return `<button class="toc-row" data-open="${i}"><span class="tn">${unitName(w)}</span><span class="tt2">${esc(w.data.topic || '')}</span><span class="ts">${s.read ? '読んだ' : ''}</span></button>`;
+      if (w.kind === 'story') return `<button class="toc-row${bm === w.id ? ' marked' : ''}" data-open="${i}">${bmSpan(w, bm)}<span class="tn">${unitName(w)}</span><span class="tt2">${esc(w.data.topic || '')}</span><span class="ts">${s.read ? '読んだ' : ''}</span></button>`;
       // 今の設定(読解のみ／詳しく)で出る問題だけを数える
       const [n, tot, its] = (() => { const keep = [W, st]; W = w; st = s; const all = items(); const r = [all.filter(it => s.chk[it.id]).length, all.length, all.filter(okOf).length]; [W, st] = keep; return r; })();
-      return `<button class="toc-row" data-open="${i}"><span class="tn">${unitName(w)}</span><span class="tt2">${esc(w.data.topic || '')}</span><span class="ts">${n ? (n >= tot ? `${its} / ${tot}` : `途中 ${n}/${tot}`) : ''}</span></button>`;
+      return `<button class="toc-row${bm === w.id ? ' marked' : ''}" data-open="${i}">${bmSpan(w, bm)}<span class="tn">${unitName(w)}</span><span class="tt2">${esc(w.data.topic || '')}</span><span class="ts">${n ? (n >= tot ? `${its} / ${tot}` : `途中 ${n}/${tot}`) : ''}</span></button>`;
     }).join('') + `<div class="btns">${b.room ? `<button class="btn" data-room="${esc(b.room)}">${esc(ROOMS[b.room]?.name || '部屋')}にもどる</button>` : '<button class="btn" id="backShelf">本棚にもどる</button>'}</div>`;
 }
 
@@ -79029,6 +79040,7 @@ $('#main').addEventListener('click', e => {
   const tset = t.closest('[data-tset]'); if (tset){ startTrip(view.lang, +tset.dataset.tset); return; }
   const tta = t.closest('[data-tta]'); if (tta){ if (view.a === null){ view.a = +tta.dataset.tta; if (view.qs[view.i].opts[view.a].ok) view.got++; render(); speak(view.qs[view.i].x.t, view.lang); } return; }
   if (t.id === 'ttNext'){ view.i++; render(); return; }
+  const bmk = t.closest('[data-bm]'); if (bmk){ setBm(view.book, getBm(view.book) === bmk.dataset.bm ? '' : bmk.dataset.bm); render(); return; }
   const open = t.closest('[data-open]'); if (open){ openWork(+open.dataset.open); return; }
   const bk = t.closest('[data-book]'); if (bk){ view = {k:'toc', book:bk.dataset.book}; render(); return; }
   if (t.id === 'copyRec'){ const txt = recText(), lr = getLearned(L()), lang = L();
