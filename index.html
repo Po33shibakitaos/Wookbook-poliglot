@@ -45,7 +45,11 @@ h3{font-size:15px;margin:18px 0 6px}
 .spk-n{display:inline-block;min-width:3.2em;font-family:var(--jp);font-size:14px;color:var(--sub);margin-right:4px}
 .gpts{margin:0 0 10px;padding-left:1.3em}
 .gpts li{margin:0 0 8px}
-.gtab{margin:4px 0 12px}
+.gtabw{overflow-x:auto;margin:4px 0 12px}
+.gtab{margin:0}
+.gtab th,.gtab td{padding:5px 6px}
+.gtab td.tl{font-size:16px !important}
+@media (max-width:899px){ .gtab th,.gtab td{padding:4px 6px} .gtab td.tl{font-size:15px !important} }
 .oline{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:46px;margin:8px 0 10px;padding:4px 2px 6px;border-bottom:1.5px dashed var(--sub)}
 .oend{font-size:18px}
 .opool{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
@@ -1600,6 +1604,809 @@ const WORKS = [{"id":"eikenq1_p2p_01","src":"en-q1","data":{
     { "q": "マリーは今日どこで勉強する？", "correct": { "t": "パリ" }, "wrong": [ { "t": "東京" }, { "t": "京都" }, { "t": "家" } ], "basis": "J'étudie à Paris. Le matin, j'étudie le japonais.", "expl": "j'étudie à Paris＝パリで勉強する。" },
     { "q": "マリーが日本語を勉強する理由は？", "correct": { "t": "日本人の友達がいるから" }, "wrong": [ { "t": "日本に住んでいるから" }, { "t": "日本語がかんたんだから" }, { "t": "日本語の本を持っているから" } ], "basis": "Parce que j'ai un ami japonais. Il habite à Tokyo.", "expl": "parce que j'ai un ami japonais＝日本人の友達がいるから。" },
     { "q": "マリーが「持っていない」と言ったものは？", "correct": { "t": "日本語の本" }, "wrong": [ { "t": "日本人の友達" }, { "t": "フランス語の本" }, { "t": "自転車" } ], "basis": "Oui, il est difficile, mais intéressant. Je n'ai pas de livre de japonais, mais j'aime beaucoup le japonais !", "expl": "je n'ai pas de livre de japonais＝日本語の本は持っていない。" }
+  ]
+}},
+{"id":"fr_a1_16","src":"app","data":{
+  "lang": "fr", "kind": "lesson", "genre": "レッスン", "title": "フランス語文法レッスンA1", "exam": "", "level": "A1",
+  "topic": "数字6〜10・時刻（Quelle heure est-il ?）",
+  "words": [
+    { "word": "six", "meaning": "6" },
+    { "word": "sept", "meaning": "7" },
+    { "word": "huit", "meaning": "8" },
+    { "word": "neuf", "meaning": "9" },
+    { "word": "dix", "meaning": "10" },
+    { "word": "une heure", "meaning": "〜時・1時間" }
+  ],
+  "grammar": {
+    "points": [
+      "時刻をたずねる：Quelle heure est-il ?（何時ですか？・セット表現）",
+      "答えは Il est ＋数字＋heure(s).。1時は Il est une heure.、2時からは heures（s は読まない）。",
+      "「〜時に」は à ＋時刻：Je mange à sept heures.",
+      "heure の h は読まないので、数字の最後の文字とつなげて読む：deux heures（ドゥズール）、six heures（シズール）、dix heures（ディズール）。",
+      "neuf heures は f を「ヴ」と読む（ヌヴール）。",
+      "six・huit・dix は、数字だけのときは最後の文字を読む（シス・ユイット・ディス）。子音で始まる名詞の前では読まない：six livres（シ リーヴル）。"
+    ],
+    "tables": [
+      { "title": "数字6〜10", "head": [ "数", "フランス語", "読み方" ], "cols": [ 1 ], "rows": [
+        [ "6", "six", "シス" ],
+        [ "7", "sept", "セット" ],
+        [ "8", "huit", "ユイット" ],
+        [ "9", "neuf", "ヌフ" ],
+        [ "10", "dix", "ディス" ]
+      ] },
+      { "title": "時刻の言い方", "head": [ "時刻", "フランス語" ], "cols": [ 1 ], "rows": [
+        [ "1時", "Il est une heure." ],
+        [ "3時", "Il est trois heures." ],
+        [ "9時", "Il est neuf heures." ]
+      ] }
+    ],
+    "examples": [
+      { "t": "Quelle heure est-il ? — Il est huit heures.", "ja": "何時ですか？ — 8時です。" },
+      { "t": "Je mange à sept heures.", "ja": "私は7時に食べます。" },
+      { "t": "Paul travaille à dix heures.", "ja": "ポールは10時に働きます。" }
+    ]
+  },
+  "grammarQs": [
+    { "q": "「Il est ___ heures.」（7時）の空欄に入るのは？", "correct": { "t": "sept" }, "wrong": [ { "t": "six" }, { "t": "huit" }, { "t": "neuf" } ], "expl": "sept＝7。" },
+    { "q": "「Il est une ___.」の空欄に入るのは？", "correct": { "t": "heure" }, "wrong": [ { "t": "heures" }, { "t": "heur" }, { "t": "à heure" } ], "expl": "1時は1つなので s を付けない。" },
+    { "q": "「何時ですか？」は？", "correct": { "t": "Quelle heure est-il ?" }, "wrong": [ { "t": "Quelle est heure ?" }, { "t": "Quelle heure est-ce il ?" }, { "t": "Qui heure est-il ?" } ], "expl": "Quelle heure est-il ? はセット表現として覚える。" },
+    { "q": "「私は8時に食べます。」は？", "correct": { "t": "Je mange à huit heures." }, "wrong": [ { "t": "Je mange à huit heure." }, { "t": "Je mange huit heures." }, { "t": "Je mange à heures huit." } ], "expl": "「〜時に」は à ＋数字＋heures。2時から上は heures。" },
+    { "q": "まちがっているのはどれ？", "correct": { "t": "Il est deux heure." }, "wrong": [ { "t": "Il est deux heures." }, { "t": "Il est une heure." }, { "t": "Il est dix heures." } ], "expl": "2時から上は heures（s を付ける）。" },
+    { "q": "dix heures の読み方は？", "correct": { "t": "ディズール" }, "wrong": [ { "t": "ディス ウール" }, { "t": "ディ ウール" }, { "t": "ディクス ウール" } ], "expl": "dix の x を「ズ」と読んで heures とつなげる。" },
+    { "q": "neuf heures の読み方は？", "correct": { "t": "ヌヴール" }, "wrong": [ { "t": "ヌフール" }, { "t": "ヌフ ウール" }, { "t": "ネウフ ウール" } ], "expl": "neuf heures では f を「ヴ」と読む。" }
+  ],
+  "speakers": [ "Ken", "Marie", "Ken", "Marie", "Ken" ],
+  "paragraphs": [ "Marie, quelle heure est-il ?", "Il est sept heures.", "Sept heures ! J'ai faim. Je mange à sept heures.", "Et Paul ? Il mange à huit heures ?", "Non, il travaille. Il mange à dix heures." ],
+  "ja": [ "マリー、何時？", "7時よ。", "7時！おなかがすいた。ぼくは7時に食べるんだ。", "ポールは？8時に食べるの？", "ううん、働いてるよ。10時に食べるんだ。" ],
+  "questions": [
+    { "q": "今は何時？", "correct": { "t": "7時" }, "wrong": [ { "t": "8時" }, { "t": "9時" }, { "t": "10時" } ], "basis": "Il est sept heures.", "expl": "sept heures＝7時。" },
+    { "q": "ポールは何時に食べる？", "correct": { "t": "10時" }, "wrong": [ { "t": "7時" }, { "t": "8時" }, { "t": "6時" } ], "basis": "Non, il travaille. Il mange à dix heures.", "expl": "à dix heures＝10時に。8時ではない。" },
+    { "q": "ケンは今どんな様子？", "correct": { "t": "おなかがすいている" }, "wrong": [ { "t": "のどがかわいている" }, { "t": "疲れている" }, { "t": "働いている" } ], "basis": "Sept heures ! J'ai faim. Je mange à sept heures.", "expl": "j'ai faim＝おなかがすいている。" }
+  ]
+}},
+{"id":"fr_a1_17","src":"app","data":{
+  "lang": "fr", "kind": "lesson", "genre": "レッスン", "title": "フランス語文法レッスンA1", "exam": "", "level": "A1",
+  "topic": "所有形容詞①（mon / ton / son）・家族",
+  "words": [
+    { "word": "le père", "meaning": "父" },
+    { "word": "la mère", "meaning": "母" },
+    { "word": "les parents", "meaning": "両親" },
+    { "word": "le mari", "meaning": "夫" },
+    { "word": "la femme", "meaning": "妻・女性" },
+    { "word": "la famille", "meaning": "家族" }
+  ],
+  "grammar": {
+    "points": [
+      "「私の・君の・彼（彼女）の」は所有形容詞で言う。冠詞の代わりに名詞の前に置く。",
+      "形は持ち主ではなく、後ろの名詞の性・数で決まる：mon père、ma mère、mes parents。",
+      "son / sa / ses は「彼の」にも「彼女の」にもなる：sa mère＝彼の母・彼女の母。",
+      "母音で始まる女性名詞の前では、ma・ta・sa ではなく mon・ton・son を使う：mon école。",
+      "母音の前では、mon・ton・son の n と mes・tes・ses の s を次の語とつなげて読む：mon ami（モナミ）、mes amis（メザミ）。"
+    ],
+    "tables": [
+      { "title": "所有形容詞①", "head": [ "後ろの名詞", "私の", "君の", "彼・彼女の" ], "cols": [ 1, 2, 3 ], "rows": [
+        [ "男性名詞", "mon", "ton", "son" ],
+        [ "女性名詞", "ma", "ta", "sa" ],
+        [ "複数", "mes", "tes", "ses" ]
+      ] }
+    ],
+    "examples": [
+      { "t": "Voilà ma famille.", "ja": "ほら、私の家族です。" },
+      { "t": "Mon père est médecin. Ma mère est professeur.", "ja": "父は医者です。母は先生です。" },
+      { "t": "Paul et sa femme habitent à Paris.", "ja": "ポールと奥さんはパリに住んでいます。" }
+    ]
+  },
+  "grammarQs": [
+    { "q": "「___ père」（私の）の空欄に入るのは？", "correct": { "t": "mon" }, "wrong": [ { "t": "ma" }, { "t": "mes" }, { "t": "ton" } ], "expl": "père は男性名詞なので mon。" },
+    { "q": "「___ mère」（君の）の空欄に入るのは？", "correct": { "t": "ta" }, "wrong": [ { "t": "ton" }, { "t": "tes" }, { "t": "ma" } ], "expl": "mère は女性名詞なので ta。" },
+    { "q": "「___ parents」（彼の）の空欄に入るのは？", "correct": { "t": "ses" }, "wrong": [ { "t": "son" }, { "t": "sa" }, { "t": "mes" } ], "expl": "parents は複数なので ses。" },
+    { "q": "「___ école」（私の）の空欄に入るのは？", "correct": { "t": "mon" }, "wrong": [ { "t": "ma" }, { "t": "mes" }, { "t": "m'" } ], "expl": "école は女性名詞だが母音で始まるので mon。" },
+    { "q": "「マリーのお父さんは医者です。」を、「彼女の」を使って言うと？", "correct": { "t": "Son père est médecin." }, "wrong": [ { "t": "Sa père est médecin." }, { "t": "Ses père est médecin." }, { "t": "Son pères est médecin." } ], "expl": "持ち主のマリーが女性でも、père が男性名詞なので son。" },
+    { "q": "まちがっているのはどれ？", "correct": { "t": "ma ami" }, "wrong": [ { "t": "ma femme" }, { "t": "mon mari" }, { "t": "ses parents" } ], "expl": "ami は男性名詞なので mon ami。" },
+    { "q": "「彼女の夫」は？", "correct": { "t": "son mari" }, "wrong": [ { "t": "sa mari" }, { "t": "ses mari" }, { "t": "sa maris" } ], "expl": "mari は男性名詞なので son。" },
+    { "q": "「Paul et sa femme」で sa を使うのはなぜ？", "correct": { "t": "femme が女性名詞だから" }, "wrong": [ { "t": "Paul が男性だから" }, { "t": "2人のことだから" }, { "t": "femme が母音で始まるから" } ], "expl": "所有形容詞は、後ろの名詞の性・数で決まる。" }
+  ],
+  "speakers": [ "Marie", "Ken", "Marie", "Ken", "Marie", "Ken" ],
+  "paragraphs": [ "Voilà ma famille !", "C'est ton père ?", "Oui, c'est mon père. Il est médecin. Et voilà ma mère. Elle est professeur.", "Et ça ? C'est ta sœur ?", "Oui. Et voilà son mari, Paul. Ils habitent à Kyoto.", "Ta famille est grande !" ],
+  "ja": [ "ほら、私の家族よ！", "これは君のお父さん？", "ええ、父よ。医者なの。それに、ほら、母よ。先生なの。", "じゃあ、これは？君の姉妹？", "ええ。それに、ほら、彼女の夫のポール。2人は京都に住んでいるの。", "君の家族は大家族だね！" ],
+  "questions": [
+    { "q": "マリーのお父さんの仕事は？", "correct": { "t": "医者" }, "wrong": [ { "t": "先生" }, { "t": "学生" }, { "t": "わからない" } ], "basis": "Oui, c'est mon père. Il est médecin. Et voilà ma mère. Elle est professeur.", "expl": "mon père … Il est médecin＝父は医者だ。" },
+    { "q": "ポールはだれ？", "correct": { "t": "マリーの姉妹の夫" }, "wrong": [ { "t": "マリーの夫" }, { "t": "マリーの父" }, { "t": "マリーの兄弟" } ], "basis": "Oui. Et voilà son mari, Paul. Ils habitent à Kyoto.", "expl": "son mari＝彼女（マリーの姉妹）の夫。" },
+    { "q": "マリーの姉妹と夫が住んでいるのは？", "correct": { "t": "京都" }, "wrong": [ { "t": "パリ" }, { "t": "東京" }, { "t": "わからない" } ], "basis": "Oui. Et voilà son mari, Paul. Ils habitent à Kyoto.", "expl": "ils habitent à Kyoto＝2人は京都に住んでいる。" }
+  ]
+}},
+{"id":"fr_a1_18","src":"app","data":{
+  "lang": "fr", "kind": "lesson", "genre": "レッスン", "title": "フランス語文法レッスンA1", "exam": "", "level": "A1",
+  "topic": "所有形容詞②（notre / votre / leur）・住まい",
+  "words": [
+    { "word": "la ville", "meaning": "町・都市" },
+    { "word": "l'appartement", "meaning": "アパート・マンション (m)" },
+    { "word": "la chambre", "meaning": "寝室・部屋" },
+    { "word": "le jardin", "meaning": "庭" },
+    { "word": "la rue", "meaning": "通り" },
+    { "word": "le quartier", "meaning": "地区・近所" }
+  ],
+  "grammar": {
+    "points": [
+      "「私たちの」は notre / nos、「あなた（たち）の」は votre / vos、「彼ら（彼女たち）の」は leur / leurs。",
+      "名詞が1つなら、男性名詞でも女性名詞でも同じ形：notre jardin、notre chambre。",
+      "名詞が複数なら nos・vos・leurs：nos chambres、leurs enfants。",
+      "leur の複数形は leurs。s を忘れないように。",
+      "vous で話す相手1人への「あなたの」も votre：Votre maison est grande !",
+      "母音の前では、nos・vos・leurs の s を「ズ」と読んでつなげる：nos amis（ノザミ）。"
+    ],
+    "tables": [
+      { "title": "所有形容詞②", "head": [ "持ち主", "名詞が1つ", "名詞が複数" ], "cols": [ 1, 2 ], "rows": [
+        [ "私たち", "notre", "nos" ],
+        [ "あなた（たち）", "votre", "vos" ],
+        [ "彼ら・彼女たち", "leur", "leurs" ]
+      ] }
+    ],
+    "examples": [
+      { "t": "Notre appartement est petit.", "ja": "私たちのアパートは小さいです。" },
+      { "t": "Votre maison est grande !", "ja": "あなたの家は大きいですね！" },
+      { "t": "Leurs enfants habitent dans le quartier.", "ja": "彼らの子どもたちはこの地区に住んでいます。" }
+    ]
+  },
+  "grammarQs": [
+    { "q": "「___ jardin」（私たちの）の空欄に入るのは？", "correct": { "t": "notre" }, "wrong": [ { "t": "nos" }, { "t": "votre" }, { "t": "leur" } ], "expl": "jardin は1つなので notre。" },
+    { "q": "「___ chambres」（私たちの）の空欄に入るのは？", "correct": { "t": "nos" }, "wrong": [ { "t": "notre" }, { "t": "vos" }, { "t": "leurs" } ], "expl": "chambres は複数なので nos。" },
+    { "q": "「___ appartement」（彼らの）の空欄に入るのは？", "correct": { "t": "leur" }, "wrong": [ { "t": "leurs" }, { "t": "notre" }, { "t": "vos" } ], "expl": "appartement は1つなので leur。" },
+    { "q": "「あなたの家は大きいですね！」（vous で話す相手に）は？", "correct": { "t": "Votre maison est grande !" }, "wrong": [ { "t": "Vos maison est grande !" }, { "t": "Votre maison est grand !" }, { "t": "Votre maison est grandes !" } ], "expl": "maison は1つなので votre。女性名詞なので grande。" },
+    { "q": "まちがっているのはどれ？", "correct": { "t": "leur enfants" }, "wrong": [ { "t": "leurs enfants" }, { "t": "leur jardin" }, { "t": "nos chambres" } ], "expl": "enfants は複数なので leurs enfants。" },
+    { "q": "「彼らの通りは小さい。」は？", "correct": { "t": "Leur rue est petite." }, "wrong": [ { "t": "Leurs rue est petite." }, { "t": "Leur rue est petit." }, { "t": "Leur rues est petite." } ], "expl": "rue は1つなので leur。女性名詞なので petite。" },
+    { "q": "nos amis の読み方は？", "correct": { "t": "ノザミ" }, "wrong": [ { "t": "ノス アミス" }, { "t": "ノ アミ" }, { "t": "ノザミス" } ], "expl": "nos の s を「ズ」と読んでつなげる。最後の s は読まない。" }
+  ],
+  "speakers": [ "Paul", "Ken", "Paul", "Ken", "Paul", "Ken", "Paul" ],
+  "paragraphs": [ "Bonjour ! Voilà notre appartement.", "Votre appartement est grand !", "Non, il est petit. Il y a deux chambres.", "Et le jardin ?", "Il n'y a pas de jardin, mais notre quartier est intéressant.", "Et vos amis ? Ils habitent ici ?", "Oui, ils habitent dans la rue. Leur maison a un grand jardin !" ],
+  "ja": [ "こんにちは！ほら、ぼくたちのアパートだよ。", "大きいアパートですね！", "いや、小さいよ。寝室が2つあるんだ。", "庭は？", "庭はないけど、この地区はおもしろいよ。", "お友達は？ここに住んでいるんですか？", "うん、この通りに住んでるよ。彼らの家には大きな庭があるんだ！" ],
+  "questions": [
+    { "q": "ポールのアパートの寝室はいくつ？", "correct": { "t": "2つ" }, "wrong": [ { "t": "1つ" }, { "t": "3つ" }, { "t": "ない" } ], "basis": "Non, il est petit. Il y a deux chambres.", "expl": "deux chambres＝寝室2つ。" },
+    { "q": "ポールのアパートに庭はある？", "correct": { "t": "ない" }, "wrong": [ { "t": "大きい庭がある" }, { "t": "小さい庭がある" }, { "t": "わからない" } ], "basis": "Il n'y a pas de jardin, mais notre quartier est intéressant.", "expl": "il n'y a pas de jardin＝庭はない。" },
+    { "q": "ポールの友達の家は？", "correct": { "t": "大きな庭がある" }, "wrong": [ { "t": "庭がない" }, { "t": "寝室が2つある" }, { "t": "別の町にある" } ], "basis": "Oui, ils habitent dans la rue. Leur maison a un grand jardin !", "expl": "leur maison a un grand jardin＝彼らの家には大きな庭がある。" }
+  ]
+}},
+{"id":"fr_a1_19","src":"app","data":{
+  "lang": "fr", "kind": "lesson", "genre": "レッスン", "title": "フランス語文法レッスンA1", "exam": "", "level": "A1",
+  "topic": "指示形容詞（ce / cet / cette / ces）・服",
+  "words": [
+    { "word": "une robe", "meaning": "ワンピース・ドレス" },
+    { "word": "une chemise", "meaning": "シャツ" },
+    { "word": "des chaussures", "meaning": "靴 (f)" },
+    { "word": "un manteau", "meaning": "コート" },
+    { "word": "cher", "meaning": "（値段が）高い" },
+    { "word": "acheter", "meaning": "買う" }
+  ],
+  "grammar": {
+    "points": [
+      "「この・その・あの」は指示形容詞で言う：ce（男性）、cet（母音で始まる男性名詞の前）、cette（女性）、ces（複数）。",
+      "日本語の「この」「その」「あの」の区別はなく、どれも ce・cette などで言う。",
+      "cet は母音で始まる男性名詞の前で使う：cet appartement。",
+      "cher の女性形は chère（e が è になる）：Cette robe est chère.",
+      "acheter は、語尾を読まない形（je・tu・il・ils）で e が è になる：j'achète、ils achètent。nous achetons・vous achetez はそのまま。",
+      "manteau の複数形は manteaux（-eau で終わる名詞は x を付ける）。"
+    ],
+    "tables": [
+      { "title": "指示形容詞", "head": [ "名詞", "形", "例" ], "cols": [ 1, 2 ], "rows": [
+        [ "男性名詞", "ce", "ce manteau" ],
+        [ "母音で始まる男性名詞", "cet", "cet appartement" ],
+        [ "女性名詞", "cette", "cette robe" ],
+        [ "複数", "ces", "ces chaussures" ]
+      ] },
+      { "title": "acheter の現在形", "head": [ "主語", "acheter" ], "cols": [ 0, 1 ], "rows": [
+        [ "j'", "achète" ],
+        [ "tu", "achètes" ],
+        [ "il / elle", "achète" ],
+        [ "nous", "achetons" ],
+        [ "vous", "achetez" ],
+        [ "ils / elles", "achètent" ]
+      ] }
+    ],
+    "examples": [
+      { "t": "Cette robe est chère.", "ja": "このワンピースは高いです。" },
+      { "t": "Ce manteau est noir.", "ja": "このコートは黒いです。" },
+      { "t": "J'achète ces chaussures.", "ja": "私はこの靴を買います。" }
+    ]
+  },
+  "grammarQs": [
+    { "q": "「___ robe」（この）の空欄に入るのは？", "correct": { "t": "cette" }, "wrong": [ { "t": "ce" }, { "t": "cet" }, { "t": "ces" } ], "expl": "robe は女性名詞なので cette。" },
+    { "q": "「___ manteau」（この）の空欄に入るのは？", "correct": { "t": "ce" }, "wrong": [ { "t": "cet" }, { "t": "cette" }, { "t": "ces" } ], "expl": "manteau は子音で始まる男性名詞なので ce。" },
+    { "q": "「___ appartement」（この）の空欄に入るのは？", "correct": { "t": "cet" }, "wrong": [ { "t": "ce" }, { "t": "cette" }, { "t": "ces" } ], "expl": "appartement は母音で始まる男性名詞なので cet。" },
+    { "q": "「___ chaussures」（この）の空欄に入るのは？", "correct": { "t": "ces" }, "wrong": [ { "t": "ce" }, { "t": "cet" }, { "t": "cette" } ], "expl": "chaussures は複数なので ces。" },
+    { "q": "「このシャツは高い。」は？", "correct": { "t": "Cette chemise est chère." }, "wrong": [ { "t": "Cette chemise est cher." }, { "t": "Ce chemise est chère." }, { "t": "Cet chemise est chère." } ], "expl": "chemise は女性名詞なので cette と chère。" },
+    { "q": "「Nous ___ ce manteau.」の空欄に入るのは？", "correct": { "t": "achetons" }, "wrong": [ { "t": "achètons" }, { "t": "achetez" }, { "t": "achètent" } ], "expl": "nous の形は achetons（è にならない）。" },
+    { "q": "まちがっているのはどれ？", "correct": { "t": "Ils achetent ce manteau." }, "wrong": [ { "t": "Ils achètent ce manteau." }, { "t": "Nous achetons ce manteau." }, { "t": "J'achète ce manteau." } ], "expl": "ils の形は achètent（è になる）。" },
+    { "q": "「Ce manteau est cher.」の意味は？", "correct": { "t": "このコートは高い。" }, "wrong": [ { "t": "このコートは黒い。" }, { "t": "このシャツは高い。" }, { "t": "このコートは高くない。" } ], "expl": "manteau＝コート、cher＝（値段が）高い。" }
+  ],
+  "speakers": [ "Marie", "Ken", "Marie", "Ken", "Marie", "Ken" ],
+  "paragraphs": [ "Ken, cette robe rouge est chère ?", "Oui, elle est chère. Et cette robe noire ?", "Elle n'est pas chère ! J'achète cette robe noire.", "J'aime ce manteau bleu.", "Il est cher ?", "Non. J'achète ce manteau et ces chaussures." ],
+  "ja": [ "ケン、この赤いワンピースは高い？", "うん、高いよ。じゃあ、この黒いワンピースは？", "これは高くないわ！この黒いワンピースを買うわ。", "ぼくはこの青いコートが好きだな。", "高いの？", "ううん。このコートとこの靴を買うよ。" ],
+  "questions": [
+    { "q": "赤いワンピースは？", "correct": { "t": "高い" }, "wrong": [ { "t": "高くない" }, { "t": "小さい" }, { "t": "わからない" } ], "basis": "Oui, elle est chère. Et cette robe noire ?", "expl": "elle est chère＝それは高い。" },
+    { "q": "マリーが買うのは？", "correct": { "t": "黒いワンピース" }, "wrong": [ { "t": "赤いワンピース" }, { "t": "青いコート" }, { "t": "靴" } ], "basis": "Elle n'est pas chère ! J'achète cette robe noire.", "expl": "j'achète cette robe noire＝この黒いワンピースを買う。" },
+    { "q": "ケンが買うのは？", "correct": { "t": "コートと靴" }, "wrong": [ { "t": "コートだけ" }, { "t": "シャツと靴" }, { "t": "黒いワンピース" } ], "basis": "Non. J'achète ce manteau et ces chaussures.", "expl": "ce manteau et ces chaussures＝このコートとこの靴。" }
+  ]
+}},
+{"id":"fr_a1_20","src":"app","data":{
+  "lang": "fr", "kind": "lesson", "genre": "レッスン", "title": "フランス語文法レッスンA1", "exam": "", "level": "A1",
+  "topic": "読解の回（第16〜19回のまとめ）",
+  "review": true,
+  "words": [
+    { "word": "une heure", "meaning": "〜時・1時間", "review": true },
+    { "word": "la mère", "meaning": "母", "review": true },
+    { "word": "la famille", "meaning": "家族", "review": true },
+    { "word": "l'appartement", "meaning": "アパート・マンション (m)", "review": true },
+    { "word": "cher", "meaning": "（値段が）高い", "review": true },
+    { "word": "acheter", "meaning": "買う", "review": true }
+  ],
+  "grammar": {
+    "title": "復習",
+    "points": [
+      "新しい項目はなし。第16〜19回の復習。",
+      "時刻：Quelle heure est-il ? — Il est huit heures.「〜時に」は à ＋時刻。",
+      "所有形容詞は後ろの名詞の性・数で決まる：mon / ma / mes、ton / ta / tes、son / sa / ses。",
+      "notre / nos、votre / vos、leur / leurs。",
+      "指示形容詞：ce / cet（母音の前の男性名詞）/ cette / ces。",
+      "acheter：j'achète、nous achetons。"
+    ],
+    "examples": [
+      { "t": "Ma mère achète cette chemise.", "ja": "母はこのシャツを買います。" },
+      { "t": "Nos parents mangent à sept heures.", "ja": "私たちの両親は7時に食べます。" }
+    ]
+  },
+  "grammarQs": [
+    { "q": "「Il est ___ heures.」（9時）の空欄に入るのは？", "correct": { "t": "neuf" }, "wrong": [ { "t": "six" }, { "t": "dix" }, { "t": "huit" } ], "expl": "neuf＝9。" },
+    { "q": "「___ mère」（彼の）の空欄に入るのは？", "correct": { "t": "sa" }, "wrong": [ { "t": "son" }, { "t": "ses" }, { "t": "leur" } ], "expl": "mère は女性名詞なので sa。持ち主が男性でも sa。" },
+    { "q": "「___ appartement」（この）の空欄に入るのは？", "correct": { "t": "cet" }, "wrong": [ { "t": "ce" }, { "t": "cette" }, { "t": "ces" } ], "expl": "appartement は母音で始まる男性名詞なので cet。" },
+    { "q": "「私たちの両親は京都に住んでいます。」は？", "correct": { "t": "Nos parents habitent à Kyoto." }, "wrong": [ { "t": "Notre parents habitent à Kyoto." }, { "t": "Nos parents habite à Kyoto." }, { "t": "Nos parent habitent à Kyoto." } ], "expl": "parents は複数なので nos。主語が複数なので habitent。" },
+    { "q": "まちがっているのはどれ？", "correct": { "t": "ce chemise" }, "wrong": [ { "t": "cette chemise" }, { "t": "ce manteau" }, { "t": "ces chaussures" } ], "expl": "chemise は女性名詞なので cette chemise。" },
+    { "q": "「私は10時に働きます。」は？", "correct": { "t": "Je travaille à dix heures." }, "wrong": [ { "t": "Je travaille dix heures à." }, { "t": "Je travaille à dix heure." }, { "t": "Je travaille à heures dix." } ], "expl": "à ＋数字＋heures の順。" }
+  ],
+  "speakers": [ "Ken", "Marie", "Ken", "Marie", "Ken", "Marie" ],
+  "paragraphs": [ "Bonjour, Marie ! C'est ta mère ?", "Oui, c'est ma mère. Aujourd'hui, nous achetons des chaussures.", "Ces chaussures noires ? Elles sont chères ?", "Non, elles ne sont pas chères. Mais ma mère aime ce manteau rouge.", "Quelle heure est-il ?", "Il est six heures. Notre famille mange à sept heures." ],
+  "ja": [ "こんにちは、マリー！君のお母さん？", "ええ、母よ。今日は靴を買うの。", "この黒い靴？高いの？", "ううん、高くないわ。でも、母はこの赤いコートが好きなの。", "何時？", "6時よ。うちの家族は7時に食べるの。" ],
+  "questions": [
+    { "q": "マリーといっしょにいるのはだれ？", "correct": { "t": "マリーの母" }, "wrong": [ { "t": "マリーの父" }, { "t": "マリーの姉妹" }, { "t": "ケンの母" } ], "basis": "Oui, c'est ma mère. Aujourd'hui, nous achetons des chaussures.", "expl": "c'est ma mère＝私の母だ。" },
+    { "q": "黒い靴は？", "correct": { "t": "高くない" }, "wrong": [ { "t": "高い" }, { "t": "小さい" }, { "t": "わからない" } ], "basis": "Non, elles ne sont pas chères. Mais ma mère aime ce manteau rouge.", "expl": "elles ne sont pas chères＝高くない。" },
+    { "q": "マリーの家族は何時に食べる？", "correct": { "t": "7時" }, "wrong": [ { "t": "6時" }, { "t": "8時" }, { "t": "10時" } ], "basis": "Il est six heures. Notre famille mange à sept heures.", "expl": "à sept heures＝7時に。6時は今の時刻。" }
+  ]
+}},
+{"id":"fr_a1_21","src":"app","data":{
+  "lang": "fr", "kind": "lesson", "genre": "レッスン", "title": "フランス語文法レッスンA1", "exam": "", "level": "A1",
+  "topic": "aller（行く）と à ＋冠詞（au / aux）",
+  "words": [
+    { "word": "aller", "meaning": "行く" },
+    { "word": "la gare", "meaning": "駅" },
+    { "word": "le cinéma", "meaning": "映画館" },
+    { "word": "le marché", "meaning": "市場" },
+    { "word": "la poste", "meaning": "郵便局" },
+    { "word": "demain", "meaning": "明日" }
+  ],
+  "grammar": {
+    "points": [
+      "aller（行く）は形が不規則なので、表で覚える。",
+      "「〜へ行く」は aller à ＋場所。",
+      "à の後ろに le が来ると au、les が来ると aux になる：au cinéma、aux enfants。",
+      "à la・à l' はそのまま：à la gare、à l'école。",
+      "町の名前には冠詞を付けず、à だけ：Je vais à Paris.",
+      "現在形はこれからのことにも使える：Demain, je vais au marché.（明日、市場へ行きます）"
+    ],
+    "tables": [
+      { "title": "aller の現在形", "head": [ "主語", "aller" ], "cols": [ 0, 1 ], "rows": [
+        [ "je", "vais" ],
+        [ "tu", "vas" ],
+        [ "il / elle", "va" ],
+        [ "nous", "allons" ],
+        [ "vous", "allez" ],
+        [ "ils / elles", "vont" ]
+      ] },
+      { "title": "à ＋定冠詞", "head": [ "組み合わせ", "形", "例" ], "cols": [ 1, 2 ], "rows": [
+        [ "à ＋ le", "au", "au cinéma" ],
+        [ "à ＋ la", "à la", "à la gare" ],
+        [ "à ＋ l'", "à l'", "à l'école" ],
+        [ "à ＋ les", "aux", "aux enfants" ]
+      ] }
+    ],
+    "examples": [
+      { "t": "Demain, je vais au cinéma.", "ja": "明日、私は映画館へ行きます。" },
+      { "t": "Tu vas à la gare ? — Non, je vais au marché.", "ja": "駅へ行くの？ — ううん、市場へ行くよ。" },
+      { "t": "Paul parle aux enfants.", "ja": "ポールは子どもたちに話しかけます。" }
+    ]
+  },
+  "grammarQs": [
+    { "q": "「Je ___ à la gare.」の空欄に入るのは？", "correct": { "t": "vais" }, "wrong": [ { "t": "vas" }, { "t": "va" }, { "t": "vont" } ], "expl": "je の形は vais。" },
+    { "q": "「Nous ___ au cinéma.」の空欄に入るのは？", "correct": { "t": "allons" }, "wrong": [ { "t": "allez" }, { "t": "vont" }, { "t": "vais" } ], "expl": "nous の形は allons。" },
+    { "q": "「Je vais ___ marché.」の空欄に入るのは？", "correct": { "t": "au" }, "wrong": [ { "t": "à le" }, { "t": "à la" }, { "t": "aux" } ], "expl": "marché は男性名詞。à ＋ le は au になる。" },
+    { "q": "「Tu vas ___ poste ?」の空欄に入るのは？", "correct": { "t": "à la" }, "wrong": [ { "t": "au" }, { "t": "à l'" }, { "t": "aux" } ], "expl": "poste は女性名詞なので à la のまま。" },
+    { "q": "「Ils vont ___ école.」の空欄に入るのは？", "correct": { "t": "à l'" }, "wrong": [ { "t": "au" }, { "t": "à la" }, { "t": "aux" } ], "expl": "école は母音で始まるので à l'。" },
+    { "q": "まちがっているのはどれ？", "correct": { "t": "Je vais à le cinéma." }, "wrong": [ { "t": "Je vais au cinéma." }, { "t": "Je vais à la gare." }, { "t": "Je vais à Paris." } ], "expl": "à ＋ le は必ず au にする：au cinéma。" },
+    { "q": "「明日、彼女たちは市場へ行きます。」は？", "correct": { "t": "Demain, elles vont au marché." }, "wrong": [ { "t": "Demain, elles va au marché." }, { "t": "Demain, elles vont à le marché." }, { "t": "Demain, elles allez au marché." } ], "expl": "elles の形は vont。à ＋ le は au。" },
+    { "q": "「Paul parle ___ enfants.」の空欄に入るのは？", "correct": { "t": "aux" }, "wrong": [ { "t": "à les" }, { "t": "au" }, { "t": "à la" } ], "expl": "enfants は複数。à ＋ les は aux になる。" }
+  ],
+  "speakers": [ "Paul", "Marie", "Paul", "Marie", "Paul", "Marie" ],
+  "paragraphs": [ "Marie, tu vas à la gare ?", "Non, je vais à la poste. Tu vas où ?", "Je vais au marché. J'achète des pommes.", "Et demain ?", "Demain, je vais au cinéma. Tu vas au cinéma demain ?", "Oui ! Nous allons au cinéma." ],
+  "ja": [ "マリー、駅へ行くの？", "ううん、郵便局へ行くの。あなたはどこへ行くの？", "市場へ行くよ。りんごを買うんだ。", "じゃあ、明日は？", "明日は映画館へ行くよ。君も明日、映画館へ行く？", "ええ！2人で映画館へ行くのね。" ],
+  "questions": [
+    { "q": "マリーが今行くところは？", "correct": { "t": "郵便局" }, "wrong": [ { "t": "駅" }, { "t": "市場" }, { "t": "映画館" } ], "basis": "Non, je vais à la poste. Tu vas où ?", "expl": "je vais à la poste＝郵便局へ行く。" },
+    { "q": "ポールが市場で買うものは？", "correct": { "t": "りんご" }, "wrong": [ { "t": "パン" }, { "t": "本" }, { "t": "コーヒー" } ], "basis": "Je vais au marché. J'achète des pommes.", "expl": "j'achète des pommes＝りんごを買う。" },
+    { "q": "明日、2人はどこへ行く？", "correct": { "t": "映画館" }, "wrong": [ { "t": "市場" }, { "t": "郵便局" }, { "t": "駅" } ], "basis": "Oui ! Nous allons au cinéma.", "expl": "nous allons au cinéma＝私たちは映画館へ行く。" }
+  ]
+}},
+{"id":"fr_a1_22","src":"app","data":{
+  "lang": "fr", "kind": "lesson", "genre": "レッスン", "title": "フランス語文法レッスンA1", "exam": "", "level": "A1",
+  "topic": "venir（来る）と de ＋冠詞・国名",
+  "words": [
+    { "word": "venir", "meaning": "来る" },
+    { "word": "le Japon", "meaning": "日本" },
+    { "word": "la France", "meaning": "フランス" },
+    { "word": "l'Italie", "meaning": "イタリア (f)" },
+    { "word": "le restaurant", "meaning": "レストラン" },
+    { "word": "le bureau", "meaning": "会社・事務所" }
+  ],
+  "grammar": {
+    "points": [
+      "venir（来る）は形が不規則なので、表で覚える。",
+      "「〜から来る」は venir de ＋場所。de の後ろに le が来ると du、les が来ると des になる：du bureau、du restaurant。",
+      "de la・de l' はそのまま：de la gare、de l'école。",
+      "国名にも冠詞が付く：le Japon、la France、l'Italie。",
+      "「〜に・〜で」は、女性の国名と母音で始まる国名には en、男性の国名には au：en France、en Italie、au Japon。",
+      "「〜から」は、女性の国名と母音で始まる国名には de（d'）、男性の国名には du：de France、d'Italie、du Japon。",
+      "町の名前には冠詞を付けない：de Paris、à Paris。"
+    ],
+    "tables": [
+      { "title": "venir の現在形", "head": [ "主語", "venir" ], "cols": [ 0, 1 ], "rows": [
+        [ "je", "viens" ],
+        [ "tu", "viens" ],
+        [ "il / elle", "vient" ],
+        [ "nous", "venons" ],
+        [ "vous", "venez" ],
+        [ "ils / elles", "viennent" ]
+      ] },
+      { "title": "国名と前置詞", "head": [ "国名", "〜に・〜で", "〜から" ], "cols": [ 0, 1, 2 ], "rows": [
+        [ "le Japon", "au Japon", "du Japon" ],
+        [ "la France", "en France", "de France" ],
+        [ "l'Italie", "en Italie", "d'Italie" ]
+      ] }
+    ],
+    "examples": [
+      { "t": "Je viens du Japon.", "ja": "私は日本から来ました（日本の出身です）。" },
+      { "t": "Marie vient de France.", "ja": "マリーはフランスの出身です。" },
+      { "t": "Elle vient du bureau.", "ja": "彼女は会社から来ます。" }
+    ]
+  },
+  "grammarQs": [
+    { "q": "「Nous ___ du Japon.」の空欄に入るのは？", "correct": { "t": "venons" }, "wrong": [ { "t": "venez" }, { "t": "viennent" }, { "t": "viens" } ], "expl": "nous の形は venons。" },
+    { "q": "「Ils ___ de France.」の空欄に入るのは？", "correct": { "t": "viennent" }, "wrong": [ { "t": "vient" }, { "t": "venons" }, { "t": "venez" } ], "expl": "ils の形は viennent。" },
+    { "q": "「Je viens ___ Japon.」の空欄に入るのは？", "correct": { "t": "du" }, "wrong": [ { "t": "de" }, { "t": "de le" }, { "t": "au" } ], "expl": "Japon は男性の国名なので du。" },
+    { "q": "「J'habite ___ France.」の空欄に入るのは？", "correct": { "t": "en" }, "wrong": [ { "t": "au" }, { "t": "à" }, { "t": "du" } ], "expl": "France は女性の国名なので en。" },
+    { "q": "「Il vient ___ bureau.」の空欄に入るのは？", "correct": { "t": "du" }, "wrong": [ { "t": "de le" }, { "t": "de la" }, { "t": "au" } ], "expl": "bureau は男性名詞。de ＋ le は du になる。" },
+    { "q": "「彼女はイタリアに住んでいます。」は？", "correct": { "t": "Elle habite en Italie." }, "wrong": [ { "t": "Elle habite au Italie." }, { "t": "Elle habite à l'Italie." }, { "t": "Elle habite d'Italie." } ], "expl": "Italie は母音で始まる女性の国名なので en。" },
+    { "q": "まちがっているのはどれ？", "correct": { "t": "Je viens de le restaurant." }, "wrong": [ { "t": "Je viens du restaurant." }, { "t": "Je viens de la gare." }, { "t": "Je viens de Paris." } ], "expl": "de ＋ le は必ず du にする：du restaurant。" },
+    { "q": "「ケンは日本の出身です。」は？", "correct": { "t": "Ken vient du Japon." }, "wrong": [ { "t": "Ken vient de Japon." }, { "t": "Ken vient au Japon." }, { "t": "Ken vient en Japon." } ], "expl": "「〜から（出身）」は venir de。Japon は男性の国名なので du Japon。" }
+  ],
+  "speakers": [ "Sofia", "Ken", "Sofia", "Ken", "Sofia", "Ken" ],
+  "paragraphs": [ "Bonjour ! Tu viens du Japon ?", "Oui, je viens du Japon. Tu viens de France ?", "Non, je viens d'Italie. Mais j'habite en France.", "Tu viens du bureau ?", "Non, je viens du restaurant. Je travaille au restaurant.", "Je viens de la gare. J'ai faim !" ],
+  "ja": [ "こんにちは！日本から来たの？", "うん、日本から来たよ。君はフランス出身？", "ううん、イタリア出身よ。でも、フランスに住んでるの。", "会社から来たの？", "ううん、レストランから来たの。レストランで働いてるのよ。", "ぼくは駅から来たんだ。おなかがすいたよ！" ],
+  "questions": [
+    { "q": "ソフィアの出身は？", "correct": { "t": "イタリア" }, "wrong": [ { "t": "フランス" }, { "t": "日本" }, { "t": "わからない" } ], "basis": "Non, je viens d'Italie. Mais j'habite en France.", "expl": "je viens d'Italie＝イタリアの出身だ。住んでいるのはフランス。" },
+    { "q": "ソフィアはどこから来た？", "correct": { "t": "レストラン" }, "wrong": [ { "t": "会社" }, { "t": "駅" }, { "t": "郵便局" } ], "basis": "Non, je viens du restaurant. Je travaille au restaurant.", "expl": "je viens du restaurant＝レストランから来た。" },
+    { "q": "ケンはどこから来た？", "correct": { "t": "駅" }, "wrong": [ { "t": "レストラン" }, { "t": "会社" }, { "t": "学校" } ], "basis": "Je viens de la gare. J'ai faim !", "expl": "je viens de la gare＝駅から来た。" }
+  ]
+}},
+{"id":"fr_a1_23","src":"app","data":{
+  "lang": "fr", "kind": "lesson", "genre": "レッスン", "title": "フランス語文法レッスンA1", "exam": "", "level": "A1",
+  "topic": "部分冠詞（du / de la / de l'）",
+  "words": [
+    { "word": "l'eau", "meaning": "水 (f)" },
+    { "word": "le fromage", "meaning": "チーズ" },
+    { "word": "la salade", "meaning": "サラダ" },
+    { "word": "le riz", "meaning": "米・ご飯" },
+    { "word": "le sucre", "meaning": "砂糖" },
+    { "word": "la confiture", "meaning": "ジャム" }
+  ],
+  "grammar": {
+    "points": [
+      "数えない物の「いくらかの〜」は部分冠詞で言う：du（男性）、de la（女性）、de l'（母音の前）。",
+      "例：du pain、de la confiture、de l'eau。",
+      "否定の文では de（母音の前は d'）になる：Je ne mange pas de riz. Il n'y a pas d'eau.",
+      "「〜が好き」は種類全体のことなので定冠詞：J'aime le fromage. 食べる量のことは部分冠詞：Je mange du fromage.",
+      "数える物は今までどおり un / une / des：une pomme、des pommes。"
+    ],
+    "tables": [
+      { "title": "部分冠詞", "head": [ "名詞", "部分冠詞", "例" ], "cols": [ 1, 2 ], "rows": [
+        [ "男性名詞", "du", "du riz" ],
+        [ "女性名詞", "de la", "de la salade" ],
+        [ "母音の前", "de l'", "de l'eau" ],
+        [ "否定の文", "de (d')", "pas de riz" ]
+      ] }
+    ],
+    "examples": [
+      { "t": "Le matin, je mange du pain et de la confiture.", "ja": "朝、私はパンとジャムを食べます。" },
+      { "t": "Je ne mange pas de riz.", "ja": "私はご飯を食べません。" },
+      { "t": "Il y a de l'eau ?", "ja": "水はありますか？" }
+    ]
+  },
+  "grammarQs": [
+    { "q": "「Je mange ___ fromage.」の空欄に入るのは？", "correct": { "t": "du" }, "wrong": [ { "t": "de la" }, { "t": "de l'" }, { "t": "des" } ], "expl": "fromage は男性名詞なので du。" },
+    { "q": "「Il y a ___ salade.」の空欄に入るのは？", "correct": { "t": "de la" }, "wrong": [ { "t": "du" }, { "t": "de l'" }, { "t": "des" } ], "expl": "salade は女性名詞なので de la。" },
+    { "q": "「Il y a ___ eau ?」の空欄に入るのは？", "correct": { "t": "de l'" }, "wrong": [ { "t": "du" }, { "t": "de la" }, { "t": "des" } ], "expl": "eau は母音で始まるので de l'。" },
+    { "q": "「Je ne mange pas ___ riz.」の空欄に入るのは？", "correct": { "t": "de" }, "wrong": [ { "t": "du" }, { "t": "de la" }, { "t": "un" } ], "expl": "否定の文では du が de になる。" },
+    { "q": "「私はチーズが好きです。」は？", "correct": { "t": "J'aime le fromage." }, "wrong": [ { "t": "J'aime du fromage." }, { "t": "J'aime de la fromage." }, { "t": "J'aime fromage." } ], "expl": "「〜が好き」は種類全体なので定冠詞 le。" },
+    { "q": "まちがっているのはどれ？", "correct": { "t": "Je mange de la riz." }, "wrong": [ { "t": "Je mange du riz." }, { "t": "Je mange de la salade." }, { "t": "Je ne mange pas de sucre." } ], "expl": "riz は男性名詞なので du riz。" },
+    { "q": "「朝、私はパンとジャムを食べます。」は？", "correct": { "t": "Le matin, je mange du pain et de la confiture." }, "wrong": [ { "t": "Le matin, je mange du pain et du confiture." }, { "t": "Le matin, je mange de la pain et de la confiture." }, { "t": "Le matin, je mange du pain et confiture." } ], "expl": "pain は男性名詞で du、confiture は女性名詞で de la。" },
+    { "q": "「Il n'y a pas ___ eau.」の空欄に入るのは？", "correct": { "t": "d'" }, "wrong": [ { "t": "de l'" }, { "t": "de la" }, { "t": "du" } ], "expl": "否定の文では de。eau は母音で始まるので d'。" }
+  ],
+  "speakers": [ "Ken", "Marie", "Ken", "Marie", "Ken", "Marie" ],
+  "paragraphs": [ "Marie, le matin, tu manges du riz ?", "Non, je ne mange pas de riz. Je mange du pain et de la confiture.", "Tu manges du fromage ?", "Oui, j'aime beaucoup le fromage. Et le soir, je mange de la salade.", "Le matin, je mange du riz et du poisson. Je suis japonais !", "Du poisson le matin ? C'est intéressant !" ],
+  "ja": [ "マリー、朝はご飯を食べる？", "ううん、ご飯は食べないわ。パンとジャムを食べるの。", "チーズは食べる？", "ええ、チーズが大好き。それと、夜はサラダを食べるの。", "ぼくは朝、ご飯と魚を食べるよ。日本人だからね！", "朝に魚？おもしろいわね！" ],
+  "questions": [
+    { "q": "マリーは朝ご飯（お米）を食べる？", "correct": { "t": "食べない" }, "wrong": [ { "t": "毎朝食べる" }, { "t": "夜だけ食べる" }, { "t": "わからない" } ], "basis": "Non, je ne mange pas de riz. Je mange du pain et de la confiture.", "expl": "je ne mange pas de riz＝ご飯は食べない。" },
+    { "q": "マリーが夜に食べるものは？", "correct": { "t": "サラダ" }, "wrong": [ { "t": "ご飯" }, { "t": "魚" }, { "t": "ジャム" } ], "basis": "Oui, j'aime beaucoup le fromage. Et le soir, je mange de la salade.", "expl": "le soir, je mange de la salade＝夜はサラダを食べる。" },
+    { "q": "ケンが朝食べるものは？", "correct": { "t": "ご飯と魚" }, "wrong": [ { "t": "パンとジャム" }, { "t": "チーズとサラダ" }, { "t": "ご飯とチーズ" } ], "basis": "Le matin, je mange du riz et du poisson. Je suis japonais !", "expl": "du riz et du poisson＝ご飯と魚。" }
+  ]
+}},
+{"id":"fr_a1_24","src":"app","data":{
+  "lang": "fr", "kind": "lesson", "genre": "レッスン", "title": "フランス語文法レッスンA1", "exam": "", "level": "A1",
+  "topic": "量の表現（beaucoup de / un kilo de など）",
+  "words": [
+    { "word": "un peu", "meaning": "少し" },
+    { "word": "une bouteille", "meaning": "びん・ボトル" },
+    { "word": "un kilo", "meaning": "キロ（グラム）" },
+    { "word": "un verre", "meaning": "グラス・コップ" },
+    { "word": "trop", "meaning": "〜すぎる・多すぎる" },
+    { "word": "l'euro", "meaning": "ユーロ (m)" }
+  ],
+  "grammar": {
+    "points": [
+      "量の言葉＋de＋名詞。de の後ろには冠詞を付けない：une bouteille d'eau、un kilo de pommes。",
+      "beaucoup de（たくさんの）、un peu de（少しの）、trop de（多すぎる）：beaucoup de sucre。",
+      "母音の前では d'：un verre d'eau、beaucoup d'enfants。",
+      "数えられる名詞は複数形にする：un kilo de pommes、beaucoup de livres。",
+      "値段をたずねる：C'est combien ?（いくらですか？・セット表現）— Cinq euros.",
+      "trop は形容詞の前にも置ける：C'est trop cher.（高すぎる）"
+    ],
+    "tables": [
+      { "title": "量の言い方", "head": [ "量", "例", "意味" ], "cols": [ 0, 1 ], "rows": [
+        [ "beaucoup de", "beaucoup de sucre", "たくさんの砂糖" ],
+        [ "un peu de", "un peu de lait", "少しの牛乳" ],
+        [ "trop de", "trop de sucre", "多すぎる砂糖" ],
+        [ "une bouteille de", "une bouteille d'eau", "水1本" ],
+        [ "un kilo de", "un kilo de pommes", "りんご1キロ" ],
+        [ "un verre de", "un verre de lait", "牛乳1杯" ]
+      ] }
+    ],
+    "examples": [
+      { "t": "Une bouteille d'eau et un kilo de pommes, s'il vous plaît.", "ja": "水を1本と、りんごを1キロお願いします。" },
+      { "t": "C'est combien ? — Cinq euros.", "ja": "いくらですか？ — 5ユーロです。" },
+      { "t": "Il y a trop de sucre !", "ja": "砂糖が多すぎます！" }
+    ]
+  },
+  "grammarQs": [
+    { "q": "「un kilo ___ pommes」の空欄に入るのは？", "correct": { "t": "de" }, "wrong": [ { "t": "des" }, { "t": "du" }, { "t": "les" } ], "expl": "量の言葉の後ろは de だけ。冠詞は付けない。" },
+    { "q": "「une bouteille ___ eau」の空欄に入るのは？", "correct": { "t": "d'" }, "wrong": [ { "t": "de l'" }, { "t": "de la" }, { "t": "du" } ], "expl": "eau は母音で始まるので d'。" },
+    { "q": "「beaucoup ___ sucre」の空欄に入るのは？", "correct": { "t": "de" }, "wrong": [ { "t": "du" }, { "t": "le" }, { "t": "des" } ], "expl": "beaucoup の後ろは de ＋冠詞なしの名詞。" },
+    { "q": "「牛乳を1杯ください。」は？", "correct": { "t": "Un verre de lait, s'il vous plaît." }, "wrong": [ { "t": "Un verre du lait, s'il vous plaît." }, { "t": "Un verre de le lait, s'il vous plaît." }, { "t": "Un verre lait, s'il vous plaît." } ], "expl": "un verre de ＋冠詞なしの名詞。" },
+    { "q": "まちがっているのはどれ？", "correct": { "t": "un peu du sucre" }, "wrong": [ { "t": "un peu de sucre" }, { "t": "trop de sucre" }, { "t": "beaucoup de pommes" } ], "expl": "un peu の後ろは de：un peu de sucre。" },
+    { "q": "「りんご2キロ」は？", "correct": { "t": "deux kilos de pommes" }, "wrong": [ { "t": "deux kilo de pommes" }, { "t": "deux kilos des pommes" }, { "t": "deux kilos de pomme" } ], "expl": "kilo も pomme も複数形にする。de の後ろに冠詞は付けない。" },
+    { "q": "「いくらですか？」は？", "correct": { "t": "C'est combien ?" }, "wrong": [ { "t": "Combien de ?" }, { "t": "Il y a combien ?" }, { "t": "Quelle heure est-il ?" } ], "expl": "値段は C'est combien ? でたずねる。Il y a combien ? は数をたずねる言い方。" },
+    { "q": "「C'est trop cher.」の意味は？", "correct": { "t": "高すぎる。" }, "wrong": [ { "t": "少し高い。" }, { "t": "とても安い。" }, { "t": "高くない。" } ], "expl": "trop＝〜すぎる、cher＝（値段が）高い。" }
+  ],
+  "speakers": [ "Marie", "Paul", "Marie", "Paul", "Marie", "Paul" ],
+  "paragraphs": [ "Bonjour, monsieur ! Un kilo de pommes, s'il vous plaît.", "Voilà un kilo de pommes. Et une bouteille d'eau ?", "Oui, une bouteille d'eau et un peu de fromage, s'il vous plaît.", "Voilà le fromage.", "Merci. C'est combien ?", "Huit euros." ],
+  "ja": [ "こんにちは！りんごを1キロお願いします。", "はい、りんご1キロです。水も1本いかがですか？", "ええ、水を1本と、チーズを少しお願いします。", "はい、チーズです。", "ありがとう。いくらですか？", "8ユーロです。" ],
+  "questions": [
+    { "q": "マリーが買うりんごの量は？", "correct": { "t": "1キロ" }, "wrong": [ { "t": "2キロ" }, { "t": "1個" }, { "t": "少し" } ], "basis": "Bonjour, monsieur ! Un kilo de pommes, s'il vous plaît.", "expl": "un kilo de pommes＝りんご1キロ。" },
+    { "q": "マリーはチーズをどのくらい買う？", "correct": { "t": "少し" }, "wrong": [ { "t": "たくさん" }, { "t": "1キロ" }, { "t": "買わない" } ], "basis": "Oui, une bouteille d'eau et un peu de fromage, s'il vous plaît.", "expl": "un peu de fromage＝少しのチーズ。" },
+    { "q": "全部でいくら？", "correct": { "t": "8ユーロ" }, "wrong": [ { "t": "5ユーロ" }, { "t": "9ユーロ" }, { "t": "10ユーロ" } ], "basis": "Huit euros.", "expl": "huit euros＝8ユーロ。" }
+  ]
+}},
+{"id":"fr_a1_25","src":"app","data":{
+  "lang": "fr", "kind": "lesson", "genre": "レッスン", "title": "フランス語文法レッスンA1", "exam": "", "level": "A1",
+  "topic": "読解の回（第21〜24回のまとめ）",
+  "review": true,
+  "words": [
+    { "word": "aller", "meaning": "行く", "review": true },
+    { "word": "le marché", "meaning": "市場", "review": true },
+    { "word": "venir", "meaning": "来る", "review": true },
+    { "word": "le fromage", "meaning": "チーズ", "review": true },
+    { "word": "une bouteille", "meaning": "びん・ボトル", "review": true },
+    { "word": "l'euro", "meaning": "ユーロ (m)", "review": true }
+  ],
+  "grammar": {
+    "title": "復習",
+    "points": [
+      "新しい項目はなし。第21〜24回の復習。",
+      "aller à ＋場所：à ＋ le → au、à ＋ les → aux（à la・à l' はそのまま）。",
+      "venir de ＋場所：de ＋ le → du、de ＋ les → des（de la・de l' はそのまま）。",
+      "国名：en France・en Italie、au Japon。de France・d'Italie、du Japon。",
+      "部分冠詞：du / de la / de l'。否定の文では de。",
+      "量の言葉＋de＋冠詞なしの名詞：un kilo de pommes、un peu de fromage。"
+    ],
+    "examples": [
+      { "t": "Je vais au marché. J'achète du fromage.", "ja": "市場へ行きます。チーズを買います。" },
+      { "t": "Paul vient du Japon.", "ja": "ポールは日本から来ました。" }
+    ]
+  },
+  "grammarQs": [
+    { "q": "「Tu ___ au marché ?」の空欄に入るのは？", "correct": { "t": "vas" }, "wrong": [ { "t": "vais" }, { "t": "va" }, { "t": "vont" } ], "expl": "tu の形は vas。" },
+    { "q": "「Je vais ___ gare.」の空欄に入るのは？", "correct": { "t": "à la" }, "wrong": [ { "t": "au" }, { "t": "à l'" }, { "t": "aux" } ], "expl": "gare は女性名詞なので à la。" },
+    { "q": "「Elle vient ___ restaurant.」の空欄に入るのは？", "correct": { "t": "du" }, "wrong": [ { "t": "de le" }, { "t": "au" }, { "t": "de la" } ], "expl": "restaurant は男性名詞。de ＋ le は du。" },
+    { "q": "「J'achète ___ confiture.」の空欄に入るのは？", "correct": { "t": "de la" }, "wrong": [ { "t": "du" }, { "t": "de l'" }, { "t": "des" } ], "expl": "confiture は女性名詞で数えない物なので de la。" },
+    { "q": "まちがっているのはどれ？", "correct": { "t": "un kilo des pommes" }, "wrong": [ { "t": "un kilo de pommes" }, { "t": "une bouteille d'eau" }, { "t": "beaucoup de fromage" } ], "expl": "量の言葉の後ろは de だけ：un kilo de pommes。" },
+    { "q": "「私は日本に住んでいます。」は？", "correct": { "t": "J'habite au Japon." }, "wrong": [ { "t": "J'habite en Japon." }, { "t": "J'habite à le Japon." }, { "t": "J'habite du Japon." } ], "expl": "Japon は男性の国名なので au Japon。" }
+  ],
+  "speakers": [ "Ken", "Marie", "Ken", "Marie", "Ken", "Marie" ],
+  "paragraphs": [ "Demain, je vais au marché. Tu viens ?", "Oui ! Le matin, je vais à la poste. Je viens au marché à dix heures.", "Au marché, j'achète du fromage et un kilo de pommes.", "J'achète une bouteille d'eau et un peu de salade.", "Le fromage est cher ?", "Non, le fromage du marché n'est pas trop cher." ],
+  "ja": [ "明日、市場へ行くんだ。来る？", "ええ！朝は郵便局へ行くの。市場には10時に行くわ。", "市場で、ぼくはチーズとりんごを1キロ買うよ。", "私は水を1本と、サラダを少し買うわ。", "チーズは高いの？", "ううん、市場のチーズは高すぎないわ。" ],
+  "questions": [
+    { "q": "マリーは何時に市場へ来る？", "correct": { "t": "10時" }, "wrong": [ { "t": "朝いちばん" }, { "t": "9時" }, { "t": "行かない" } ], "basis": "Oui ! Le matin, je vais à la poste. Je viens au marché à dix heures.", "expl": "à dix heures＝10時に。その前に郵便局へ行く。" },
+    { "q": "ケンが市場で買うものは？", "correct": { "t": "チーズとりんご1キロ" }, "wrong": [ { "t": "水1本とサラダ" }, { "t": "チーズだけ" }, { "t": "りんご2キロ" } ], "basis": "Au marché, j'achète du fromage et un kilo de pommes.", "expl": "du fromage et un kilo de pommes＝チーズとりんご1キロ。" },
+    { "q": "市場のチーズは？", "correct": { "t": "高すぎない" }, "wrong": [ { "t": "高すぎる" }, { "t": "売っていない" }, { "t": "おいしくない" } ], "basis": "Non, le fromage du marché n'est pas trop cher.", "expl": "n'est pas trop cher＝高すぎない。" }
+  ]
+}},
+{"id":"fr_a1_26","src":"app","data":{
+  "lang": "fr", "kind": "lesson", "genre": "レッスン", "title": "フランス語文法レッスンA1", "exam": "", "level": "A1",
+  "topic": "faire（する・作る）",
+  "words": [
+    { "word": "faire", "meaning": "する・作る" },
+    { "word": "le sport", "meaning": "スポーツ" },
+    { "word": "les courses", "meaning": "買い物 (f)" },
+    { "word": "le week-end", "meaning": "週末" },
+    { "word": "une promenade", "meaning": "散歩" },
+    { "word": "beau", "meaning": "すてきな・（天気が）いい" }
+  ],
+  "grammar": {
+    "points": [
+      "faire（する・作る）は形が不規則なので、表で覚える。",
+      "nous faisons の ai は「ウ」と読む（フゾン）。vous の形は faites（-ez ではない）。",
+      "faire du sport（スポーツをする）、faire les courses（買い物をする）、faire une promenade（散歩をする）。",
+      "天気は il fait ＋形容詞：Il fait beau.（いい天気だ）",
+      "否定の文では du が de になる：Je ne fais pas de sport.",
+      "「何をするの？」は Qu'est-ce que tu fais ?（セット表現）。",
+      "le week-end＝週末に（前に「〜に」の語は付けない）。"
+    ],
+    "tables": [
+      { "title": "faire の現在形", "head": [ "主語", "faire" ], "cols": [ 0, 1 ], "rows": [
+        [ "je", "fais" ],
+        [ "tu", "fais" ],
+        [ "il / elle", "fait" ],
+        [ "nous", "faisons" ],
+        [ "vous", "faites" ],
+        [ "ils / elles", "font" ]
+      ] }
+    ],
+    "examples": [
+      { "t": "Le week-end, je fais du sport.", "ja": "週末、私はスポーツをします。" },
+      { "t": "Il fait beau ! Nous faisons une promenade ?", "ja": "いい天気！散歩しようか？" },
+      { "t": "Qu'est-ce que tu fais ? — Je fais les courses.", "ja": "何をしているの？ — 買い物をしているよ。" }
+    ]
+  },
+  "grammarQs": [
+    { "q": "「Nous ___ une promenade.」の空欄に入るのは？", "correct": { "t": "faisons" }, "wrong": [ { "t": "faites" }, { "t": "font" }, { "t": "fais" } ], "expl": "nous の形は faisons。" },
+    { "q": "「Vous ___ du sport ?」の空欄に入るのは？", "correct": { "t": "faites" }, "wrong": [ { "t": "faisez" }, { "t": "faisons" }, { "t": "font" } ], "expl": "vous の形は faites。faisez という形はない。" },
+    { "q": "「Ils ___ les courses.」の空欄に入るのは？", "correct": { "t": "font" }, "wrong": [ { "t": "fait" }, { "t": "faisent" }, { "t": "faites" } ], "expl": "ils の形は font。" },
+    { "q": "「いい天気です。」は？", "correct": { "t": "Il fait beau." }, "wrong": [ { "t": "Il est beau." }, { "t": "C'est fait beau." }, { "t": "Il fais beau." } ], "expl": "天気は il fait ＋形容詞。Il est beau. は「彼はすてきだ」。" },
+    { "q": "「私はスポーツをしません。」は？", "correct": { "t": "Je ne fais pas de sport." }, "wrong": [ { "t": "Je ne fais pas du sport." }, { "t": "Je ne fais du sport pas." }, { "t": "Je fais ne pas de sport." } ], "expl": "否定の文では du が de になる。" },
+    { "q": "まちがっているのはどれ？", "correct": { "t": "Vous faisez les courses ?" }, "wrong": [ { "t": "Vous faites les courses ?" }, { "t": "Tu fais du sport ?" }, { "t": "Il fait beau." } ], "expl": "vous の形は faites。" },
+    { "q": "「Qu'est-ce que tu fais le week-end ?」の答えとして合うのは？", "correct": { "t": "Je fais une promenade." }, "wrong": [ { "t": "Il est huit heures." }, { "t": "Je viens du Japon." }, { "t": "C'est un livre." } ], "expl": "「週末は何をするの？」なので、することを答える。" },
+    { "q": "「faire ___ sport」の空欄に入るのは？", "correct": { "t": "du" }, "wrong": [ { "t": "de la" }, { "t": "de l'" }, { "t": "des" } ], "expl": "sport は男性名詞なので du。" }
+  ],
+  "speakers": [ "Paul", "Marie", "Paul", "Marie", "Paul", "Marie" ],
+  "paragraphs": [ "Marie, qu'est-ce que tu fais le week-end ?", "Le week-end, je fais du sport. Et je fais les courses.", "Il fait beau aujourd'hui ! Nous faisons une promenade ?", "Oui ! Mais je fais les courses à trois heures.", "Nous faisons une promenade à une heure, et tu fais les courses à trois heures.", "Oui, merci !" ],
+  "ja": [ "マリー、週末は何をしてるの？", "週末はスポーツをするの。それと、買い物もするわ。", "今日はいい天気だね！散歩しようか？", "ええ！でも、3時に買い物をするの。", "1時に散歩して、君は3時に買い物をするんだね。", "ええ、ありがとう！" ],
+  "questions": [
+    { "q": "マリーは週末に何をする？", "correct": { "t": "スポーツと買い物" }, "wrong": [ { "t": "散歩だけ" }, { "t": "スポーツだけ" }, { "t": "仕事" } ], "basis": "Le week-end, je fais du sport. Et je fais les courses.", "expl": "je fais du sport＝スポーツをする。je fais les courses＝買い物をする。" },
+    { "q": "今日の天気は？", "correct": { "t": "いい天気" }, "wrong": [ { "t": "悪い天気" }, { "t": "わからない" }, { "t": "雨" } ], "basis": "Il fait beau aujourd'hui ! Nous faisons une promenade ?", "expl": "il fait beau＝いい天気だ。" },
+    { "q": "マリーは何時に買い物をする？", "correct": { "t": "3時" }, "wrong": [ { "t": "1時" }, { "t": "2時" }, { "t": "5時" } ], "basis": "Oui ! Mais je fais les courses à trois heures.", "expl": "à trois heures＝3時に。1時は散歩の時刻。" }
+  ]
+}},
+{"id":"fr_a1_27","src":"app","data":{
+  "lang": "fr", "kind": "lesson", "genre": "レッスン", "title": "フランス語文法レッスンA1", "exam": "", "level": "A1",
+  "topic": "-ir動詞（finir型）",
+  "words": [
+    { "word": "finir", "meaning": "終える・終わる" },
+    { "word": "choisir", "meaning": "選ぶ" },
+    { "word": "le travail", "meaning": "仕事" },
+    { "word": "un gâteau", "meaning": "ケーキ・お菓子" },
+    { "word": "un cadeau", "meaning": "プレゼント" },
+    { "word": "ensemble", "meaning": "いっしょに" }
+  ],
+  "grammar": {
+    "points": [
+      "finir 型の -ir動詞は -ir を取って -is・-is・-it・-issons・-issez・-issent を付ける。",
+      "je・tu・il の形の最後の s・t は読まない：je finis（フィニ）、il finit（フィニ）。",
+      "複数の形では -iss- が入る：nous finissons、ils finissent。",
+      "choisir も同じ形：je choisis、nous choisissons。",
+      "-eau で終わる名詞は複数で s ではなく x を付ける（読まない）：des gâteaux、des cadeaux。",
+      "ensemble＝いっしょに：Nous choisissons un cadeau ensemble."
+    ],
+    "tables": [
+      { "title": "-ir動詞（finir型）の現在形", "head": [ "主語", "finir", "choisir" ], "cols": [ 0, 1, 2 ], "rows": [
+        [ "je", "finis", "choisis" ],
+        [ "tu", "finis", "choisis" ],
+        [ "il / elle", "finit", "choisit" ],
+        [ "nous", "finissons", "choisissons" ],
+        [ "vous", "finissez", "choisissez" ],
+        [ "ils / elles", "finissent", "choisissent" ]
+      ] }
+    ],
+    "examples": [
+      { "t": "Je finis le travail à six heures.", "ja": "私は6時に仕事を終えます。" },
+      { "t": "Nous choisissons un cadeau ensemble.", "ja": "私たちはいっしょにプレゼントを選びます。" },
+      { "t": "Ils choisissent deux gâteaux.", "ja": "彼らはケーキを2つ選びます。" }
+    ]
+  },
+  "grammarQs": [
+    { "q": "「Je ___ le travail à six heures.」の空欄に入るのは？", "correct": { "t": "finis" }, "wrong": [ { "t": "finit" }, { "t": "finissons" }, { "t": "finir" } ], "expl": "je の形は finis。" },
+    { "q": "「Nous ___ un cadeau.」の空欄に入るのは？", "correct": { "t": "choisissons" }, "wrong": [ { "t": "choisons" }, { "t": "choisissez" }, { "t": "choisis" } ], "expl": "nous の形は -issons。" },
+    { "q": "「Ils ___ le travail.」の空欄に入るのは？", "correct": { "t": "finissent" }, "wrong": [ { "t": "finent" }, { "t": "finissons" }, { "t": "finit" } ], "expl": "ils の形は -issent。" },
+    { "q": "「Vous ___ un gâteau ?」の空欄に入るのは？", "correct": { "t": "choisissez" }, "wrong": [ { "t": "choisez" }, { "t": "choisissons" }, { "t": "choisis" } ], "expl": "vous の形は -issez。" },
+    { "q": "「ケーキ3つ」は？", "correct": { "t": "trois gâteaux" }, "wrong": [ { "t": "trois gâteaus" }, { "t": "trois gâteau" }, { "t": "trois des gâteaux" } ], "expl": "gâteau の複数形は x を付けて gâteaux。数字の後ろに冠詞は付けない。" },
+    { "q": "まちがっているのはどれ？", "correct": { "t": "Elle finis le travail." }, "wrong": [ { "t": "Elle finit le travail." }, { "t": "Tu finis le travail." }, { "t": "Nous finissons le travail." } ], "expl": "elle の形は finit（最後は t）。" },
+    { "q": "「私たちはいっしょにプレゼントを選びます。」は？", "correct": { "t": "Nous choisissons un cadeau ensemble." }, "wrong": [ { "t": "Nous choisissez un cadeau ensemble." }, { "t": "Nous choisons un cadeau ensemble." }, { "t": "Nous choisissons un cadeaux ensemble." } ], "expl": "nous の形は choisissons。プレゼント1つなので un cadeau。" },
+    { "q": "je finis の読み方は？", "correct": { "t": "ジュ フィニ" }, "wrong": [ { "t": "ジュ フィニス" }, { "t": "ジュ フィニル" }, { "t": "ジュ フィニッス" } ], "expl": "最後の s は読まない。" }
+  ],
+  "speakers": [ "Ken", "Marie", "Ken", "Marie", "Ken", "Marie" ],
+  "paragraphs": [ "Marie, tu finis le travail à cinq heures ?", "Non, je finis à six heures. Pourquoi ?", "Parce que demain, c'est la fête de Paul.", "Ah ! Nous choisissons un cadeau ensemble ?", "Oui ! Et nous choisissons un gâteau.", "Paul aime beaucoup les gâteaux !" ],
+  "ja": [ "マリー、5時に仕事が終わる？", "ううん、6時に終わるわ。どうして？", "明日はポールのお祝いだから。（la fête＝お祝い・パーティー。未習語）", "あら！いっしょにプレゼントを選ぶ？", "うん！それと、ケーキも選ぼう。", "ポールはケーキが大好きよ！" ],
+  "questions": [
+    { "q": "マリーは何時に仕事を終える？", "correct": { "t": "6時" }, "wrong": [ { "t": "5時" }, { "t": "7時" }, { "t": "わからない" } ], "basis": "Non, je finis à six heures. Pourquoi ?", "expl": "je finis à six heures＝6時に終わる。" },
+    { "q": "明日は何の日？", "correct": { "t": "ポールのお祝い" }, "wrong": [ { "t": "マリーのお祝い" }, { "t": "ケンのお祝い" }, { "t": "仕事の日" } ], "basis": "Parce que demain, c'est la fête de Paul.", "expl": "la fête de Paul＝ポールのお祝い。" },
+    { "q": "ポールの好きなものは？", "correct": { "t": "ケーキ" }, "wrong": [ { "t": "プレゼント" }, { "t": "チーズ" }, { "t": "仕事" } ], "basis": "Paul aime beaucoup les gâteaux !", "expl": "les gâteaux＝ケーキ（種類全体）。" }
+  ]
+}},
+{"id":"fr_a1_28","src":"app","data":{
+  "lang": "fr", "kind": "lesson", "genre": "レッスン", "title": "フランス語文法レッスンA1", "exam": "", "level": "A1",
+  "topic": "vouloir（〜したい）・pouvoir（〜できる）",
+  "words": [
+    { "word": "vouloir", "meaning": "〜したい・〜がほしい" },
+    { "word": "pouvoir", "meaning": "〜できる・〜してもよい" },
+    { "word": "visiter", "meaning": "（場所を）訪れる・見学する" },
+    { "word": "la photo", "meaning": "写真" },
+    { "word": "le musée", "meaning": "美術館・博物館" },
+    { "word": "entrer", "meaning": "入る" }
+  ],
+  "grammar": {
+    "points": [
+      "vouloir と pouvoir は形が不規則なので、表で覚える。",
+      "後ろに動詞の原形（不定詞）を続ける：Je veux visiter le musée.（美術館を見学したい）",
+      "vouloir ＋名詞＝〜がほしい：Je veux un gâteau.",
+      "pouvoir ＋原形＝〜できる・〜してもいい：Est-ce que je peux entrer ?（入ってもいいですか？）",
+      "否定は活用した動詞を ne と pas ではさむ：Je ne peux pas entrer.",
+      "ていねいに頼むときは Je voudrais ＋名詞・原形（〜がほしいのですが・セット表現）：Je voudrais un café, s'il vous plaît.",
+      "Entrez !＝お入りください（命令形は第36回で学ぶ。ここではセット表現）。"
+    ],
+    "tables": [
+      { "title": "vouloir・pouvoir の現在形", "head": [ "主語", "vouloir", "pouvoir" ], "cols": [ 0, 1, 2 ], "rows": [
+        [ "je", "veux", "peux" ],
+        [ "tu", "veux", "peux" ],
+        [ "il / elle", "veut", "peut" ],
+        [ "nous", "voulons", "pouvons" ],
+        [ "vous", "voulez", "pouvez" ],
+        [ "ils / elles", "veulent", "peuvent" ]
+      ] }
+    ],
+    "examples": [
+      { "t": "Je veux visiter le musée.", "ja": "私は美術館を見学したいです。" },
+      { "t": "Est-ce que je peux entrer ? — Oui, entrez !", "ja": "入ってもいいですか？ — はい、どうぞ！" },
+      { "t": "Je voudrais un café, s'il vous plaît.", "ja": "コーヒーをお願いします。" }
+    ]
+  },
+  "grammarQs": [
+    { "q": "「Je ___ visiter le musée.」（〜したい）の空欄に入るのは？", "correct": { "t": "veux" }, "wrong": [ { "t": "veut" }, { "t": "voulons" }, { "t": "veulent" } ], "expl": "je の形は veux。" },
+    { "q": "「Nous ___ entrer ?」（〜してもいい）の空欄に入るのは？", "correct": { "t": "pouvons" }, "wrong": [ { "t": "pouvez" }, { "t": "peuvent" }, { "t": "peux" } ], "expl": "nous の形は pouvons。" },
+    { "q": "「Ils ___ regarder les photos.」（〜したい）の空欄に入るのは？", "correct": { "t": "veulent" }, "wrong": [ { "t": "voulent" }, { "t": "veut" }, { "t": "voulez" } ], "expl": "ils の形は veulent。" },
+    { "q": "「写真を見てもいいですか？」は？", "correct": { "t": "Est-ce que je peux regarder les photos ?" }, "wrong": [ { "t": "Est-ce que je peux regarde les photos ?" }, { "t": "Est-ce que je pouvoir regarder les photos ?" }, { "t": "Est-ce que je peux regarder des les photos ?" } ], "expl": "peux の後ろは原形 regarder。" },
+    { "q": "「Elle ne ___ pas entrer.」（〜できない）の空欄に入るのは？", "correct": { "t": "peut" }, "wrong": [ { "t": "peux" }, { "t": "peuvent" }, { "t": "pouvons" } ], "expl": "elle の形は peut。" },
+    { "q": "まちがっているのはどれ？", "correct": { "t": "Tu peux visites le musée ?" }, "wrong": [ { "t": "Tu peux visiter le musée ?" }, { "t": "Vous voulez visiter le musée ?" }, { "t": "Il veut visiter le musée." } ], "expl": "peux の後ろは原形：Tu peux visiter le musée ?" },
+    { "q": "お店でていねいに「コーヒーを1杯お願いします。」は？", "correct": { "t": "Je voudrais un café, s'il vous plaît." }, "wrong": [ { "t": "Je voudrais un café, s'il te plaît." }, { "t": "Je voudrais une café, s'il vous plaît." }, { "t": "Je voudrais café un, s'il vous plaît." } ], "expl": "お店の人には s'il vous plaît。café は男性名詞なので un café。" },
+    { "q": "「Vous ___ visiter Paris ?」（〜したい）の空欄に入るのは？", "correct": { "t": "voulez" }, "wrong": [ { "t": "voulons" }, { "t": "veulent" }, { "t": "veux" } ], "expl": "vous の形は voulez。" }
+  ],
+  "speakers": [ "Ken", "Marie", "Ken", "Marie", "Ken", "Marie" ],
+  "paragraphs": [ "Bonjour, madame. Je voudrais visiter le musée.", "Bonjour ! Oui, vous pouvez visiter le musée. Entrez !", "Merci ! Est-ce que je peux regarder les photos ?", "Oui, les photos sont là.", "Mes amis veulent visiter le musée. Ils peuvent entrer ?", "Oui, ils peuvent entrer." ],
+  "ja": [ "こんにちは。美術館を見学したいのですが。", "こんにちは！ええ、見学できますよ。どうぞお入りください！", "ありがとうございます！写真を見てもいいですか？", "ええ、写真はそこにありますよ。", "友達が美術館を見学したがっています。友達も入れますか？", "ええ、入れますよ。" ],
+  "questions": [
+    { "q": "ケンがしたいことは？", "correct": { "t": "美術館の見学" }, "wrong": [ { "t": "写真をとること" }, { "t": "コーヒーを飲むこと" }, { "t": "友達に会うこと" } ], "basis": "Bonjour, madame. Je voudrais visiter le musée.", "expl": "je voudrais visiter le musée＝美術館を見学したいのですが。" },
+    { "q": "写真はどこにある？", "correct": { "t": "そこにある" }, "wrong": [ { "t": "ない" }, { "t": "ケンが持っている" }, { "t": "わからない" } ], "basis": "Oui, les photos sont là.", "expl": "les photos sont là＝写真はそこにある。" },
+    { "q": "ケンの友達は美術館に入れる？", "correct": { "t": "入れる" }, "wrong": [ { "t": "入れない" }, { "t": "明日なら入れる" }, { "t": "答えていない" } ], "basis": "Oui, ils peuvent entrer.", "expl": "ils peuvent entrer＝彼らは入れる。" }
+  ]
+}},
+{"id":"fr_a1_29","src":"app","data":{
+  "lang": "fr", "kind": "lesson", "genre": "レッスン", "title": "フランス語文法レッスンA1", "exam": "", "level": "A1",
+  "topic": "devoir（〜しなければならない）・il faut",
+  "words": [
+    { "word": "devoir", "meaning": "〜しなければならない" },
+    { "word": "il faut", "meaning": "〜しなければならない・〜が必要だ" },
+    { "word": "rentrer", "meaning": "帰る" },
+    { "word": "tôt", "meaning": "早く" },
+    { "word": "tard", "meaning": "遅く" },
+    { "word": "le train", "meaning": "電車・列車" }
+  ],
+  "grammar": {
+    "points": [
+      "devoir ＋原形＝〜しなければならない：Je dois rentrer tôt.",
+      "devoir は形が不規則：dois, dois, doit, devons, devez, doivent。",
+      "devoir の否定（ne dois pas ＋原形）は「〜してはいけない」：Tu ne dois pas rentrer tard.",
+      "il faut ＋原形＝（一般に）〜しなければならない。主語はいつも il で、形は変わらない：Il faut rentrer.",
+      "il faut の il は「彼」ではない。だれがするのかは言わない言い方。",
+      "tôt（早く）⇔ tard（遅く）。"
+    ],
+    "tables": [
+      { "title": "devoir の現在形", "head": [ "主語", "devoir" ], "cols": [ 0, 1 ], "rows": [
+        [ "je", "dois" ],
+        [ "tu", "dois" ],
+        [ "il / elle", "doit" ],
+        [ "nous", "devons" ],
+        [ "vous", "devez" ],
+        [ "ils / elles", "doivent" ]
+      ] }
+    ],
+    "examples": [
+      { "t": "Je dois rentrer tôt.", "ja": "私は早く帰らなければなりません。" },
+      { "t": "Il faut finir le travail.", "ja": "仕事を終えなければなりません。" },
+      { "t": "Il y a un train à huit heures.", "ja": "8時に電車があります。" }
+    ]
+  },
+  "grammarQs": [
+    { "q": "「Je ___ rentrer tôt.」の空欄に入るのは？", "correct": { "t": "dois" }, "wrong": [ { "t": "doit" }, { "t": "devons" }, { "t": "doivent" } ], "expl": "je の形は dois。" },
+    { "q": "「Nous ___ finir le travail.」の空欄に入るのは？", "correct": { "t": "devons" }, "wrong": [ { "t": "devez" }, { "t": "doivent" }, { "t": "dois" } ], "expl": "nous の形は devons。" },
+    { "q": "「Ils ___ rentrer à dix heures.」の空欄に入るのは？", "correct": { "t": "doivent" }, "wrong": [ { "t": "devent" }, { "t": "doit" }, { "t": "devez" } ], "expl": "ils の形は doivent。" },
+    { "q": "il faut を使って「早く帰らなければならない。」と言うと？", "correct": { "t": "Il faut rentrer tôt." }, "wrong": [ { "t": "Il faut rentre tôt." }, { "t": "Il faut de rentrer tôt." }, { "t": "Ils faut rentrer tôt." } ], "expl": "il faut ＋原形。主語はいつも il。" },
+    { "q": "まちがっているのはどれ？", "correct": { "t": "Nous faut rentrer." }, "wrong": [ { "t": "Il faut rentrer." }, { "t": "Nous devons rentrer." }, { "t": "Tu dois rentrer." } ], "expl": "il faut の主語はいつも il。nous なら devons を使う。" },
+    { "q": "「（君は）遅く帰ってはいけないよ。」は？", "correct": { "t": "Tu ne dois pas rentrer tard." }, "wrong": [ { "t": "Tu ne dois pas rentrer tôt." }, { "t": "Tu ne dois rentrer pas tard." }, { "t": "Tu ne dois pas rentres tard." } ], "expl": "dois を ne と pas ではさみ、後ろは原形。tard＝遅く。" },
+    { "q": "「Vous ___ finir le travail.」の空欄に入るのは？", "correct": { "t": "devez" }, "wrong": [ { "t": "devons" }, { "t": "doivent" }, { "t": "doit" } ], "expl": "vous の形は devez。" },
+    { "q": "tôt の反対の意味の語は？", "correct": { "t": "tard" }, "wrong": [ { "t": "ici" }, { "t": "demain" }, { "t": "ensemble" } ], "expl": "tôt＝早く、tard＝遅く。" }
+  ],
+  "speakers": [ "Paul", "Marie", "Paul", "Marie", "Paul", "Marie" ],
+  "paragraphs": [ "Marie, tu veux aller au cinéma aujourd'hui ?", "Oui, mais je ne peux pas. Je dois rentrer tôt.", "Pourquoi ?", "Parce que je dois finir mon travail. Et il y a un train à huit heures.", "Le train de huit heures ? Il faut aller à la gare à sept heures !", "Oui. Demain, je peux rentrer tard." ],
+  "ja": [ "マリー、今日、映画館へ行かない？", "行きたいけど、行けないの。早く帰らなきゃいけないの。", "どうして？", "仕事を終わらせなきゃいけないから。それに、8時に電車があるの。", "8時の電車？じゃあ、7時に駅へ行かなきゃ！", "ええ。明日なら、遅く帰ってもいいの。" ],
+  "questions": [
+    { "q": "マリーは今日、映画館へ行ける？", "correct": { "t": "行けない" }, "wrong": [ { "t": "行ける" }, { "t": "8時なら行ける" }, { "t": "答えていない" } ], "basis": "Oui, mais je ne peux pas. Je dois rentrer tôt.", "expl": "je ne peux pas＝できない。je dois rentrer tôt＝早く帰らなければならない。" },
+    { "q": "マリーが早く帰る理由の1つは？", "correct": { "t": "仕事を終えなければならないから" }, "wrong": [ { "t": "映画がきらいだから" }, { "t": "疲れているから" }, { "t": "明日、仕事があるから" } ], "basis": "Parce que je dois finir mon travail. Et il y a un train à huit heures.", "expl": "je dois finir mon travail＝仕事を終えなければならない。" },
+    { "q": "マリーは何時に駅へ行くといい？", "correct": { "t": "7時" }, "wrong": [ { "t": "8時" }, { "t": "6時" }, { "t": "10時" } ], "basis": "Le train de huit heures ? Il faut aller à la gare à sept heures !", "expl": "il faut aller à la gare à sept heures＝7時に駅へ行かなければならない。電車は8時。" }
+  ]
+}},
+{"id":"fr_a1_30","src":"app","data":{
+  "lang": "fr", "kind": "lesson", "genre": "レッスン", "title": "フランス語文法レッスンA1", "exam": "", "level": "A1",
+  "topic": "読解の回（第26〜29回のまとめ）",
+  "review": true,
+  "words": [
+    { "word": "faire", "meaning": "する・作る", "review": true },
+    { "word": "le week-end", "meaning": "週末", "review": true },
+    { "word": "finir", "meaning": "終える・終わる", "review": true },
+    { "word": "vouloir", "meaning": "〜したい・〜がほしい", "review": true },
+    { "word": "pouvoir", "meaning": "〜できる・〜してもよい", "review": true },
+    { "word": "devoir", "meaning": "〜しなければならない", "review": true }
+  ],
+  "grammar": {
+    "title": "復習",
+    "points": [
+      "新しい項目はなし。第26〜29回の復習。",
+      "faire：fais, fais, fait, faisons, faites, font。faire du sport、Il fait beau.",
+      "finir 型：-is, -is, -it, -issons, -issez, -issent。",
+      "vouloir（〜したい）・pouvoir（〜できる）・devoir（〜しなければならない）＋原形。",
+      "il faut ＋原形：主語はいつも il。"
+    ],
+    "examples": [
+      { "t": "Le week-end, je veux faire une promenade.", "ja": "週末、私は散歩をしたいです。" },
+      { "t": "Je dois finir le travail à six heures.", "ja": "私は6時に仕事を終えなければなりません。" }
+    ]
+  },
+  "grammarQs": [
+    { "q": "「Vous ___ du sport ?」の空欄に入るのは？", "correct": { "t": "faites" }, "wrong": [ { "t": "faisez" }, { "t": "font" }, { "t": "faisons" } ], "expl": "vous の形は faites。" },
+    { "q": "「Nous ___ le travail à six heures.」の空欄に入るのは？", "correct": { "t": "finissons" }, "wrong": [ { "t": "finons" }, { "t": "finissez" }, { "t": "finit" } ], "expl": "nous の形は finissons。" },
+    { "q": "「Je ___ visiter le musée.」（〜したい）の空欄に入るのは？", "correct": { "t": "veux" }, "wrong": [ { "t": "peux" }, { "t": "dois" }, { "t": "veut" } ], "expl": "「〜したい」は vouloir。je の形は veux。" },
+    { "q": "il faut を使って「早く帰らなければならない。」と言うと？", "correct": { "t": "Il faut rentrer tôt." }, "wrong": [ { "t": "Il faut rentrer tard." }, { "t": "Il faut rentrons tôt." }, { "t": "Il fait rentrer tôt." } ], "expl": "il faut ＋原形。tôt＝早く。il fait は faire の形。" },
+    { "q": "まちがっているのはどれ？", "correct": { "t": "Je peux entre ?" }, "wrong": [ { "t": "Je peux entrer ?" }, { "t": "Je dois rentrer." }, { "t": "Je veux choisir un cadeau." } ], "expl": "peux の後ろは原形：Je peux entrer ?" },
+    { "q": "「彼らは買い物をしなければならない。」は？", "correct": { "t": "Ils doivent faire les courses." }, "wrong": [ { "t": "Ils doivent font les courses." }, { "t": "Ils doit faire les courses." }, { "t": "Ils faut faire les courses." } ], "expl": "ils の形は doivent。後ろは原形 faire。" }
+  ],
+  "speakers": [ "Ken", "Marie", "Ken", "Marie", "Ken", "Marie" ],
+  "paragraphs": [ "Marie, qu'est-ce que tu fais le week-end ?", "Le matin, je dois faire les courses. Je finis à dix heures.", "Il fait beau le week-end. Nous pouvons faire une promenade ensemble ?", "Oui ! Et je veux visiter le musée.", "Je veux visiter le musée, mais je dois rentrer tôt. Il y a un train à cinq heures.", "Nous pouvons visiter le musée à une heure." ],
+  "ja": [ "マリー、週末は何をするの？", "朝は買い物をしなきゃいけないの。10時に終わるわ。", "週末はいい天気だよ。いっしょに散歩できる？", "ええ！それに、美術館を見学したいわ。", "ぼくは美術館を見学したいけど、早く帰らなきゃいけないんだ。5時に電車があるから。", "1時なら美術館を見学できるわ。" ],
+  "questions": [
+    { "q": "マリーは週末の朝、何をする？", "correct": { "t": "買い物" }, "wrong": [ { "t": "散歩" }, { "t": "スポーツ" }, { "t": "仕事" } ], "basis": "Le matin, je dois faire les courses. Je finis à dix heures.", "expl": "je dois faire les courses＝買い物をしなければならない。" },
+    { "q": "ケンが早く帰る理由は？", "correct": { "t": "5時に電車があるから" }, "wrong": [ { "t": "仕事があるから" }, { "t": "美術館がきらいだから" }, { "t": "天気が悪いから" } ], "basis": "Je veux visiter le musée, mais je dois rentrer tôt. Il y a un train à cinq heures.", "expl": "il y a un train à cinq heures＝5時に電車がある。" },
+    { "q": "2人は何時に美術館へ行ける？", "correct": { "t": "1時" }, "wrong": [ { "t": "10時" }, { "t": "5時" }, { "t": "行けない" } ], "basis": "Nous pouvons visiter le musée à une heure.", "expl": "à une heure＝1時に。" }
   ]
 }},
 {"id":"fr_delfa1_01","src":"app","data":{
@@ -4109,6 +4916,840 @@ const WORKS = [{"id":"eikenq1_p2p_01","src":"en-q1","data":{
     { "q": "Ken は今日どこで勉強する？", "correct": { "t": "ここ" }, "wrong": [ { "t": "家" }, { "t": "学校" }, { "t": "言っていない" } ], "basis": "Studio qui. L'italiano è difficile, ma interessante.", "expl": "Studio qui.＝ここで勉強する。" },
     { "q": "Ken が好きではないものは？", "correct": { "t": "牛乳" }, "wrong": [ { "t": "紅茶" }, { "t": "イタリア語" }, { "t": "自転車" } ], "basis": "Sì, mi piace molto. Ma non mi piace il latte.", "expl": "non mi piace il latte＝牛乳は好きではない。" },
     { "q": "Paolo について正しいのは？", "correct": { "t": "青い自転車を持っている" }, "wrong": [ { "t": "赤い車を持っている" }, { "t": "黒い自転車を持っている" }, { "t": "ここで勉強している" } ], "basis": "È Paolo. Ha una bicicletta azzurra.", "expl": "Ha una bicicletta azzurra.＝青い自転車を持っている。" }
+  ]
+}},
+{"id":"it_a1_16","src":"app","data":{
+  "lang": "it", "kind": "lesson", "genre": "レッスン", "title": "イタリア語文法レッスンA1", "exam": "", "level": "A1",
+  "topic": "数字6〜10・時刻（Sono le otto.）",
+  "words": [
+    { "word": "sei", "meaning": "6" },
+    { "word": "sette", "meaning": "7" },
+    { "word": "otto", "meaning": "8" },
+    { "word": "nove", "meaning": "9" },
+    { "word": "dieci", "meaning": "10" },
+    { "word": "l'ora", "meaning": "(f) 時間・〜時" }
+  ],
+  "grammar": {
+    "points": [
+      "「何時？」は Che ore sono?（セット表現）。ore は ora の複数形。",
+      "答えは Sono le ＋数字：Sono le otto.＝8時だ。le は ore（時間）を指す。",
+      "1時だけは単数：È l'una.＝1時だ。",
+      "「〜時に」は alle ＋数字：alle sette＝7時に。1時は all'una。",
+      "「何時に？」は A che ora ...?（セット表現）：A che ora mangi?＝何時に食べるの？",
+      "sei は「6」と、essere の「（君は）〜だ」の2つの意味がある。"
+    ],
+    "tables": [
+      { "title": "時刻の言い方", "head": [ "時刻", "〜時だ", "〜時に" ], "cols": [ 1, 2 ], "rows": [
+        [ "1時", "È l'una.", "all'una" ],
+        [ "2時", "Sono le due.", "alle due" ],
+        [ "6時", "Sono le sei.", "alle sei" ],
+        [ "8時", "Sono le otto.", "alle otto" ],
+        [ "10時", "Sono le dieci.", "alle dieci" ]
+      ] }
+    ],
+    "examples": [
+      { "t": "Che ore sono? — Sono le otto.", "ja": "何時？ — 8時だよ。" },
+      { "t": "È l'una.", "ja": "1時だ。" },
+      { "t": "Mangio alle sette.", "ja": "私は7時に食べる。" }
+    ]
+  },
+  "grammarQs": [
+    { "q": "Che ore sono? — Sono le（　）.（8時）に入るのは？", "correct": { "t": "otto" }, "wrong": [ { "t": "sette" }, { "t": "nove" }, { "t": "dieci" } ], "expl": "otto＝8。" },
+    { "q": "（　）l'una.（1時だ）に入るのは？", "correct": { "t": "È" }, "wrong": [ { "t": "Sono" }, { "t": "Ha" }, { "t": "Sei" } ], "expl": "1時だけは単数なので è。" },
+    { "q": "Sono（　）sei.（6時だ）に入るのは？", "correct": { "t": "le" }, "wrong": [ { "t": "la" }, { "t": "il" }, { "t": "i" } ], "expl": "ore（女性の複数）を指すので le。" },
+    { "q": "Studio（　）nove.（9時に）に入るのは？", "correct": { "t": "alle" }, "wrong": [ { "t": "le" }, { "t": "al" }, { "t": "a" } ], "expl": "「〜時に」は alle ＋数字。" },
+    { "q": "「今、10時だ。」は？", "correct": { "t": "Sono le dieci." }, "wrong": [ { "t": "È le dieci." }, { "t": "Sono dieci." }, { "t": "Sono le dieci ore." } ], "expl": "Sono le ＋数字。ore は付けない。" },
+    { "q": "「私は1時に勉強する。」は？", "correct": { "t": "Studio all'una." }, "wrong": [ { "t": "Studio alle una." }, { "t": "Studio a l'una." }, { "t": "Studio alle uno." } ], "expl": "1時は l'una なので、「1時に」は all'una。" },
+    { "q": "まちがっているのはどれ？", "correct": { "t": "Sono le una." }, "wrong": [ { "t": "È l'una." }, { "t": "Sono le sei." }, { "t": "Lavoro alle sette." } ], "expl": "1時は単数で È l'una. と言う。" },
+    { "q": "Sei stanco? の sei の意味は？", "correct": { "t": "（君は）〜だ" }, "wrong": [ { "t": "6" }, { "t": "7" }, { "t": "（君は）〜を持っている" } ], "expl": "ここでは essere の tu の形。「疲れてる？」という意味。" }
+  ],
+  "speakers": [ "Maria", "Ken", "Maria", "Ken", "Maria", "Ken" ],
+  "paragraphs": [ "Ken, che ore sono?", "Sono le sei.", "A che ora mangi?", "Mangio alle otto. E tu?", "Io mangio alle sette. Ho fame!", "Ecco il pane!" ],
+  "ja": [ "ケン、何時？", "6時だよ。", "何時に食べるの？", "8時に食べるよ。きみは？", "私は7時に食べる。おなかがすいた！", "ほら、パンだよ！" ],
+  "questions": [
+    { "q": "今は何時？", "correct": { "t": "6時" }, "wrong": [ { "t": "7時" }, { "t": "8時" }, { "t": "1時" } ], "basis": "Sono le sei.", "expl": "Sono le sei.＝6時だ。" },
+    { "q": "Ken は何時に食べる？", "correct": { "t": "8時" }, "wrong": [ { "t": "6時" }, { "t": "7時" }, { "t": "9時" } ], "basis": "Mangio alle otto. E tu?", "expl": "alle otto＝8時に。" },
+    { "q": "Maria について正しいのは？", "correct": { "t": "7時に食べる" }, "wrong": [ { "t": "8時に食べる" }, { "t": "のどがかわいている" }, { "t": "パンを持っている" } ], "basis": "Io mangio alle sette. Ho fame!", "expl": "alle sette＝7時に。Ho fame!＝おなかがすいた。" }
+  ]
+}},
+{"id":"it_a1_17","src":"app","data":{
+  "lang": "it", "kind": "lesson", "genre": "レッスン", "title": "イタリア語文法レッスンA1", "exam": "", "level": "A1",
+  "topic": "所有形容詞①・家族（mio padre）",
+  "words": [
+    { "word": "il padre", "meaning": "父" },
+    { "word": "la madre", "meaning": "母" },
+    { "word": "i genitori", "meaning": "両親" },
+    { "word": "il marito", "meaning": "夫" },
+    { "word": "la moglie", "meaning": "妻" },
+    { "word": "la famiglia", "meaning": "家族" }
+  ],
+  "grammar": {
+    "points": [
+      "「私の」「君の」「彼の・彼女の」は、持っているものの性・数で形が変わる：il mio libro / la mia borsa。",
+      "ふつうは前に定冠詞を付ける：il mio libro＝私の本、i miei libri＝私の本（複数）。",
+      "家族を表す名詞の単数には冠詞を付けない：mio padre、mia madre、tuo fratello。",
+      "家族でも複数なら冠詞を付ける：i miei genitori。famiglia にも付ける：la mia famiglia。",
+      "suo / sua は「彼の」「彼女の」のどちらにも使う。形は持ち主ではなく、後ろの名詞で決まる：Maria e suo fratello＝マリアと彼女の兄弟。"
+    ],
+    "tables": [
+      { "title": "所有形容詞（私の・君の・彼の／彼女の）", "head": [ "", "男性単数", "女性単数", "男性複数", "女性複数" ], "cols": [ 1, 2, 3, 4 ], "rows": [
+        [ "私の", "mio", "mia", "miei", "mie" ],
+        [ "君の", "tuo", "tua", "tuoi", "tue" ],
+        [ "彼の・彼女の", "suo", "sua", "suoi", "sue" ]
+      ] },
+      { "title": "冠詞が付くか", "head": [ "例", "意味" ], "cols": [ 0 ], "rows": [
+        [ "il mio libro", "私の本" ],
+        [ "le mie borse", "私のかばん（複数）" ],
+        [ "mio padre", "私の父（家族の単数は冠詞なし）" ],
+        [ "i miei genitori", "私の両親（家族の複数は冠詞あり）" ]
+      ] }
+    ],
+    "examples": [
+      { "t": "Ecco la mia famiglia.", "ja": "これが私の家族です。" },
+      { "t": "Mio padre è medico.", "ja": "私の父は医者だ。" },
+      { "t": "Mia madre è insegnante.", "ja": "私の母は先生だ。" }
+    ]
+  },
+  "grammarQs": [
+    { "q": "（　）padre è medico.（私の）に入るのは？", "correct": { "t": "Mio" }, "wrong": [ { "t": "Il mio" }, { "t": "Mia" }, { "t": "Miei" } ], "expl": "padre は男性の単数。家族の単数なので冠詞は付けない。" },
+    { "q": "Ecco（　）libri.（私の）に入るのは？", "correct": { "t": "i miei" }, "wrong": [ { "t": "i mio" }, { "t": "le mie" }, { "t": "miei" } ], "expl": "libri は男性の複数なので i miei。家族ではないので冠詞を付ける。" },
+    { "q": "（　）madre è insegnante?（君の）に入るのは？", "correct": { "t": "Tua" }, "wrong": [ { "t": "Tuo" }, { "t": "La tua" }, { "t": "Tue" } ], "expl": "madre は女性の単数。家族の単数なので冠詞は付けない。" },
+    { "q": "Ecco Paolo e（　）sorella.（彼の）に入るのは？", "correct": { "t": "sua" }, "wrong": [ { "t": "suo" }, { "t": "la sua" }, { "t": "sue" } ], "expl": "sorella が女性の単数なので sua。家族の単数なので冠詞なし。" },
+    { "q": "「マリアと彼女の兄弟」は？", "correct": { "t": "Maria e suo fratello" }, "wrong": [ { "t": "Maria e sua fratello" }, { "t": "Maria e il suo fratello" }, { "t": "Maria e sue fratello" } ], "expl": "形は持ち主（Maria）ではなく fratello（男性の単数）で決まる。" },
+    { "q": "「私の両親は日本人だ。」は？", "correct": { "t": "I miei genitori sono giapponesi." }, "wrong": [ { "t": "Miei genitori sono giapponesi." }, { "t": "I mie genitori sono giapponesi." }, { "t": "I miei genitori è giapponesi." } ], "expl": "家族でも複数なので冠詞 i が付く。主語が複数なので sono。" },
+    { "q": "まちがっているのはどれ？", "correct": { "t": "Il mio padre è alto." }, "wrong": [ { "t": "Mio marito è medico." }, { "t": "La mia famiglia è piccola." }, { "t": "I miei genitori abitano a Tokyo." } ], "expl": "家族の単数には冠詞を付けない：Mio padre è alto." }
+  ],
+  "speakers": [ "Ken", "Maria", "Ken", "Maria", "Ken", "Maria", "Ken" ],
+  "paragraphs": [ "Maria, ecco la mia famiglia.", "Chi è?", "È mio padre. È medico.", "E lei, chi è?", "È mia madre. È insegnante.", "E tua sorella? Dove abita?", "Mia sorella abita a Kyoto. Suo marito è italiano!" ],
+  "ja": [ "マリア、これがぼくの家族だよ。", "この人は誰？", "ぼくの父だよ。医者なんだ。", "じゃあ、この女の人は誰？", "ぼくの母だよ。先生なんだ。", "お姉さんは？どこに住んでるの？", "姉は京都に住んでるよ。姉の夫はイタリア人なんだ！" ],
+  "questions": [
+    { "q": "Ken のお父さんの仕事は？", "correct": { "t": "医者" }, "wrong": [ { "t": "先生" }, { "t": "学生" }, { "t": "言っていない" } ], "basis": "È mio padre. È medico.", "expl": "medico＝医者。" },
+    { "q": "Ken のお母さんの仕事は？", "correct": { "t": "先生" }, "wrong": [ { "t": "医者" }, { "t": "学生" }, { "t": "言っていない" } ], "basis": "È mia madre. È insegnante.", "expl": "insegnante＝先生。" },
+    { "q": "Ken のお姉さんについて正しいのは？", "correct": { "t": "夫がイタリア人" }, "wrong": [ { "t": "東京に住んでいる" }, { "t": "夫が日本人" }, { "t": "医者だ" } ], "basis": "Mia sorella abita a Kyoto. Suo marito è italiano!", "expl": "Suo marito è italiano＝彼女の夫はイタリア人だ。" }
+  ]
+}},
+{"id":"it_a1_18","src":"app","data":{
+  "lang": "it", "kind": "lesson", "genre": "レッスン", "title": "イタリア語文法レッスンA1", "exam": "", "level": "A1",
+  "topic": "所有形容詞②・住まい（il nostro appartamento）",
+  "words": [
+    { "word": "la città", "meaning": "町・都市" },
+    { "word": "l'appartamento", "meaning": "(m) アパート・マンション" },
+    { "word": "la camera", "meaning": "部屋・寝室" },
+    { "word": "il giardino", "meaning": "庭" },
+    { "word": "la strada", "meaning": "通り・道" },
+    { "word": "il quartiere", "meaning": "地区・界隈" }
+  ],
+  "grammar": {
+    "points": [
+      "「私たちの」は nostro、「君たちの」は vostro。mio と同じように性・数で4つの形になる。",
+      "ふつうは定冠詞を付ける：il nostro appartamento、la vostra camera。",
+      "家族の単数には付けない：nostro padre、vostra madre。",
+      "「彼らの」は loro。形は変わらないが、いつも定冠詞を付ける：il loro giardino、la loro casa、i loro amici。",
+      "loro は家族の単数でも冠詞を付ける：il loro padre。",
+      "città は単数も複数も同じ形（アクセントのある語）：la città / le città。"
+    ],
+    "tables": [
+      { "title": "所有形容詞（私たちの・君たちの・彼らの）", "head": [ "", "男性単数", "女性単数", "男性複数", "女性複数" ], "cols": [ 1, 2, 3, 4 ], "rows": [
+        [ "私たちの", "nostro", "nostra", "nostri", "nostre" ],
+        [ "君たちの", "vostro", "vostra", "vostri", "vostre" ],
+        [ "彼らの", "loro", "loro", "loro", "loro" ]
+      ] },
+      { "title": "冠詞を付けた形", "head": [ "例", "意味" ], "cols": [ 0 ], "rows": [
+        [ "il nostro giardino", "私たちの庭" ],
+        [ "la vostra camera", "君たちの部屋" ],
+        [ "i loro amici", "彼らの友達" ],
+        [ "nostro padre", "私たちの父（家族の単数は冠詞なし）" ],
+        [ "il loro padre", "彼らの父（loro は冠詞あり）" ]
+      ] }
+    ],
+    "examples": [
+      { "t": "Il nostro appartamento è piccolo.", "ja": "私たちのアパートは小さい。" },
+      { "t": "La vostra città è interessante.", "ja": "君たちの町はおもしろい。" },
+      { "t": "Il loro giardino è piccolo.", "ja": "彼らの庭は小さい。" }
+    ]
+  },
+  "grammarQs": [
+    { "q": "（　）appartamento è piccolo.（私たちの）に入るのは？", "correct": { "t": "Il nostro" }, "wrong": [ { "t": "Nostro" }, { "t": "La nostra" }, { "t": "I nostri" } ], "expl": "appartamento は男性の単数。家族ではないので冠詞を付ける。" },
+    { "q": "Ecco（　）camera.（君たちの）に入るのは？", "correct": { "t": "la vostra" }, "wrong": [ { "t": "il vostro" }, { "t": "vostra" }, { "t": "le vostre" } ], "expl": "camera は女性の単数。冠詞を付けて la vostra。" },
+    { "q": "Paolo e Maria: Ecco（　）giardino.（彼らの）に入るのは？", "correct": { "t": "il loro" }, "wrong": [ { "t": "loro" }, { "t": "il suo" }, { "t": "i loro" } ], "expl": "「彼らの」は loro。いつも冠詞を付ける。giardino は単数なので il。" },
+    { "q": "le（　）camere（彼らの）に入るのは？", "correct": { "t": "loro" }, "wrong": [ { "t": "lori" }, { "t": "lore" }, { "t": "sue" } ], "expl": "loro は形が変わらない。sue は「彼の・彼女の」。" },
+    { "q": "「私たちの父」は？", "correct": { "t": "nostro padre" }, "wrong": [ { "t": "il nostro padre" }, { "t": "nostra padre" }, { "t": "i nostri padre" } ], "expl": "家族の単数なので冠詞は付けない。padre は男性なので nostro。" },
+    { "q": "「私たちの地区は小さい。」は？", "correct": { "t": "Il nostro quartiere è piccolo." }, "wrong": [ { "t": "Nostro quartiere è piccolo." }, { "t": "La nostra quartiere è piccola." }, { "t": "Il nostro quartiere è piccola." } ], "expl": "quartiere は男性名詞。冠詞を付けて il nostro、形容詞は piccolo。" },
+    { "q": "まちがっているのはどれ？", "correct": { "t": "Loro padre è medico." }, "wrong": [ { "t": "Il loro padre è medico." }, { "t": "Nostra madre è insegnante." }, { "t": "Le vostre camere sono piccole." } ], "expl": "loro は家族の単数でも冠詞を付ける：Il loro padre。" },
+    { "q": "「君たちの町はどこ？」は？", "correct": { "t": "Dov'è la vostra città?" }, "wrong": [ { "t": "Dov'è il vostro città?" }, { "t": "Dov'è vostra città?" }, { "t": "Dove sono la vostra città?" } ], "expl": "città は女性の単数。冠詞を付けて la vostra。" }
+  ],
+  "speakers": [ "Maria", "Ken", "Maria", "Ken", "Maria", "Ken" ],
+  "paragraphs": [ "Ken, com'è il vostro appartamento?", "È piccolo. Ci sono due camere.", "Avete un giardino?", "No, ma i nostri amici Paolo e Anna hanno un giardino.", "Com'è il loro giardino?", "Il loro giardino è piccolo, ma il loro quartiere è interessante." ],
+  "ja": [ "ケン、あなたたちのアパートはどんな感じ？", "小さいよ。部屋が2つあるんだ。", "庭はある？", "ないよ。でも、ぼくたちの友達のパオロとアンナは庭を持ってるよ。", "その庭はどんな感じ？", "庭は小さいけど、二人の住んでる地区はおもしろいよ。" ],
+  "questions": [
+    { "q": "Ken たちのアパートには部屋がいくつある？", "correct": { "t": "2つ" }, "wrong": [ { "t": "1つ" }, { "t": "3つ" }, { "t": "4つ" } ], "basis": "È piccolo. Ci sono due camere.", "expl": "Ci sono due camere.＝部屋が2つある。" },
+    { "q": "庭を持っているのは？", "correct": { "t": "Paolo と Anna" }, "wrong": [ { "t": "Ken たち" }, { "t": "Maria" }, { "t": "誰も持っていない" } ], "basis": "No, ma i nostri amici Paolo e Anna hanno un giardino.", "expl": "hanno un giardino＝（彼らは）庭を持っている。" },
+    { "q": "Paolo と Anna の地区はどんな所？", "correct": { "t": "おもしろい" }, "wrong": [ { "t": "小さい" }, { "t": "むずかしい" }, { "t": "言っていない" } ], "basis": "Il loro giardino è piccolo, ma il loro quartiere è interessante.", "expl": "小さいのは庭。il loro quartiere è interessante＝彼らの地区はおもしろい。" }
+  ]
+}},
+{"id":"it_a1_19","src":"app","data":{
+  "lang": "it", "kind": "lesson", "genre": "レッスン", "title": "イタリア語文法レッスンA1", "exam": "", "level": "A1",
+  "topic": "指示形容詞・服（questo vestito / quel cappotto）",
+  "words": [
+    { "word": "un vestito", "meaning": "ワンピース・服" },
+    { "word": "una camicia", "meaning": "シャツ" },
+    { "word": "le scarpe", "meaning": "靴" },
+    { "word": "un cappotto", "meaning": "コート" },
+    { "word": "caro", "meaning": "（値段が）高い" },
+    { "word": "comprare", "meaning": "買う" }
+  ],
+  "grammar": {
+    "points": [
+      "「この」は questo。-o 型の形容詞と同じ4つの形：questo / questa / questi / queste。",
+      "「あの」は quello。後ろの名詞に付く定冠詞と同じように形が変わる：il → quel、lo → quello、l' → quell'、la → quella、i → quei、gli → quegli、le → quelle。",
+      "指示形容詞の前には冠詞を付けない：questo libro（il questo libro とは言わない）。",
+      "scarpe はふつう複数で使う（1足でも le scarpe）：queste scarpe。",
+      "comprare は -are 動詞：compro, compri, compra ..."
+    ],
+    "tables": [
+      { "title": "questo（この）", "head": [ "", "単数", "複数" ], "cols": [ 1, 2 ], "rows": [
+        [ "男性", "questo vestito", "questi vestiti" ],
+        [ "女性", "questa camicia", "queste scarpe" ]
+      ] },
+      { "title": "quello（あの）", "head": [ "定冠詞", "quello の形", "例" ], "cols": [ 0, 1, 2 ], "rows": [
+        [ "il", "quel", "quel cappotto" ],
+        [ "lo", "quello", "quello studente" ],
+        [ "l'", "quell'", "quell'amico" ],
+        [ "la", "quella", "quella camicia" ],
+        [ "i", "quei", "quei vestiti" ],
+        [ "gli", "quegli", "quegli amici" ],
+        [ "le", "quelle", "quelle scarpe" ]
+      ] }
+    ],
+    "examples": [
+      { "t": "Questo vestito è caro.", "ja": "このワンピースは高い。" },
+      { "t": "Quel cappotto è nero.", "ja": "あのコートは黒い。" },
+      { "t": "Compro queste scarpe.", "ja": "この靴を買う。" }
+    ]
+  },
+  "grammarQs": [
+    { "q": "（　）vestito è caro.（この）に入るのは？", "correct": { "t": "Questo" }, "wrong": [ { "t": "Questa" }, { "t": "Questi" }, { "t": "Queste" } ], "expl": "vestito は男性の単数なので questo。" },
+    { "q": "Compro（　）scarpe.（この）に入るのは？", "correct": { "t": "queste" }, "wrong": [ { "t": "questa" }, { "t": "questi" }, { "t": "questo" } ], "expl": "scarpe は女性の複数なので queste。" },
+    { "q": "（　）cappotto è nero.（あの）に入るのは？", "correct": { "t": "Quel" }, "wrong": [ { "t": "Quello" }, { "t": "Quella" }, { "t": "Quei" } ], "expl": "定冠詞が il（il cappotto）なので quel。" },
+    { "q": "（　）studente è americano.（あの）に入るのは？", "correct": { "t": "Quello" }, "wrong": [ { "t": "Quel" }, { "t": "Quella" }, { "t": "Quell'" } ], "expl": "s＋子音で始まる語は定冠詞が lo（lo studente）なので quello。" },
+    { "q": "（　）amici sono italiani.（あの）に入るのは？", "correct": { "t": "Quegli" }, "wrong": [ { "t": "Quei" }, { "t": "Quelli" }, { "t": "Quelle" } ], "expl": "定冠詞が gli（gli amici）なので quegli。" },
+    { "q": "「このシャツは高い。」は？", "correct": { "t": "Questa camicia è cara." }, "wrong": [ { "t": "Questo camicia è cara." }, { "t": "Questa camicia è caro." }, { "t": "Queste camicia è cara." } ], "expl": "camicia は女性の単数。questa、cara と形をそろえる。" },
+    { "q": "まちがっているのはどれ？", "correct": { "t": "quello libro" }, "wrong": [ { "t": "quel libro" }, { "t": "quella borsa" }, { "t": "quei gatti" } ], "expl": "libro の定冠詞は il なので quel libro。" },
+    { "q": "「あの靴は高い。」は？", "correct": { "t": "Quelle scarpe sono care." }, "wrong": [ { "t": "Quelle scarpe è care." }, { "t": "Quei scarpe sono care." }, { "t": "Quelle scarpe sono cari." } ], "expl": "scarpe は女性の複数。quelle、care、動詞は sono。" }
+  ],
+  "speakers": [ "Maria", "Ken", "Maria", "Ken", "Maria", "Ken" ],
+  "paragraphs": [ "Ken, ti piace questo vestito rosso?", "Sì, ma è caro.", "E quel cappotto nero?", "Mi piace molto! E quelle scarpe?", "Quelle scarpe sono care. Compro queste scarpe azzurre.", "E io compro questa camicia." ],
+  "ja": [ "ケン、この赤いワンピース、好き？", "うん、でも高いよ。", "じゃあ、あの黒いコートは？", "すごくいいね！あの靴はどう？", "あの靴は高いの。この青い靴を買うわ。", "じゃあ、ぼくはこのシャツを買うよ。" ],
+  "questions": [
+    { "q": "赤いワンピースについて Ken は何と言っている？", "correct": { "t": "好きだけど高い" }, "wrong": [ { "t": "好きではない" }, { "t": "安い" }, { "t": "小さい" } ], "basis": "Sì, ma è caro.", "expl": "Sì（好き）、ma è caro（でも高い）。" },
+    { "q": "Maria が買うのは？", "correct": { "t": "この青い靴" }, "wrong": [ { "t": "あの靴" }, { "t": "あの黒いコート" }, { "t": "この赤いワンピース" } ], "basis": "Quelle scarpe sono care. Compro queste scarpe azzurre.", "expl": "あの靴は高いので、queste scarpe azzurre（この青い靴）を買う。" },
+    { "q": "Ken が買うのは？", "correct": { "t": "このシャツ" }, "wrong": [ { "t": "あのコート" }, { "t": "この靴" }, { "t": "何も買わない" } ], "basis": "E io compro questa camicia.", "expl": "questa camicia＝このシャツ。" }
+  ]
+}},
+{"id":"it_a1_20","src":"app","data":{
+  "lang": "it", "kind": "lesson", "genre": "レッスン", "title": "イタリア語文法レッスンA1", "exam": "", "level": "A1", "review": true,
+  "topic": "読解の回（第16〜19回）",
+  "words": [
+    { "word": "l'ora", "meaning": "(f) 時間・〜時", "review": true },
+    { "word": "sette", "meaning": "7", "review": true },
+    { "word": "la madre", "meaning": "母", "review": true },
+    { "word": "il giardino", "meaning": "庭", "review": true },
+    { "word": "una camicia", "meaning": "シャツ", "review": true },
+    { "word": "caro", "meaning": "（値段が）高い", "review": true }
+  ],
+  "grammar": {
+    "title": "復習",
+    "points": [
+      "時刻：Che ore sono? — Sono le ＋数字。1時は È l'una.。「〜時に」は alle ＋数字（all'una）。",
+      "所有形容詞はふつう定冠詞と一緒に使う（il mio libro）。家族の単数には付けない（mio padre）。",
+      "loro（彼らの）は形が変わらず、いつも冠詞を付ける（il loro giardino）。",
+      "questo（この）は4つの形。quello（あの）は定冠詞と同じように形が変わる（quel, quello, quella, quei, quegli, quelle）。"
+    ],
+    "tables": [
+      { "title": "時刻・所有・指示", "head": [ "形", "意味" ], "cols": [ 0 ], "rows": [
+        [ "Sono le sette.", "7時だ。" ],
+        [ "alle otto", "8時に" ],
+        [ "mia madre", "私の母" ],
+        [ "il loro giardino", "彼らの庭" ],
+        [ "questa camicia", "このシャツ" ],
+        [ "quel cappotto", "あのコート" ]
+      ] }
+    ],
+    "examples": [
+      { "t": "Che ore sono? — È l'una.", "ja": "何時？ — 1時だよ。" },
+      { "t": "I miei genitori abitano a Tokyo.", "ja": "私の両親は東京に住んでいる。" },
+      { "t": "Quelle scarpe sono care.", "ja": "あの靴は高い。" }
+    ]
+  },
+  "grammarQs": [
+    { "q": "Sono le（　）.（9時）に入るのは？", "correct": { "t": "nove" }, "wrong": [ { "t": "dieci" }, { "t": "otto" }, { "t": "sette" } ], "expl": "nove＝9。" },
+    { "q": "Lavoro（　）otto.（8時に）に入るのは？", "correct": { "t": "alle" }, "wrong": [ { "t": "le" }, { "t": "al" }, { "t": "la" } ], "expl": "「〜時に」は alle ＋数字。" },
+    { "q": "（　）madre è insegnante.（私の）に入るのは？", "correct": { "t": "Mia" }, "wrong": [ { "t": "La mia" }, { "t": "Mio" }, { "t": "Mie" } ], "expl": "家族の単数なので冠詞なし。madre は女性なので mia。" },
+    { "q": "Ecco il（　）giardino.（彼らの）に入るのは？", "correct": { "t": "loro" }, "wrong": [ { "t": "suo" }, { "t": "nostro" }, { "t": "lori" } ], "expl": "「彼らの」は loro。suo は「彼の・彼女の」、nostro は「私たちの」。" },
+    { "q": "（　）scarpe sono nere.（あの）に入るのは？", "correct": { "t": "Quelle" }, "wrong": [ { "t": "Quei" }, { "t": "Quegli" }, { "t": "Quella" } ], "expl": "scarpe は女性の複数（定冠詞 le）なので quelle。" },
+    { "q": "「私たちの家は小さい。」は？", "correct": { "t": "La nostra casa è piccola." }, "wrong": [ { "t": "Il nostro casa è piccola." }, { "t": "Nostra casa è piccola." }, { "t": "La nostra casa è piccolo." } ], "expl": "casa は女性の単数。家族ではないので冠詞を付ける。" },
+    { "q": "まちがっているのはどれ？", "correct": { "t": "Il mio fratello è alto." }, "wrong": [ { "t": "È l'una." }, { "t": "Questi libri sono interessanti." }, { "t": "Quel cappotto è caro." } ], "expl": "家族の単数には冠詞を付けない：Mio fratello è alto." }
+  ],
+  "speakers": [ "Anna", "Ken", "Anna", "Ken", "Anna", "Ken" ],
+  "paragraphs": [ "Ken, che ore sono?", "Sono le sei. Mia madre cucina alle sette.", "Tua madre cucina molto?", "Sì. Mio padre e mia madre cucinano la sera.", "Ken, ti piace questa camicia?", "Sì, ma è cara. Compro quella camicia nera." ],
+  "ja": [ "ケン、何時？", "6時だよ。母は7時に料理するんだ。", "お母さんはよく料理するの？", "うん。父と母は夜に料理するんだ。", "ケン、このシャツは好き？", "うん、でも高いね。あの黒いシャツを買うよ。" ],
+  "questions": [
+    { "q": "今は何時？", "correct": { "t": "6時" }, "wrong": [ { "t": "7時" }, { "t": "1時" }, { "t": "8時" } ], "basis": "Sono le sei. Mia madre cucina alle sette.", "expl": "Sono le sei.＝6時だ。7時は母が料理する時刻。" },
+    { "q": "夜に料理するのは？", "correct": { "t": "Ken の父と母" }, "wrong": [ { "t": "Ken" }, { "t": "Anna" }, { "t": "Ken の母だけ" } ], "basis": "Sì. Mio padre e mia madre cucinano la sera.", "expl": "Mio padre e mia madre cucinano＝父と母が料理する。" },
+    { "q": "Ken が買うのは？", "correct": { "t": "あの黒いシャツ" }, "wrong": [ { "t": "このシャツ" }, { "t": "あの黒いコート" }, { "t": "何も買わない" } ], "basis": "Sì, ma è cara. Compro quella camicia nera.", "expl": "quella camicia nera＝あの黒いシャツ。" }
+  ]
+}},
+{"id":"it_a1_21","src":"app","data":{
+  "lang": "it", "kind": "lesson", "genre": "レッスン", "title": "イタリア語文法レッスンA1", "exam": "", "level": "A1",
+  "topic": "andare と前置詞＋冠詞（Vado al cinema.）",
+  "words": [
+    { "word": "andare", "meaning": "行く" },
+    { "word": "la stazione", "meaning": "駅" },
+    { "word": "il cinema", "meaning": "映画館（-a で終わるが男性名詞）" },
+    { "word": "il mercato", "meaning": "市場" },
+    { "word": "la posta", "meaning": "郵便局" },
+    { "word": "domani", "meaning": "明日" }
+  ],
+  "grammar": {
+    "points": [
+      "andare（行く）は不規則：vado, vai, va, andiamo, andate, vanno。",
+      "「〜へ行く」は andare a ＋場所。場所に定冠詞が付くと、a と冠詞が1語になる：a + il = al、a + la = alla。",
+      "in（〜の中に）も同じように1語になる：in + il = nel、in + la = nella（nella borsa＝かばんの中に）。",
+      "alle otto（8時に）の alle も a + le。",
+      "都市には冠詞を付けない：Vado a Roma.。a scuola（学校へ）も冠詞なしで言う。"
+    ],
+    "tables": [
+      { "title": "andare の現在形", "head": [ "主語", "andare" ], "cols": [ 0, 1 ], "rows": [
+        [ "io", "vado" ],
+        [ "tu", "vai" ],
+        [ "lui / lei / Lei", "va" ],
+        [ "noi", "andiamo" ],
+        [ "voi", "andate" ],
+        [ "loro", "vanno" ]
+      ] },
+      { "title": "前置詞＋定冠詞", "head": [ "冠詞", "a ＋", "in ＋" ], "cols": [ 0, 1, 2 ], "rows": [
+        [ "il", "al", "nel" ],
+        [ "lo", "allo", "nello" ],
+        [ "l'", "all'", "nell'" ],
+        [ "la", "alla", "nella" ],
+        [ "i", "ai", "nei" ],
+        [ "gli", "agli", "negli" ],
+        [ "le", "alle", "nelle" ]
+      ] }
+    ],
+    "examples": [
+      { "t": "Domani vado al cinema.", "ja": "明日、私は映画館に行く。" },
+      { "t": "Vai alla stazione?", "ja": "駅に行くの？" },
+      { "t": "Il gatto è nella macchina.", "ja": "猫は車の中にいる。" }
+    ]
+  },
+  "grammarQs": [
+    { "q": "Domani（　）al cinema.（私は行く）に入るのは？", "correct": { "t": "vado" }, "wrong": [ { "t": "vai" }, { "t": "va" }, { "t": "vanno" } ], "expl": "io の形は vado。" },
+    { "q": "Paolo e Maria（　）alla posta. に入るのは？", "correct": { "t": "vanno" }, "wrong": [ { "t": "va" }, { "t": "andiamo" }, { "t": "andate" } ], "expl": "主語は「パオロとマリア」＝loro なので vanno。" },
+    { "q": "Vai（　）stazione? に入るのは？", "correct": { "t": "alla" }, "wrong": [ { "t": "al" }, { "t": "allo" }, { "t": "ai" } ], "expl": "la stazione なので a + la = alla。" },
+    { "q": "Andiamo（　）mercato. に入るのは？", "correct": { "t": "al" }, "wrong": [ { "t": "alla" }, { "t": "allo" }, { "t": "all'" } ], "expl": "il mercato なので a + il = al。" },
+    { "q": "Il gatto è（　）macchina.（車の中に）に入るのは？", "correct": { "t": "nella" }, "wrong": [ { "t": "nel" }, { "t": "nello" }, { "t": "nelle" } ], "expl": "la macchina なので in + la = nella。" },
+    { "q": "「明日、私たちは映画館に行く。」は？", "correct": { "t": "Domani andiamo al cinema." }, "wrong": [ { "t": "Domani andiamo a il cinema." }, { "t": "Domani andate al cinema." }, { "t": "Domani andiamo alla cinema." } ], "expl": "a + il は al と1語にする。cinema は男性名詞（il cinema）。" },
+    { "q": "Mangio（　）sette.（7時に）に入るのは？", "correct": { "t": "alle" }, "wrong": [ { "t": "al" }, { "t": "alla" }, { "t": "ai" } ], "expl": "le sette なので a + le = alle。" },
+    { "q": "まちがっているのはどれ？", "correct": { "t": "Vado a il mercato." }, "wrong": [ { "t": "Vado alla posta." }, { "t": "Andate alla stazione?" }, { "t": "Domani vanno al cinema." } ], "expl": "a + il は1語にして al：Vado al mercato." }
+  ],
+  "speakers": [ "Maria", "Ken", "Maria", "Ken", "Maria", "Ken" ],
+  "paragraphs": [ "Ken, dove vai domani?", "Domani vado al mercato. E tu?", "Vado alla posta. Paolo e Anna vanno al cinema.", "Andiamo anche noi al cinema?", "Sì! A che ora?", "Alle sette!" ],
+  "ja": [ "ケン、明日はどこに行くの？", "明日は市場に行くよ。きみは？", "郵便局に行くの。パオロとアンナは映画館に行くんだって。", "ぼくたちも映画館に行こうか？", "いいね！何時に？", "7時に！" ],
+  "questions": [
+    { "q": "Ken は明日どこに行く？", "correct": { "t": "市場" }, "wrong": [ { "t": "郵便局" }, { "t": "駅" }, { "t": "学校" } ], "basis": "Domani vado al mercato. E tu?", "expl": "al mercato＝市場へ。" },
+    { "q": "Maria はどこに行く？", "correct": { "t": "郵便局" }, "wrong": [ { "t": "市場" }, { "t": "駅" }, { "t": "家" } ], "basis": "Vado alla posta. Paolo e Anna vanno al cinema.", "expl": "alla posta＝郵便局へ。" },
+    { "q": "Paolo と Anna はどこに行く？", "correct": { "t": "映画館" }, "wrong": [ { "t": "郵便局" }, { "t": "市場" }, { "t": "駅" } ], "basis": "Vado alla posta. Paolo e Anna vanno al cinema.", "expl": "vanno al cinema＝映画館に行く。" }
+  ]
+}},
+{"id":"it_a1_22","src":"app","data":{
+  "lang": "it", "kind": "lesson", "genre": "レッスン", "title": "イタリア語文法レッスンA1", "exam": "", "level": "A1",
+  "topic": "venire と da＋冠詞・国名（Vengo dal Giappone.）",
+  "words": [
+    { "word": "venire", "meaning": "来る" },
+    { "word": "il Giappone", "meaning": "日本" },
+    { "word": "la Francia", "meaning": "フランス" },
+    { "word": "l'Italia", "meaning": "(f) イタリア" },
+    { "word": "il ristorante", "meaning": "レストラン" },
+    { "word": "l'ufficio", "meaning": "(m) 会社・事務所" }
+  ],
+  "grammar": {
+    "points": [
+      "venire（来る）は不規則：vengo, vieni, viene, veniamo, venite, vengono。",
+      "da は「〜から」。定冠詞と1語になる：da + il = dal、da + la = dalla、da + l' = dall'。",
+      "出身は venire da ＋国：Vengo dal Giappone.＝日本から来た（日本の出身だ）。国名には冠詞が付くので dal / dalla / dall' になる。",
+      "「〜に住む」「〜で」は in ＋国（冠詞なし）：in Italia、in Giappone、in Francia。",
+      "「どこから？」は Da dove ...?：Da dove vieni?＝どこから来たの？"
+    ],
+    "tables": [
+      { "title": "venire の現在形", "head": [ "主語", "venire" ], "cols": [ 0, 1 ], "rows": [
+        [ "io", "vengo" ],
+        [ "tu", "vieni" ],
+        [ "lui / lei / Lei", "viene" ],
+        [ "noi", "veniamo" ],
+        [ "voi", "venite" ],
+        [ "loro", "vengono" ]
+      ] },
+      { "title": "国名と前置詞", "head": [ "国", "〜から（da）", "〜に・〜で（in）" ], "cols": [ 0, 1, 2 ], "rows": [
+        [ "il Giappone", "dal Giappone", "in Giappone" ],
+        [ "la Francia", "dalla Francia", "in Francia" ],
+        [ "l'Italia", "dall'Italia", "in Italia" ]
+      ] }
+    ],
+    "examples": [
+      { "t": "Vengo dal Giappone.", "ja": "私は日本から来た。" },
+      { "t": "Maria viene dall'Italia.", "ja": "マリアはイタリアの出身だ。" },
+      { "t": "Paolo viene dall'ufficio.", "ja": "パオロは会社から来る。" }
+    ]
+  },
+  "grammarQs": [
+    { "q": "（　）dal Giappone.（私は）に入るのは？", "correct": { "t": "Vengo" }, "wrong": [ { "t": "Vieni" }, { "t": "Viene" }, { "t": "Vengono" } ], "expl": "io の形は vengo。" },
+    { "q": "Maria（　）dall'Italia. に入るのは？", "correct": { "t": "viene" }, "wrong": [ { "t": "vieni" }, { "t": "vengo" }, { "t": "venite" } ], "expl": "lei の形は viene。" },
+    { "q": "Paolo viene（　）ufficio. に入るのは？", "correct": { "t": "dall'" }, "wrong": [ { "t": "dal" }, { "t": "dalla" }, { "t": "dallo" } ], "expl": "l'ufficio なので da + l' = dall'。" },
+    { "q": "Vengo（　）Francia. に入るのは？", "correct": { "t": "dalla" }, "wrong": [ { "t": "dal" }, { "t": "da" }, { "t": "dall'" } ], "expl": "la Francia なので da + la = dalla。" },
+    { "q": "Abito（　）Italia. に入るのは？", "correct": { "t": "in" }, "wrong": [ { "t": "a" }, { "t": "dall'" }, { "t": "alla" } ], "expl": "国に住むときは in ＋国（冠詞なし）。" },
+    { "q": "「私たちは日本の出身だ。」は？", "correct": { "t": "Veniamo dal Giappone." }, "wrong": [ { "t": "Veniamo da Giappone." }, { "t": "Venite dal Giappone." }, { "t": "Veniamo dalla Giappone." } ], "expl": "noi の形は veniamo。il Giappone なので dal。" },
+    { "q": "（　）dove vieni? — Dal Giappone. に入るのは？", "correct": { "t": "Da" }, "wrong": [ { "t": "Dal" }, { "t": "A" }, { "t": "In" } ], "expl": "「どこから？」は Da dove。dove には冠詞がないので da のまま。" },
+    { "q": "まちがっているのはどれ？", "correct": { "t": "Vengono da il ristorante." }, "wrong": [ { "t": "Vengo dall'ufficio." }, { "t": "Anna viene dalla Francia." }, { "t": "Abito in Giappone." } ], "expl": "da + il は1語にして dal：Vengono dal ristorante." }
+  ],
+  "speakers": [ "Anna", "Ken", "Anna", "Ken", "Anna", "Ken" ],
+  "paragraphs": [ "Ciao! Da dove vieni?", "Vengo dal Giappone. E tu?", "Vengo dalla Francia, ma abito in Italia.", "Paolo viene dall'ufficio?", "No, viene dal ristorante. Lavora lì.", "Anche mio fratello lavora in un ristorante." ],
+  "ja": [ "こんにちは！どこから来たの？", "日本から来たよ。きみは？", "フランスから来たの。でも、イタリアに住んでるわ。", "パオロは会社から来るの？", "ううん、レストランから来るの。そこで働いてるのよ。", "ぼくの兄弟もレストランで働いてるよ。" ],
+  "questions": [
+    { "q": "Ken はどこの出身？", "correct": { "t": "日本" }, "wrong": [ { "t": "イタリア" }, { "t": "フランス" }, { "t": "言っていない" } ], "basis": "Vengo dal Giappone. E tu?", "expl": "Vengo dal Giappone.＝日本から来た。" },
+    { "q": "Anna について正しいのは？", "correct": { "t": "フランスの出身で、イタリアに住んでいる" }, "wrong": [ { "t": "イタリアの出身で、フランスに住んでいる" }, { "t": "日本の出身で、イタリアに住んでいる" }, { "t": "フランスの出身で、フランスに住んでいる" } ], "basis": "Vengo dalla Francia, ma abito in Italia.", "expl": "dalla Francia＝フランスから、abito in Italia＝イタリアに住んでいる。" },
+    { "q": "Paolo はどこで働いている？", "correct": { "t": "レストラン" }, "wrong": [ { "t": "会社" }, { "t": "郵便局" }, { "t": "市場" } ], "basis": "No, viene dal ristorante. Lavora lì.", "expl": "dal ristorante＝レストランから、Lavora lì.＝そこで働いている。" }
+  ]
+}},
+{"id":"it_a1_23","src":"app","data":{
+  "lang": "it", "kind": "lesson", "genre": "レッスン", "title": "イタリア語文法レッスンA1", "exam": "", "level": "A1",
+  "topic": "部分冠詞（del pane, della marmellata）",
+  "words": [
+    { "word": "l'acqua", "meaning": "(f) 水" },
+    { "word": "il formaggio", "meaning": "チーズ" },
+    { "word": "l'insalata", "meaning": "(f) サラダ" },
+    { "word": "il riso", "meaning": "米・ごはん" },
+    { "word": "lo zucchero", "meaning": "砂糖" },
+    { "word": "la marmellata", "meaning": "ジャム" }
+  ],
+  "grammar": {
+    "points": [
+      "di ＋定冠詞で「いくらかの」を表す（部分冠詞）：del pane＝（いくらかの）パン。",
+      "形は定冠詞で決まる：il → del、lo → dello、l' → dell'、la → della。",
+      "複数の i / gli / le は dei / degli / delle＝「いくつかの」：delle mele。",
+      "否定文では付けない：Non mangio riso.＝私はごはんを食べない。",
+      "「〜が好き」は定冠詞：Mi piace il formaggio.（del は使わない）。"
+    ],
+    "tables": [
+      { "title": "部分冠詞", "head": [ "定冠詞", "部分冠詞", "例" ], "cols": [ 0, 1, 2 ], "rows": [
+        [ "il", "del", "del pane" ],
+        [ "lo", "dello", "dello zucchero" ],
+        [ "l'", "dell'", "dell'acqua" ],
+        [ "la", "della", "della marmellata" ],
+        [ "i", "dei", "dei libri" ],
+        [ "le", "delle", "delle mele" ]
+      ] }
+    ],
+    "examples": [
+      { "t": "La mattina mangio del pane e della marmellata.", "ja": "朝、私はパンとジャムを食べる。" },
+      { "t": "Compro dello zucchero.", "ja": "砂糖を買う。" },
+      { "t": "Non mangio riso.", "ja": "私はごはんを食べない。" }
+    ]
+  },
+  "grammarQs": [
+    { "q": "Mangio（　）pane. に入るのは？", "correct": { "t": "del" }, "wrong": [ { "t": "della" }, { "t": "dello" }, { "t": "dell'" } ], "expl": "il pane なので del。" },
+    { "q": "Mangio（　）marmellata. に入るのは？", "correct": { "t": "della" }, "wrong": [ { "t": "del" }, { "t": "dello" }, { "t": "delle" } ], "expl": "la marmellata なので della。" },
+    { "q": "Compro（　）zucchero. に入るのは？", "correct": { "t": "dello" }, "wrong": [ { "t": "del" }, { "t": "della" }, { "t": "dell'" } ], "expl": "lo zucchero なので dello。" },
+    { "q": "Compro（　）acqua. に入るのは？", "correct": { "t": "dell'" }, "wrong": [ { "t": "della" }, { "t": "del" }, { "t": "dello" } ], "expl": "l'acqua なので dell'。" },
+    { "q": "La mattina mangio（　）insalata. に入るのは？", "correct": { "t": "dell'" }, "wrong": [ { "t": "del" }, { "t": "dello" }, { "t": "dei" } ], "expl": "l'insalata なので dell'。" },
+    { "q": "「私はごはんを食べない。」は？", "correct": { "t": "Non mangio riso." }, "wrong": [ { "t": "Non mangio dello riso." }, { "t": "Non mangio della riso." }, { "t": "Mangio non riso." } ], "expl": "否定文では部分冠詞を付けない。non は動詞の前。" },
+    { "q": "「私はチーズが好きだ。」は？", "correct": { "t": "Mi piace il formaggio." }, "wrong": [ { "t": "Mi piace dello formaggio." }, { "t": "Mi piacciono il formaggio." }, { "t": "Mi piace la formaggio." } ], "expl": "「〜が好き」は定冠詞。formaggio は男性の単数なので il、動詞は piace。" },
+    { "q": "まちがっているのはどれ？", "correct": { "t": "Compro della pane." }, "wrong": [ { "t": "Compro del formaggio." }, { "t": "Mangio della marmellata." }, { "t": "Non mangio riso." } ], "expl": "il pane なので del pane。" }
+  ],
+  "speakers": [ "Maria", "Ken", "Maria", "Ken", "Maria", "Ken" ],
+  "paragraphs": [ "Ken, mangi del riso la mattina?", "No, la mattina non mangio riso. Mangio del pane e della marmellata.", "Io mangio del pane e del formaggio.", "E la sera?", "La sera mangio del pesce e dell'insalata.", "La sera io mangio del riso." ],
+  "ja": [ "ケン、朝はごはんを食べる？", "ううん、朝はごはんを食べないよ。パンとジャムを食べるんだ。", "私はパンとチーズを食べるわ。", "じゃあ、夜は？", "夜は魚とサラダを食べるの。", "ぼくは夜にごはんを食べるよ。" ],
+  "questions": [
+    { "q": "Ken は朝、何を食べる？", "correct": { "t": "パンとジャム" }, "wrong": [ { "t": "ごはん" }, { "t": "パンとチーズ" }, { "t": "魚とサラダ" } ], "basis": "No, la mattina non mangio riso. Mangio del pane e della marmellata.", "expl": "del pane e della marmellata＝パンとジャム。" },
+    { "q": "Maria は朝、何を食べる？", "correct": { "t": "パンとチーズ" }, "wrong": [ { "t": "パンとジャム" }, { "t": "ごはん" }, { "t": "魚とサラダ" } ], "basis": "Io mangio del pane e del formaggio.", "expl": "del pane e del formaggio＝パンとチーズ。" },
+    { "q": "Maria は夜、何を食べる？", "correct": { "t": "魚とサラダ" }, "wrong": [ { "t": "ごはん" }, { "t": "パンとチーズ" }, { "t": "パンとジャム" } ], "basis": "La sera mangio del pesce e dell'insalata.", "expl": "del pesce e dell'insalata＝魚とサラダ。" }
+  ]
+}},
+{"id":"it_a1_24","src":"app","data":{
+  "lang": "it", "kind": "lesson", "genre": "レッスン", "title": "イタリア語文法レッスンA1", "exam": "", "level": "A1",
+  "topic": "量の表現（un chilo di mele）",
+  "words": [
+    { "word": "un po'", "meaning": "少し" },
+    { "word": "una bottiglia", "meaning": "びん・ボトル" },
+    { "word": "un chilo", "meaning": "1キロ" },
+    { "word": "un bicchiere", "meaning": "コップ・グラス" },
+    { "word": "troppo", "meaning": "〜すぎる・多すぎる" },
+    { "word": "l'euro", "meaning": "(m) ユーロ" }
+  ],
+  "grammar": {
+    "points": [
+      "量を表す語＋di＋名詞。di の後ろには冠詞を付けない：un chilo di mele、una bottiglia di latte。",
+      "母音の前では di が d' になることが多い：una bottiglia d'acqua。",
+      "「少しの〜」は un po' di：un po' di pane。",
+      "名詞の前の molto（たくさんの）・troppo（多すぎる）は名詞に合わせる：molta acqua、molti libri、troppo zucchero、troppa marmellata。",
+      "形容詞の前の molto・troppo は形が変わらない：molto cara、troppo caro。",
+      "euro は複数でも同じ形：cinque euro。値段をたずねるときは Quant'è?（いくらですか。セット表現）。"
+    ],
+    "tables": [
+      { "title": "量の表現", "head": [ "形", "意味" ], "cols": [ 0 ], "rows": [
+        [ "un po' di pane", "少しのパン" ],
+        [ "una bottiglia d'acqua", "水1本" ],
+        [ "un chilo di mele", "りんご1キロ" ],
+        [ "un bicchiere di latte", "牛乳1杯" ],
+        [ "molta acqua", "たくさんの水" ],
+        [ "troppo zucchero", "多すぎる砂糖" ]
+      ] }
+    ],
+    "examples": [
+      { "t": "Una bottiglia d'acqua e un chilo di mele, per favore.", "ja": "水を1本とりんごを1キロ、お願いします。" },
+      { "t": "Quant'è? — Cinque euro.", "ja": "いくらですか？ — 5ユーロです。" },
+      { "t": "Mangio troppo zucchero.", "ja": "私は砂糖をとりすぎている。" }
+    ]
+  },
+  "grammarQs": [
+    { "q": "una bottiglia（　）acqua に入るのは？", "correct": { "t": "d'" }, "wrong": [ { "t": "dell'" }, { "t": "della" }, { "t": "l'" } ], "expl": "量の表現の後は di（母音の前で d'）。冠詞は付けない。" },
+    { "q": "un chilo（　）mele に入るのは？", "correct": { "t": "di" }, "wrong": [ { "t": "delle" }, { "t": "dei" }, { "t": "le" } ], "expl": "un chilo di ＋名詞。冠詞は付けない。" },
+    { "q": "Compro（　）acqua.（たくさんの）に入るのは？", "correct": { "t": "molta" }, "wrong": [ { "t": "molto" }, { "t": "molti" }, { "t": "molte" } ], "expl": "acqua は女性の単数なので molta。" },
+    { "q": "Mangio（　）zucchero.（多すぎる）に入るのは？", "correct": { "t": "troppo" }, "wrong": [ { "t": "troppa" }, { "t": "troppi" }, { "t": "troppe" } ], "expl": "zucchero は男性の単数なので troppo。" },
+    { "q": "un po'（　）pane に入るのは？", "correct": { "t": "di" }, "wrong": [ { "t": "della" }, { "t": "dello" }, { "t": "a" } ], "expl": "「少しの〜」は un po' di。" },
+    { "q": "「牛乳を1杯ください。」は？", "correct": { "t": "Un bicchiere di latte, per favore." }, "wrong": [ { "t": "Un bicchiere latte, per favore." }, { "t": "Un bicchiere di il latte, per favore." }, { "t": "Una bicchiere di latte, per favore." } ], "expl": "un bicchiere di ＋名詞。bicchiere は男性名詞なので un。" },
+    { "q": "Cinque（　）.（5ユーロ）に入るのは？", "correct": { "t": "euro" }, "wrong": [ { "t": "euri" }, { "t": "euros" }, { "t": "l'euro" } ], "expl": "euro は複数でも同じ形。" },
+    { "q": "まちがっているのはどれ？", "correct": { "t": "un chilo delle mele" }, "wrong": [ { "t": "una bottiglia d'acqua" }, { "t": "un po' di formaggio" }, { "t": "troppa marmellata" } ], "expl": "量の表現の後は冠詞を付けない：un chilo di mele。" }
+  ],
+  "speakers": [ "Ken", "Anna", "Ken", "Anna", "Ken", "Anna" ],
+  "paragraphs": [ "Buongiorno! Un chilo di mele, per favore.", "Ecco le mele.", "E una bottiglia d'acqua e un po' di formaggio.", "Ecco l'acqua e il formaggio.", "Grazie. Quant'è?", "Dieci euro." ],
+  "ja": [ "こんにちは！りんごを1キロお願いします。", "はい、りんごです。", "それと、水を1本とチーズを少し。", "はい、水とチーズです。", "ありがとう。いくらですか？", "10ユーロです。" ],
+  "questions": [
+    { "q": "Ken はりんごをどれだけ買う？", "correct": { "t": "1キロ" }, "wrong": [ { "t": "2キロ" }, { "t": "少し" }, { "t": "1個" } ], "basis": "Buongiorno! Un chilo di mele, per favore.", "expl": "un chilo di mele＝りんご1キロ。" },
+    { "q": "りんごのほかに Ken が買うのは？", "correct": { "t": "水1本と少しのチーズ" }, "wrong": [ { "t": "水1本とパン" }, { "t": "牛乳1杯と少しのチーズ" }, { "t": "チーズ1キロ" } ], "basis": "E una bottiglia d'acqua e un po' di formaggio.", "expl": "una bottiglia d'acqua＝水1本、un po' di formaggio＝少しのチーズ。" },
+    { "q": "全部でいくら？", "correct": { "t": "10ユーロ" }, "wrong": [ { "t": "5ユーロ" }, { "t": "8ユーロ" }, { "t": "1ユーロ" } ], "basis": "Dieci euro.", "expl": "dieci＝10。" }
+  ]
+}},
+{"id":"it_a1_25","src":"app","data":{
+  "lang": "it", "kind": "lesson", "genre": "レッスン", "title": "イタリア語文法レッスンA1", "exam": "", "level": "A1", "review": true,
+  "topic": "読解の回（第21〜24回）",
+  "words": [
+    { "word": "andare", "meaning": "行く", "review": true },
+    { "word": "il mercato", "meaning": "市場", "review": true },
+    { "word": "venire", "meaning": "来る", "review": true },
+    { "word": "la marmellata", "meaning": "ジャム", "review": true },
+    { "word": "un chilo", "meaning": "1キロ", "review": true },
+    { "word": "troppo", "meaning": "〜すぎる・多すぎる", "review": true }
+  ],
+  "grammar": {
+    "title": "復習",
+    "points": [
+      "andare（vado, vai, va ...）と venire（vengo, vieni, viene ...）は不規則。",
+      "a・in・da は定冠詞と1語になる：al mercato、nella borsa、dal Giappone。国に住むときは in ＋国（冠詞なし）。",
+      "部分冠詞 del / dello / dell' / della＝いくらかの。否定文では付けない。",
+      "量の表現＋di＋名詞（冠詞なし）：un chilo di mele、una bottiglia d'acqua。"
+    ],
+    "tables": [
+      { "title": "場所・量の表現", "head": [ "形", "意味" ], "cols": [ 0 ], "rows": [
+        [ "Vado al mercato.", "市場に行く。" ],
+        [ "Vengo dalla Francia.", "フランスから来た。" ],
+        [ "Abito in Italia.", "イタリアに住んでいる。" ],
+        [ "Compro del formaggio.", "チーズを買う。" ],
+        [ "due chili di mele", "りんご2キロ" ]
+      ] }
+    ],
+    "examples": [
+      { "t": "Vai alla stazione? — No, vado alla posta.", "ja": "駅に行くの？ — ううん、郵便局に行くの。" },
+      { "t": "Paolo viene dall'ufficio.", "ja": "パオロは会社から来る。" },
+      { "t": "Un po' di pane, per favore.", "ja": "パンを少しお願いします。" }
+    ]
+  },
+  "grammarQs": [
+    { "q": "Vado（　）stazione. に入るのは？", "correct": { "t": "alla" }, "wrong": [ { "t": "al" }, { "t": "allo" }, { "t": "alle" } ], "expl": "la stazione なので a + la = alla。" },
+    { "q": "Domani Paolo e Anna（　）al cinema. に入るのは？", "correct": { "t": "vanno" }, "wrong": [ { "t": "va" }, { "t": "vado" }, { "t": "andate" } ], "expl": "主語は「パオロとアンナ」＝loro なので vanno。" },
+    { "q": "Maria（　）dall'Italia. に入るのは？", "correct": { "t": "viene" }, "wrong": [ { "t": "vengo" }, { "t": "vieni" }, { "t": "vengono" } ], "expl": "lei の形は viene。" },
+    { "q": "Mangio（　）formaggio. に入るのは？", "correct": { "t": "del" }, "wrong": [ { "t": "della" }, { "t": "dello" }, { "t": "dei" } ], "expl": "il formaggio なので del。" },
+    { "q": "un chilo（　）riso に入るのは？", "correct": { "t": "di" }, "wrong": [ { "t": "del" }, { "t": "dello" }, { "t": "il" } ], "expl": "量の表現の後は di。冠詞は付けない。" },
+    { "q": "「私は日本の出身で、イタリアに住んでいる。」は？", "correct": { "t": "Vengo dal Giappone e abito in Italia." }, "wrong": [ { "t": "Vengo da Giappone e abito in Italia." }, { "t": "Vengo dal Giappone e abito a Italia." }, { "t": "Vieni dal Giappone e abito in Italia." } ], "expl": "il Giappone なので dal。国に住むときは in Italia。io の形は vengo。" },
+    { "q": "まちがっているのはどれ？", "correct": { "t": "Compro molto mele." }, "wrong": [ { "t": "Compro molte mele." }, { "t": "Non mangio pesce." }, { "t": "Vado al mercato." } ], "expl": "名詞の前の molto は名詞に合わせる。mele は女性の複数なので molte。" }
+  ],
+  "speakers": [ "Maria", "Ken", "Maria", "Ken", "Maria", "Ken" ],
+  "paragraphs": [ "Ken, dove vai?", "Vado al mercato. Vieni anche tu?", "Sì! Compro del formaggio e della marmellata.", "Io compro due chili di mele e una bottiglia d'acqua.", "Le mele sono care?", "No. Due chili di mele, cinque euro. Non è troppo caro!" ],
+  "ja": [ "ケン、どこに行くの？", "市場に行くよ。きみも来る？", "うん！チーズとジャムを買うわ。", "ぼくはりんごを2キロと水を1本買うよ。", "りんごは高い？", "ううん。りんご2キロで5ユーロ。高すぎないよ！" ],
+  "questions": [
+    { "q": "Ken はどこに行く？", "correct": { "t": "市場" }, "wrong": [ { "t": "駅" }, { "t": "郵便局" }, { "t": "映画館" } ], "basis": "Vado al mercato. Vieni anche tu?", "expl": "al mercato＝市場へ。" },
+    { "q": "Maria が買うのは？", "correct": { "t": "チーズとジャム" }, "wrong": [ { "t": "りんごと水" }, { "t": "パンとジャム" }, { "t": "チーズと水" } ], "basis": "Sì! Compro del formaggio e della marmellata.", "expl": "del formaggio e della marmellata＝チーズとジャム。" },
+    { "q": "りんごについて正しいのは？", "correct": { "t": "2キロで5ユーロ" }, "wrong": [ { "t": "1キロで5ユーロ" }, { "t": "2キロで10ユーロ" }, { "t": "高すぎる" } ], "basis": "No. Due chili di mele, cinque euro. Non è troppo caro!", "expl": "due chili di mele＝りんご2キロ、cinque euro＝5ユーロ。" }
+  ]
+}},
+{"id":"it_a1_26","src":"app","data":{
+  "lang": "it", "kind": "lesson", "genre": "レッスン", "title": "イタリア語文法レッスンA1", "exam": "", "level": "A1",
+  "topic": "fare（Faccio sport.）",
+  "words": [
+    { "word": "fare", "meaning": "する・作る" },
+    { "word": "lo sport", "meaning": "スポーツ" },
+    { "word": "la spesa", "meaning": "（食料品などの）買い物" },
+    { "word": "il fine settimana", "meaning": "週末" },
+    { "word": "una passeggiata", "meaning": "散歩" },
+    { "word": "il bel tempo", "meaning": "いい天気" }
+  ],
+  "grammar": {
+    "points": [
+      "fare（する・作る）は不規則：faccio, fai, fa, facciamo, fate, fanno。",
+      "fare を使う決まった言い方：fare sport（スポーツをする。冠詞なし）、fare la spesa（買い物をする）、fare una passeggiata（散歩する）。",
+      "天気は fa を使う：Fa bel tempo.＝いい天気だ（主語なし）。",
+      "「週末に」は il fine settimana（前置詞なし）。",
+      "「何をするの？」は Che cosa fai?（セット表現）。",
+      "Facciamo ...? は「〜しようか？」というさそいにもなる。"
+    ],
+    "tables": [
+      { "title": "fare の現在形", "head": [ "主語", "fare" ], "cols": [ 0, 1 ], "rows": [
+        [ "io", "faccio" ],
+        [ "tu", "fai" ],
+        [ "lui / lei / Lei", "fa" ],
+        [ "noi", "facciamo" ],
+        [ "voi", "fate" ],
+        [ "loro", "fanno" ]
+      ] }
+    ],
+    "examples": [
+      { "t": "Il fine settimana faccio sport.", "ja": "週末、私はスポーツをする。" },
+      { "t": "Fa bel tempo!", "ja": "いい天気だ！" },
+      { "t": "Facciamo una passeggiata?", "ja": "散歩しようか？" }
+    ]
+  },
+  "grammarQs": [
+    { "q": "Il fine settimana（　）sport.（私は）に入るのは？", "correct": { "t": "faccio" }, "wrong": [ { "t": "fai" }, { "t": "fa" }, { "t": "fanno" } ], "expl": "io の形は faccio。" },
+    { "q": "Noi（　）una passeggiata. に入るのは？", "correct": { "t": "facciamo" }, "wrong": [ { "t": "fate" }, { "t": "fanno" }, { "t": "faccio" } ], "expl": "noi の形は facciamo。" },
+    { "q": "Maria（　）la spesa. に入るのは？", "correct": { "t": "fa" }, "wrong": [ { "t": "fai" }, { "t": "fanno" }, { "t": "faccio" } ], "expl": "lei の形は fa。" },
+    { "q": "（　）la spesa oggi?（君たちは）に入るのは？", "correct": { "t": "Fate" }, "wrong": [ { "t": "Fai" }, { "t": "Facciamo" }, { "t": "Fanno" } ], "expl": "voi の形は fate。" },
+    { "q": "Paolo, che cosa（　）il fine settimana?（君は）に入るのは？", "correct": { "t": "fai" }, "wrong": [ { "t": "fa" }, { "t": "faccio" }, { "t": "fate" } ], "expl": "tu の形は fai。" },
+    { "q": "「今日はいい天気だ。」は？", "correct": { "t": "Oggi fa bel tempo." }, "wrong": [ { "t": "Oggi faccio bel tempo." }, { "t": "Oggi fanno bel tempo." }, { "t": "Oggi ha bel tempo." } ], "expl": "天気は主語なしで fa を使う。" },
+    { "q": "「週末、彼らは散歩する。」は？", "correct": { "t": "Il fine settimana fanno una passeggiata." }, "wrong": [ { "t": "Il fine settimana fa una passeggiata." }, { "t": "Il fine settimana fate una passeggiata." }, { "t": "Il fine settimana facciamo una passeggiata." } ], "expl": "loro の形は fanno。" },
+    { "q": "まちがっているのはどれ？", "correct": { "t": "Paolo fanno la spesa." }, "wrong": [ { "t": "Faccio sport." }, { "t": "Fate una passeggiata?" }, { "t": "Fa bel tempo." } ], "expl": "Paolo は lui なので fa：Paolo fa la spesa." }
+  ],
+  "speakers": [ "Anna", "Ken", "Anna", "Ken", "Anna", "Ken" ],
+  "paragraphs": [ "Ken, che cosa fai il fine settimana?", "La mattina faccio sport. La sera faccio la spesa.", "Oggi fa bel tempo! Facciamo una passeggiata?", "Sì! E Paolo e Maria?", "Oggi fanno la spesa al mercato.", "Allora facciamo una passeggiata alle cinque!" ],
+  "ja": [ "ケン、週末は何をするの？", "朝はスポーツをして、夜は買い物をするよ。", "今日はいい天気ね！散歩しない？", "いいね！パオロとマリアは？", "二人は今日、市場で買い物よ。", "じゃあ、5時に散歩しよう！（allora＝じゃあ。未習語）" ],
+  "questions": [
+    { "q": "Ken は週末の朝、何をする？", "correct": { "t": "スポーツ" }, "wrong": [ { "t": "買い物" }, { "t": "散歩" }, { "t": "料理" } ], "basis": "La mattina faccio sport. La sera faccio la spesa.", "expl": "La mattina faccio sport.＝朝はスポーツをする。" },
+    { "q": "Paolo と Maria は今日、何をする？", "correct": { "t": "市場で買い物をする" }, "wrong": [ { "t": "散歩をする" }, { "t": "スポーツをする" }, { "t": "映画館に行く" } ], "basis": "Oggi fanno la spesa al mercato.", "expl": "fanno la spesa al mercato＝市場で買い物をする。" },
+    { "q": "Ken と Anna は何時に散歩する？", "correct": { "t": "5時" }, "wrong": [ { "t": "6時" }, { "t": "7時" }, { "t": "朝" } ], "basis": "Allora facciamo una passeggiata alle cinque!", "expl": "alle cinque＝5時に。" }
+  ]
+}},
+{"id":"it_a1_27","src":"app","data":{
+  "lang": "it", "kind": "lesson", "genre": "レッスン", "title": "イタリア語文法レッスンA1", "exam": "", "level": "A1",
+  "topic": "-ere動詞・-ire動詞（Finisco il lavoro.）",
+  "words": [
+    { "word": "finire", "meaning": "終える" },
+    { "word": "capire", "meaning": "わかる・理解する" },
+    { "word": "il lavoro", "meaning": "仕事" },
+    { "word": "la torta", "meaning": "ケーキ" },
+    { "word": "il regalo", "meaning": "プレゼント" },
+    { "word": "insieme", "meaning": "いっしょに" }
+  ],
+  "grammar": {
+    "points": [
+      "-ere 動詞の語尾：-o / -i / -e / -iamo / -ete / -ono（見本は prendere＝取る。単語は第31回）。",
+      "-ire 動詞の語尾：-o / -i / -e / -iamo / -ite / -ono（見本は dormire＝眠る。単語は第33回）。",
+      "-are 動詞とくらべると、lui / lei は -e、loro は -ono になる。",
+      "finire・capire などは io・tu・lui・loro の形で -isc- が入る：finisco, finisci, finisce, finiamo, finite, finiscono。",
+      "-isc- の読み方：finisco は「フィニスコ」、finisci は「フィニッシ」。"
+    ],
+    "tables": [
+      { "title": "-ere・-ire 動詞の現在形", "head": [ "主語", "prendere", "dormire", "finire" ], "cols": [ 0, 1, 2, 3 ], "rows": [
+        [ "io", "prendo", "dormo", "finisco" ],
+        [ "tu", "prendi", "dormi", "finisci" ],
+        [ "lui / lei / Lei", "prende", "dorme", "finisce" ],
+        [ "noi", "prendiamo", "dormiamo", "finiamo" ],
+        [ "voi", "prendete", "dormite", "finite" ],
+        [ "loro", "prendono", "dormono", "finiscono" ]
+      ] }
+    ],
+    "examples": [
+      { "t": "Finisco il lavoro alle sei.", "ja": "私は6時に仕事を終える。" },
+      { "t": "Non capisco!", "ja": "わからない！" },
+      { "t": "Compriamo un regalo insieme.", "ja": "いっしょにプレゼントを買おう。" }
+    ]
+  },
+  "grammarQs": [
+    { "q": "Paolo（　）il lavoro alle sette. に入るのは？", "correct": { "t": "finisce" }, "wrong": [ { "t": "finisci" }, { "t": "finisco" }, { "t": "finiscono" } ], "expl": "lui の形は finisce。" },
+    { "q": "Non（　）.（私はわからない）に入るのは？", "correct": { "t": "capisco" }, "wrong": [ { "t": "capisci" }, { "t": "capisce" }, { "t": "capiamo" } ], "expl": "io の形は capisco。" },
+    { "q": "（　）l'italiano?（君たちはわかる？）に入るのは？", "correct": { "t": "Capite" }, "wrong": [ { "t": "Capiscite" }, { "t": "Capiscete" }, { "t": "Capisci" } ], "expl": "voi の形は capite。noi・voi には -isc- が入らない。" },
+    { "q": "Loro（　）il lavoro.（終える）に入るのは？", "correct": { "t": "finiscono" }, "wrong": [ { "t": "finono" }, { "t": "finisciono" }, { "t": "finisce" } ], "expl": "loro の形は finiscono。" },
+    { "q": "Io（　）molto.（dormire＝眠る）に入るのは？", "correct": { "t": "dormo" }, "wrong": [ { "t": "dormi" }, { "t": "dorme" }, { "t": "dormisco" } ], "expl": "dormire は -isc- が入らない。io の形は dormo。" },
+    { "q": "Noi（　）un caffè.（prendere＝取る・飲む）に入るのは？", "correct": { "t": "prendiamo" }, "wrong": [ { "t": "prendete" }, { "t": "prendono" }, { "t": "prendo" } ], "expl": "noi の語尾は -iamo。" },
+    { "q": "「私たちはいっしょにプレゼントを買う。」は？", "correct": { "t": "Compriamo un regalo insieme." }, "wrong": [ { "t": "Comprate un regalo insieme." }, { "t": "Compriamo una regalo insieme." }, { "t": "Compramo un regalo insieme." } ], "expl": "noi の形は compriamo。regalo は男性名詞なので un。" },
+    { "q": "まちがっているのはどれ？", "correct": { "t": "Maria capie l'italiano." }, "wrong": [ { "t": "Capisci l'italiano?" }, { "t": "Finiamo il lavoro." }, { "t": "Paolo dorme." } ], "expl": "capire には -isc- が入る：Maria capisce l'italiano." }
+  ],
+  "speakers": [ "Maria", "Ken", "Maria", "Ken", "Maria", "Ken" ],
+  "paragraphs": [ "Ken, a che ora finisci il lavoro oggi?", "Finisco alle sei.", "Alle sette compriamo una torta e un regalo insieme?", "Sì! E Paolo?", "Paolo finisce alle otto. Lavora molto!", "Ah, capisco." ],
+  "ja": [ "ケン、今日は何時に仕事が終わるの？", "6時に終わるよ。", "7時に、いっしょにケーキとプレゼントを買わない？", "いいよ！パオロは？", "パオロは8時に終わるの。よく働くのよ！", "ああ、なるほど。" ],
+  "questions": [
+    { "q": "Ken は何時に仕事を終える？", "correct": { "t": "6時" }, "wrong": [ { "t": "7時" }, { "t": "8時" }, { "t": "5時" } ], "basis": "Finisco alle sei.", "expl": "Finisco alle sei.＝6時に終える。" },
+    { "q": "7時に Maria と Ken は何をする？", "correct": { "t": "ケーキとプレゼントを買う" }, "wrong": [ { "t": "ケーキを作る" }, { "t": "仕事を終える" }, { "t": "パオロと食べる" } ], "basis": "Alle sette compriamo una torta e un regalo insieme?", "expl": "compriamo una torta e un regalo＝ケーキとプレゼントを買う。" },
+    { "q": "Paolo について正しいのは？", "correct": { "t": "8時に仕事を終える" }, "wrong": [ { "t": "6時に仕事を終える" }, { "t": "7時に仕事を終える" }, { "t": "あまり働かない" } ], "basis": "Paolo finisce alle otto. Lavora molto!", "expl": "finisce alle otto＝8時に終える。" }
+  ]
+}},
+{"id":"it_a1_28","src":"app","data":{
+  "lang": "it", "kind": "lesson", "genre": "レッスン", "title": "イタリア語文法レッスンA1", "exam": "", "level": "A1",
+  "topic": "volere・potere（Voglio visitare il museo.）",
+  "words": [
+    { "word": "volere", "meaning": "〜したい・ほしい" },
+    { "word": "potere", "meaning": "〜できる・〜してもいい" },
+    { "word": "visitare", "meaning": "訪れる・見学する" },
+    { "word": "la foto", "meaning": "写真（複数も le foto）" },
+    { "word": "il museo", "meaning": "美術館・博物館" },
+    { "word": "entrare", "meaning": "入る" }
+  ],
+  "grammar": {
+    "points": [
+      "volere（〜したい）と potere（〜できる）は不規則。",
+      "後ろに動詞の原形（不定詞）を置く：Voglio visitare il museo.＝美術館に行きたい。",
+      "Posso ...? は「〜してもいい？」と許可をたずねる言い方：Posso entrare?＝入ってもいい？",
+      "ていねいに頼むときは Vorrei ＋名詞（セット表現）：Vorrei un caffè, per favore.＝コーヒーをお願いします。",
+      "「写真を撮る」は fare una foto。foto は女性名詞で、複数も同じ形。"
+    ],
+    "tables": [
+      { "title": "volere・potere の現在形", "head": [ "主語", "volere", "potere" ], "cols": [ 0, 1, 2 ], "rows": [
+        [ "io", "voglio", "posso" ],
+        [ "tu", "vuoi", "puoi" ],
+        [ "lui / lei / Lei", "vuole", "può" ],
+        [ "noi", "vogliamo", "possiamo" ],
+        [ "voi", "volete", "potete" ],
+        [ "loro", "vogliono", "possono" ]
+      ] }
+    ],
+    "examples": [
+      { "t": "Voglio visitare il museo.", "ja": "美術館に行きたい。" },
+      { "t": "Posso fare una foto?", "ja": "写真を撮ってもいいですか？" },
+      { "t": "Vorrei un caffè, per favore.", "ja": "コーヒーをお願いします。" }
+    ]
+  },
+  "grammarQs": [
+    { "q": "（　）visitare il museo.（私は〜したい）に入るのは？", "correct": { "t": "Voglio" }, "wrong": [ { "t": "Vuoi" }, { "t": "Vuole" }, { "t": "Vogliono" } ], "expl": "io の形は voglio。" },
+    { "q": "（　）entrare?（私は入ってもいい？）に入るのは？", "correct": { "t": "Posso" }, "wrong": [ { "t": "Puoi" }, { "t": "Può" }, { "t": "Possono" } ], "expl": "io の形は posso。" },
+    { "q": "Maria（　）fare una foto.（〜したい）に入るのは？", "correct": { "t": "vuole" }, "wrong": [ { "t": "vuoi" }, { "t": "voglio" }, { "t": "vogliamo" } ], "expl": "lei の形は vuole。" },
+    { "q": "Noi non（　）entrare.（〜できる）に入るのは？", "correct": { "t": "possiamo" }, "wrong": [ { "t": "potiamo" }, { "t": "possono" }, { "t": "potete" } ], "expl": "noi の形は possiamo。" },
+    { "q": "Volete（　）il museo? に入るのは？", "correct": { "t": "visitare" }, "wrong": [ { "t": "visitate" }, { "t": "visitiamo" }, { "t": "visita" } ], "expl": "volere の後ろは動詞の原形。" },
+    { "q": "「（私が）写真を撮ってもいいですか？」は？", "correct": { "t": "Posso fare una foto?" }, "wrong": [ { "t": "Posso faccio una foto?" }, { "t": "Puoi fare una foto?" }, { "t": "Posso fare un foto?" } ], "expl": "Posso ＋原形。foto は女性名詞なので una。" },
+    { "q": "「コーヒーをお願いします。」（ていねいに）は？", "correct": { "t": "Vorrei un caffè, per favore." }, "wrong": [ { "t": "Vorrei una caffè, per favore." }, { "t": "Vorrei di un caffè, per favore." }, { "t": "Vorrei caffè un, per favore." } ], "expl": "Vorrei ＋名詞。caffè は男性名詞なので un。" },
+    { "q": "まちがっているのはどれ？", "correct": { "t": "Possono entrano." }, "wrong": [ { "t": "Vuoi mangiare?" }, { "t": "Posso entrare?" }, { "t": "Vogliamo visitare Roma." } ], "expl": "potere の後ろは原形：Possono entrare." }
+  ],
+  "speakers": [ "Ken", "Anna", "Ken", "Paolo", "Anna", "Paolo" ],
+  "paragraphs": [ "Anna, vuoi visitare il museo oggi?", "Sì, voglio visitare il museo!", "Buongiorno! Possiamo entrare?", "Sì, entrate pure!", "Posso fare una foto?", "No, non potete fare foto qui." ],
+  "ja": [ "アンナ、今日、美術館に行きたい？", "うん、美術館に行きたい！", "こんにちは！入ってもいいですか？", "はい、どうぞお入りください！（entrate pure＝どうぞ入って。命令形は第36回で学ぶ。ここではセット表現）", "写真を撮ってもいいですか？", "いいえ、ここでは写真は撮れません。" ],
+  "questions": [
+    { "q": "Anna は今日、何をしたい？", "correct": { "t": "美術館に行く" }, "wrong": [ { "t": "写真を撮る" }, { "t": "映画館に行く" }, { "t": "家にいる" } ], "basis": "Sì, voglio visitare il museo!", "expl": "voglio visitare il museo＝美術館に行きたい。" },
+    { "q": "Ken と Anna は美術館に入れる？", "correct": { "t": "入れる" }, "wrong": [ { "t": "入れない" }, { "t": "Ken だけ入れる" }, { "t": "言っていない" } ], "basis": "Sì, entrate pure!", "expl": "Sì＝はい。entrate pure＝どうぞ入ってください。" },
+    { "q": "美術館で写真は撮れる？", "correct": { "t": "撮れない" }, "wrong": [ { "t": "撮れる" }, { "t": "Anna だけ撮れる" }, { "t": "言っていない" } ], "basis": "No, non potete fare foto qui.", "expl": "non potete fare foto qui＝ここでは写真を撮れない。" }
+  ]
+}},
+{"id":"it_a1_29","src":"app","data":{
+  "lang": "it", "kind": "lesson", "genre": "レッスン", "title": "イタリア語文法レッスンA1", "exam": "", "level": "A1",
+  "topic": "dovere・bisogna（Devo tornare presto.）",
+  "words": [
+    { "word": "dovere", "meaning": "〜しなければならない" },
+    { "word": "bisogna", "meaning": "〜する必要がある" },
+    { "word": "tornare", "meaning": "帰る・もどる" },
+    { "word": "presto", "meaning": "早く" },
+    { "word": "tardi", "meaning": "遅く" },
+    { "word": "il treno", "meaning": "電車" }
+  ],
+  "grammar": {
+    "points": [
+      "dovere（〜しなければならない）は不規則：devo, devi, deve, dobbiamo, dovete, devono。",
+      "volere・potere と同じく、後ろに動詞の原形を置く：Devo tornare presto.＝早く帰らなければならない。",
+      "bisogna ＋原形＝「〜する必要がある」。主語を言わず、形も変わらない：Bisogna studiare.",
+      "bisogna は「（だれでも）〜しなければならない」という一般的な言い方。",
+      "「電車で」は in treno（冠詞なし）：tornare in treno＝電車で帰る。"
+    ],
+    "tables": [
+      { "title": "dovere の現在形", "head": [ "主語", "dovere" ], "cols": [ 0, 1 ], "rows": [
+        [ "io", "devo" ],
+        [ "tu", "devi" ],
+        [ "lui / lei / Lei", "deve" ],
+        [ "noi", "dobbiamo" ],
+        [ "voi", "dovete" ],
+        [ "loro", "devono" ]
+      ] }
+    ],
+    "examples": [
+      { "t": "Devo tornare presto.", "ja": "早く帰らなければならない。" },
+      { "t": "Domani Paolo deve lavorare.", "ja": "明日、パオロは働かなければならない。" },
+      { "t": "Bisogna studiare molto.", "ja": "たくさん勉強する必要がある。" }
+    ]
+  },
+  "grammarQs": [
+    { "q": "（　）tornare presto.（私は〜しなければならない）に入るのは？", "correct": { "t": "Devo" }, "wrong": [ { "t": "Devi" }, { "t": "Deve" }, { "t": "Devono" } ], "expl": "io の形は devo。" },
+    { "q": "Paolo（　）lavorare oggi. に入るのは？", "correct": { "t": "deve" }, "wrong": [ { "t": "devi" }, { "t": "devo" }, { "t": "dobbiamo" } ], "expl": "lui の形は deve。" },
+    { "q": "Noi（　）finire il lavoro. に入るのは？", "correct": { "t": "dobbiamo" }, "wrong": [ { "t": "doviamo" }, { "t": "devono" }, { "t": "dovete" } ], "expl": "noi の形は dobbiamo。" },
+    { "q": "（　）studiare molto.（〜する必要がある・主語なし）に入るのは？", "correct": { "t": "Bisogna" }, "wrong": [ { "t": "Bisogno" }, { "t": "Bisognano" }, { "t": "Bisogni" } ], "expl": "bisogna は形が変わらない。" },
+    { "q": "Devi tornare（　）?（遅く）に入るのは？", "correct": { "t": "tardi" }, "wrong": [ { "t": "presto" }, { "t": "oggi" }, { "t": "domani" } ], "expl": "tardi＝遅く、presto＝早く。" },
+    { "q": "「明日、私たちは早く帰らなければならない。」は？", "correct": { "t": "Domani dobbiamo tornare presto." }, "wrong": [ { "t": "Domani dobbiamo tornare tardi." }, { "t": "Domani dobbiamo torniamo presto." }, { "t": "Domani dovete tornare presto." } ], "expl": "noi の形は dobbiamo。後ろは原形 tornare。presto＝早く。" },
+    { "q": "「彼らは電車で帰らなければならない。」は？", "correct": { "t": "Devono tornare in treno." }, "wrong": [ { "t": "Devono tornano in treno." }, { "t": "Deve tornare in treno." }, { "t": "Dovono tornare in treno." } ], "expl": "loro の形は devono。後ろは原形。" },
+    { "q": "まちがっているのはどれ？", "correct": { "t": "Bisogna noi tornare presto." }, "wrong": [ { "t": "Bisogna tornare presto." }, { "t": "Devi lavorare oggi?" }, { "t": "Devono finire il lavoro." } ], "expl": "bisogna には主語を付けない。「私たちは」と言うなら Dobbiamo tornare presto." }
+  ],
+  "speakers": [ "Maria", "Ken", "Maria", "Ken", "Maria", "Ken" ],
+  "paragraphs": [ "Ken, domani andiamo al cinema?", "No, domani devo lavorare.", "E oggi? Puoi venire?", "Sì, ma devo tornare presto.", "Il treno è alle cinque. Bisogna andare alla stazione presto.", "Sì! Andiamo alla stazione alle quattro." ],
+  "ja": [ "ケン、明日、映画館に行かない？", "ううん、明日は仕事なんだ。", "じゃあ、今日は？来られる？", "うん。でも、早く帰らないといけないんだ。", "電車は5時よ。早めに駅に行かないと。", "うん！4時に駅に行こう。" ],
+  "questions": [
+    { "q": "Ken は明日、何をしなければならない？", "correct": { "t": "働く" }, "wrong": [ { "t": "映画館に行く" }, { "t": "早く帰る" }, { "t": "駅に行く" } ], "basis": "No, domani devo lavorare.", "expl": "devo lavorare＝働かなければならない。" },
+    { "q": "今日の Ken について正しいのは？", "correct": { "t": "早く帰らなければならない" }, "wrong": [ { "t": "来られない" }, { "t": "遅く帰ってもいい" }, { "t": "働かなければならない" } ], "basis": "Sì, ma devo tornare presto.", "expl": "Sì（行ける）、ma devo tornare presto（でも早く帰らなければならない）。" },
+    { "q": "電車は何時？", "correct": { "t": "5時" }, "wrong": [ { "t": "4時" }, { "t": "6時" }, { "t": "7時" } ], "basis": "Il treno è alle cinque. Bisogna andare alla stazione presto.", "expl": "alle cinque＝5時に。4時は駅に行く時刻。" }
+  ]
+}},
+{"id":"it_a1_30","src":"app","data":{
+  "lang": "it", "kind": "lesson", "genre": "レッスン", "title": "イタリア語文法レッスンA1", "exam": "", "level": "A1", "review": true,
+  "topic": "読解の回（第26〜29回）",
+  "words": [
+    { "word": "fare", "meaning": "する・作る", "review": true },
+    { "word": "una passeggiata", "meaning": "散歩", "review": true },
+    { "word": "finire", "meaning": "終える", "review": true },
+    { "word": "insieme", "meaning": "いっしょに", "review": true },
+    { "word": "volere", "meaning": "〜したい・ほしい", "review": true },
+    { "word": "dovere", "meaning": "〜しなければならない", "review": true }
+  ],
+  "grammar": {
+    "title": "復習",
+    "points": [
+      "fare：faccio, fai, fa, facciamo, fate, fanno。fare sport / fare la spesa / fare una passeggiata、Fa bel tempo.",
+      "-ere 動詞は -e / -ete / -ono、-ire 動詞は -e / -ite / -ono。finire・capire は -isc- が入る（finisco, capisce）。",
+      "volere（〜したい）・potere（〜できる）・dovere（〜しなければならない）＋動詞の原形。",
+      "bisogna ＋原形＝〜する必要がある（主語なし）。"
+    ],
+    "tables": [
+      { "title": "動詞の現在形", "head": [ "主語", "fare", "volere", "potere", "dovere" ], "cols": [ 0, 1, 2, 3, 4 ], "rows": [
+        [ "io", "faccio", "voglio", "posso", "devo" ],
+        [ "tu", "fai", "vuoi", "puoi", "devi" ],
+        [ "lui / lei", "fa", "vuole", "può", "deve" ],
+        [ "noi", "facciamo", "vogliamo", "possiamo", "dobbiamo" ],
+        [ "voi", "fate", "volete", "potete", "dovete" ],
+        [ "loro", "fanno", "vogliono", "possono", "devono" ]
+      ] }
+    ],
+    "examples": [
+      { "t": "Il fine settimana faccio la spesa.", "ja": "週末、私は買い物をする。" },
+      { "t": "Finisco il lavoro alle sei.", "ja": "私は6時に仕事を終える。" },
+      { "t": "Voglio visitare il museo, ma devo lavorare.", "ja": "美術館に行きたいけど、働かなければならない。" }
+    ]
+  },
+  "grammarQs": [
+    { "q": "Il fine settimana（　）la spesa.（私は）に入るのは？", "correct": { "t": "faccio" }, "wrong": [ { "t": "fai" }, { "t": "fa" }, { "t": "facciamo" } ], "expl": "io の形は faccio。" },
+    { "q": "Non（　）.（私はわからない）に入るのは？", "correct": { "t": "capisco" }, "wrong": [ { "t": "capo" }, { "t": "capisci" }, { "t": "capisce" } ], "expl": "capire は -isc- が入る。io の形は capisco。" },
+    { "q": "（　）entrare?（私は入ってもいい？）に入るのは？", "correct": { "t": "Posso" }, "wrong": [ { "t": "Può" }, { "t": "Puoi" }, { "t": "Possono" } ], "expl": "io の形は posso。" },
+    { "q": "Paolo（　）tornare presto.（〜しなければならない）に入るのは？", "correct": { "t": "deve" }, "wrong": [ { "t": "devo" }, { "t": "devi" }, { "t": "devono" } ], "expl": "lui の形は deve。" },
+    { "q": "「彼らは美術館を訪れたい。」は？", "correct": { "t": "Vogliono visitare il museo." }, "wrong": [ { "t": "Vuole visitare il museo." }, { "t": "Vogliono visitano il museo." }, { "t": "Volono visitare il museo." } ], "expl": "loro の形は vogliono。後ろは原形。" },
+    { "q": "「今日はいい天気だ。散歩しない？」は？", "correct": { "t": "Oggi fa bel tempo. Facciamo una passeggiata?" }, "wrong": [ { "t": "Oggi ha bel tempo. Facciamo una passeggiata?" }, { "t": "Oggi fa bel tempo. Facciamo un passeggiata?" }, { "t": "Oggi fa bel tempo. Facciamo una passeggiare?" } ], "expl": "天気は fa。passeggiata は女性名詞なので una。" },
+    { "q": "まちがっているのはどれ？", "correct": { "t": "Bisogna finiamo il lavoro." }, "wrong": [ { "t": "Finiscono il lavoro alle sei." }, { "t": "Vuoi fare sport?" }, { "t": "Dobbiamo tornare presto." } ], "expl": "bisogna の後ろは原形：Bisogna finire il lavoro." }
+  ],
+  "speakers": [ "Anna", "Ken", "Anna", "Ken", "Anna", "Ken" ],
+  "paragraphs": [ "Ken, che cosa fai il fine settimana?", "Voglio fare sport. E tu?", "Devo lavorare, ma la sera posso fare una passeggiata.", "Facciamo una passeggiata insieme?", "Sì! Finisco il lavoro alle sei.", "Facciamo anche la spesa al mercato!" ],
+  "ja": [ "ケン、週末は何をするの？", "スポーツをしたいな。きみは？", "仕事があるの。でも、夜は散歩できるわ。", "いっしょに散歩しない？", "いいわね！6時に仕事が終わるの。", "市場で買い物もしよう！" ],
+  "questions": [
+    { "q": "Ken は週末、何をしたい？", "correct": { "t": "スポーツ" }, "wrong": [ { "t": "買い物" }, { "t": "仕事" }, { "t": "美術館に行く" } ], "basis": "Voglio fare sport. E tu?", "expl": "Voglio fare sport.＝スポーツをしたい。" },
+    { "q": "週末の Anna について正しいのは？", "correct": { "t": "働かなければならないが、夜は散歩できる" }, "wrong": [ { "t": "働かなくていい" }, { "t": "夜も働かなければならない" }, { "t": "スポーツをしたい" } ], "basis": "Devo lavorare, ma la sera posso fare una passeggiata.", "expl": "Devo lavorare＝働かなければならない、la sera posso fare una passeggiata＝夜は散歩できる。" },
+    { "q": "Anna は何時に仕事を終える？", "correct": { "t": "6時" }, "wrong": [ { "t": "5時" }, { "t": "7時" }, { "t": "8時" } ], "basis": "Sì! Finisco il lavoro alle sei.", "expl": "Finisco il lavoro alle sei.＝6時に仕事を終える。" }
   ]
 }},
 {"id":"ko_hk2j_01","src":"app","data":{
@@ -88594,7 +90235,7 @@ function pageHTML(p){
     const g = d.grammar;
     // tables：活用表など(仏・伊の文法レッスン)。head＝見出しの行、rows＝各行。外国語の列は cols で指定(0始まり)
     return `<h2>${esc(g.title || '文法')}</h2><ul class="gpts">${(g.points || []).map(t => `<li>${esc(t)}</li>`).join('')}</ul>`
-      + (g.tables || []).map(tb => `${tb.title ? `<h3>${esc(tb.title)}</h3>` : ''}<table class="gtab">${tb.head ? `<tr>${tb.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr>` : ''}${tb.rows.map(r => `<tr>${r.map((c, ci) => (tb.cols || []).includes(ci) ? `<td class="${tlc()}" style="font-size:17px" data-sent="${esc(c)}">${tokHTML(c)}</td>` : `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`).join('')
+      + (g.tables || []).map(tb => `${tb.title ? `<h3>${esc(tb.title)}</h3>` : ''}<div class="gtabw"><table class="gtab">${tb.head ? `<tr>${tb.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr>` : ''}${tb.rows.map(r => `<tr>${r.map((c, ci) => (tb.cols || []).includes(ci) ? `<td class="${tlc()}" style="font-size:17px" data-sent="${esc(c)}">${tokHTML(c)}</td>` : `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>`).join('')
       + ((g.examples || []).length ? `<h3>例文</h3>` + g.examples.map(e => `<p class="${tlc()}" style="font-size:18px;margin:6px 0 0" data-sent="${esc(e.t)}">${tokHTML(e.t)}<button class="say" data-say="${esc(e.t)}">🔊</button></p><div class="ja" style="margin:4px 0 10px">${esc(e.ja)}</div>`).join('') : '');
   }
   if (p.k === 'ceb'){
